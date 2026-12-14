@@ -1606,10 +1606,153 @@
   .rule-card .rule-acts{display:flex; gap:8px; justify-content:center;}
   .rule-card .ghost{background:rgba(255,255,255,.06); color:#d7cdb8; border:1px solid rgba(255,255,255,.14);}
   .rule-card .ghost:hover{background:rgba(255,255,255,.1);}
+
+  /* ===== 官方工作台 ===== */
+  .wb{display:grid; grid-template-columns:248px 1fr; width:100%; height:100vh; height:100dvh;
+    background:radial-gradient(1200px 700px at 12% -10%, rgba(48,62,70,.55), rgba(48,62,70,0) 60%),
+      radial-gradient(900px 600px at 100% 110%, rgba(80,60,32,.42), rgba(80,60,32,0) 60%),
+      linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) 0 0/48px 48px, #0b0e10;}
+  .wb-side{display:flex; flex-direction:column; gap:6px; padding:20px 16px;
+    border-right:1px solid rgba(217,184,114,.14);
+    background:linear-gradient(180deg, rgba(20,24,26,.92), rgba(12,15,17,.96));}
+  .wb-brand{display:flex; gap:10px; align-items:center; padding:4px 6px 16px;}
+  .wb-seal{width:38px; height:38px; display:grid; place-items:center; border-radius:10px;
+    font:700 18px/1 "Noto Serif SC",serif; color:#1a1d1f;
+    background:linear-gradient(160deg,#f0d79f,#c9a35a);
+    box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.35);}
+  .wb-tt b{display:block; font:600 14px/1.3 "Noto Serif SC",serif; color:#eee2c6; letter-spacing:1px;}
+  .wb-tt span{font-size:10.5px; color:#8b857a; letter-spacing:1.5px;}
+  .wb-nav{display:flex; flex-direction:column; gap:4px; margin-top:6px;}
+  .wb-nav button{text-align:left; font:500 13px/1.2 "Noto Sans SC",sans-serif; color:#b9b2a4; cursor:pointer;
+    padding:11px 13px; border-radius:9px; border:1px solid transparent; background:transparent; transition:.16s;}
+  .wb-nav button:hover{color:#f0e4c8; background:rgba(255,255,255,.045);}
+  .wb-nav button.on{color:#f4e8cc; background:linear-gradient(90deg, rgba(217,184,114,.16), rgba(217,184,114,.02));
+    border-color:rgba(217,184,114,.32); box-shadow:inset 2px 0 0 #d9b872;}
+  .wb-side-foot{margin-top:auto; display:flex; flex-direction:column; gap:8px;}
+  .wb-side-foot span{font-size:10.5px; color:#7e786d;}
+  .wb-side-foot button{font:500 12px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
+    padding:9px; border-radius:8px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);}
+  .wb-main{display:flex; flex-direction:column; min-width:0; padding:22px 26px 26px;}
+  .wb-head{display:flex; align-items:baseline; gap:14px; padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.06);}
+  .wb-head h2{margin:0; font:600 20px/1.2 "Noto Serif SC",serif; color:#f1e5c9; letter-spacing:2px;}
+  .wb-head p{margin:0; font-size:11.5px; color:#8b857a; letter-spacing:.6px;}
+  .wb-live{margin-left:auto; font-size:11px; color:#7cc59a; letter-spacing:1px;}
+  .wb-body{flex:1 1 auto; min-height:0; overflow:auto; padding-top:18px;}
+  .wb-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .wb-card{padding:17px 18px 15px; border-radius:14px; border:1px solid rgba(217,184,114,.12);
+    background:linear-gradient(158deg, rgba(41,49,53,.94), rgba(19,24,27,.96) 62%);
+    box-shadow:0 16px 34px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+    position:relative; overflow:hidden; transition:.2s;}
+  .wb-card:hover{border-color:rgba(217,184,114,.3); transform:translateY(-2px);}
+  .wb-card::after{content:''; position:absolute; inset:0 0 auto; height:1.5px;
+    background:linear-gradient(90deg, rgba(217,184,114,.7), rgba(217,184,114,.06) 70%, transparent);}
+  .wb-card::before{content:''; position:absolute; right:-30px; top:-40px; width:110px; height:110px;
+    border-radius:50%; background:radial-gradient(circle, rgba(217,184,114,.16), transparent 68%);}
+  .wb-card i{font-style:normal; font-size:10.5px; letter-spacing:1.6px; color:#938c7e;}
+  .wb-card b{display:block; margin-top:9px; font:600 30px/1 "Noto Serif SC",serif;
+    background:linear-gradient(180deg,#faeac1,#d3ab5f); -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; font-variant-numeric:tabular-nums;}
+  .wb-card span{display:block; margin-top:7px; font-size:10.5px; color:#7c766a;}
+  .wb-panel{margin-top:14px; padding:17px 19px; border-radius:14px; border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(158deg, rgba(31,37,41,.9), rgba(15,18,20,.95));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+  .wb-panel h3{margin:0 0 13px; font:600 13px/1 "Noto Sans SC",sans-serif; color:#e8dcc2; letter-spacing:1px;
+    display:flex; align-items:center; gap:8px;}
+  .wb-panel h3::before{content:''; width:3px; height:12px; border-radius:2px;
+    background:linear-gradient(180deg,#e6cd93,#b9944d);}
+  .wb-chart{width:100%; height:186px; display:block;}
+  .wb-cols{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:1080px){ .wb-cols{grid-template-columns:1fr;} }
+  .wb-cols .wb-panel{margin-top:0;}
+  .wb-bar{display:grid; grid-template-columns:96px 1fr 34px; gap:10px; align-items:center;
+    font-size:11.5px; color:#b9b2a4; margin-bottom:9px;}
+  .wb-bar span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .wb-bar i{display:block; height:7px; border-radius:4px;
+    background:linear-gradient(90deg, rgba(217,184,114,.85), rgba(217,184,114,.25));}
+  .wb-bar b{text-align:right; color:#e6d6b0; font-variant-numeric:tabular-nums;}
+  .wb-quick{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .wb-quick button{display:flex; flex-direction:column; gap:4px; align-items:flex-start; cursor:pointer;
+    padding:12px 13px; border-radius:10px; text-align:left;
+    border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.028); transition:.16s;}
+  .wb-quick button:hover{border-color:rgba(217,184,114,.36); background:rgba(217,184,114,.08);}
+  .wb-quick button b{font:600 12.5px/1.2 "Noto Sans SC",sans-serif; color:#eadfc6;}
+  .wb-quick button span{font-size:10.5px; color:#8b857a;}
+  .wb-status{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .wb-st{padding:11px 13px; border-radius:10px; border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.03); font-size:11.5px; color:#b9b2a4;}
+  .wb-st b{display:block; margin-bottom:5px; font-size:11px; letter-spacing:1px; color:#8b857a;}
+  .wb-st .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:middle;
+    background:#7cc59a; box-shadow:0 0 8px rgba(124,197,154,.7);}
+  .wb-st .dot.warn{background:#e0b45f; box-shadow:0 0 8px rgba(224,180,95,.6);}
+  .wb-st .dot.bad{background:#d4553f; box-shadow:0 0 8px rgba(212,85,63,.6);}
+  .wb-table{margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.07);}
+  .wb-tr{display:grid; grid-template-columns:1.4fr .8fr .8fr .9fr 1fr 1.3fr; gap:10px; align-items:center;
+    padding:11px 14px; font-size:11.5px; color:#c6bfb0; border-bottom:1px solid rgba(255,255,255,.05);}
+  .wb-tr.th{background:rgba(255,255,255,.04); color:#8b857a; font-size:10.5px; letter-spacing:1px;}
+  .wb-tr row:hover{background:rgba(217,184,114,.06);}
+  .wb-row{cursor:pointer; transition:.14s;}
+  .wb-row:hover{background:rgba(217,184,114,.07);}
+  .wb-row.on{background:rgba(217,184,114,.1);}
+  .wb-name{display:flex; align-items:center; gap:7px; color:#eee2c6;}
+  .wb-tag{font-size:9.5px; padding:2px 6px; border-radius:5px; letter-spacing:.5px;
+    border:1px solid rgba(217,184,114,.35); color:#e3c98c;}
+  .wb-tag.bad{border-color:rgba(212,85,63,.4); color:#f0a591;}
+  .wb-tag.mut{border-color:rgba(255,255,255,.16); color:#9c968a;}
+  .wb-ops{display:flex; gap:5px;}
+  .wb-ops button{font:500 10.5px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
+    padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);}
+  .wb-ops button:hover{border-color:rgba(217,184,114,.45); color:#f2e7cf;}
+  .wb-ops button.dan{border-color:rgba(212,85,63,.3); color:#eaa08c;}
+  .wb-form{display:grid; gap:10px; max-width:100%;}
+  .wb-form input,.wb-form textarea,.wb-form select{font:400 12.5px/1.6 "Noto Sans SC",sans-serif; color:#e6ddc9;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:9px; padding:10px 12px; outline:none;}
+  .wb-form input:focus,.wb-form textarea:focus{border-color:rgba(217,184,114,.45);}
+  .wb-form textarea{min-height:110px; resize:vertical;}
+  .wb-form .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .wb-form button{justify-self:start; min-width:120px; font:500 12.5px/1 "Noto Sans SC",sans-serif; color:#14181a; cursor:pointer;
+    padding:11px 22px; border-radius:9px; border:0; background:linear-gradient(180deg,#e6cd93,#cba85f);}
+  .wb-form .ghost{background:rgba(255,255,255,.06); color:#d7cdb8; border:1px solid rgba(255,255,255,.14);}
+  .wb-drawer{position:fixed; top:0; right:0; bottom:0; width:min(430px,92vw); z-index:40; display:none;
+    flex-direction:column; padding:22px; overflow:auto;
+    background:linear-gradient(180deg,#14181a,#0d1012); border-left:1px solid rgba(217,184,114,.2);
+    box-shadow:-20px 0 50px rgba(0,0,0,.55);}
+  .wb-drawer.on{display:flex;}
+  .wb-drawer h3{margin:0 0 4px; font:600 17px/1.3 "Noto Serif SC",serif; color:#f0e2c4;}
+  .wb-drawer .sub{font-size:11px; color:#8b857a; margin-bottom:14px;}
+  .wb-drawer .kv{display:grid; grid-template-columns:88px 1fr; gap:7px 10px; font-size:11.5px; color:#b9b2a4;}
+  .wb-drawer .kv b{color:#8b857a; font-weight:400;}
+  .wb-drawer canvas{width:100%; height:180px;}
+  .wb-drawer .close{position:absolute; top:16px; right:16px; cursor:pointer; color:#8b857a; font-size:18px;}
+  .wb-drawer .hist{margin-top:10px; display:grid; gap:6px;}
+  .wb-drawer .hist div{font-size:11px; color:#b9b2a4; padding:7px 9px; border-radius:7px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06);}
+  .wb-empty{padding:26px; text-align:center; font-size:12px; color:#7e786d;}
+  /* 账号页：反馈 / 邮件 */
+  .acc-extra{display:flex; gap:8px; margin-top:12px;}
+  .acc-extra button{flex:1; font:500 12px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
+    padding:10px; border-radius:9px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);}
+  .mail-list{display:grid; gap:7px; margin-top:10px;}
+  .mail-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:9px;
+    border:1px solid rgba(217,184,114,.2); background:rgba(217,184,114,.06); font-size:11.5px; color:#dcd2bd;}
+  .mail-item b{color:#f0dcae;}
+  .mail-item span{flex:1 1 auto;}
+  .mail-item button{font:500 10.5px/1 "Noto Sans SC",sans-serif; padding:6px 10px; border-radius:6px;
+    border:1px solid rgba(217,184,114,.4); background:transparent; color:#e3c98c; cursor:pointer;}
+  .cover-notice{position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:12;
+    display:flex; gap:10px; align-items:center; max-width:min(760px,92vw);
+    padding:9px 16px; border-radius:11px; font-size:12px; color:#e6d9bb;
+    background:linear-gradient(90deg, rgba(30,25,17,.92), rgba(22,20,14,.92));
+    border:1px solid rgba(217,184,114,.34); box-shadow:0 12px 30px rgba(0,0,0,.4);}
+  .cover-notice b{font:600 10.5px/1 "Noto Sans SC",sans-serif; letter-spacing:1px; color:#1a1d1f;
+    padding:4px 8px; border-radius:6px; background:linear-gradient(180deg,#e6cd93,#cba85f);}
+  .cover-notice span{opacity:.9;}
 </style>
 </head>
 <body>
 <div class="screen on" id="scr-cover">
+  <div class="cover-notice" id="coverNotice" style="display:none"></div>
   <div class="cv-wrap">
     <div class="cv-art"></div>
     <div class="cv-scrim"></div>
@@ -2061,6 +2204,27 @@
       </div>
       <p class="acc-note" style="margin-top:10px">昵称 2–10 字，只能用中文、字母、数字或下划线；<br>不能含违规词，且全局唯一——取过的名字会进账号库，别人无法再用。</p>
     </section>
+
+    <section class="acc-sec">
+      <div class="acc-lt"><b>邮件与反馈</b><span id="mailN">0 封</span></div>
+      <div class="mail-list" id="mailList"></div>
+      <div class="acc-extra">
+        <button id="accFbBtn">问题反馈</button>
+        <button id="accMailBtn">刷新邮件</button>
+      </div>
+      <p class="acc-note" style="margin-top:10px">反馈提交后，官方会在工作台处理并通过邮件回信，奖励也会随邮件发放。</p>
+    </section>
+  </div>
+</div>
+
+<div class="rule-pop" id="fbPop">
+  <div class="rule-card" style="width:min(430px,92vw);text-align:left">
+    <h3 style="text-align:center">问题反馈</h3>
+    <p style="text-align:center">写清遇到了什么，官方会通过邮件回你</p>
+    <textarea id="fbText" style="width:100%;min-height:120px;font:400 12.5px/1.7 'Noto Sans SC',sans-serif;color:#e6ddc9;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 12px;outline:none;resize:vertical"></textarea>
+    <div class="rule-acts" style="margin-top:12px">
+      <button id="fbSend">提交</button><button class="ghost" id="fbCancel">取消</button>
+    </div>
   </div>
 </div>
 
@@ -2162,18 +2326,36 @@
 </div>
 
 <div class="screen" id="scr-admin">
-  <div class="adm-wrap">
-    <header class="adm-head">
-      <div class="adm-seal">管</div>
-      <div class="adm-tt"><h2>官方后台</h2><p>账号台账 · 在线状态 · 封禁处置 · 作弊嫌疑</p></div>
-      <button class="md-back" id="admBack">返回首页</button>
-    </header>
-    <div class="adm-kpi" id="admKpi"></div>
-    <div class="adm-table">
-      <div class="adm-tr adm-th"><span>账号</span><span>状态</span><span>积分 · 段位</span><span>战绩</span><span>弈魂</span><span>最近活跃</span><span>处置</span></div>
-      <div id="admRows"></div>
-    </div>
-    <p class="adm-note">台账取自本机账号库，在线状态来自浏览器内心跳（两窗开着即在线）。封禁后该账号无法开局、无法领奖、无法切换进入。<br>跨设备联机需要一台服务器，本机版本用同浏览器多窗口实现房间对弈，规则与计分完全一致。</p>
+  <div class="wb">
+    <aside class="wb-side">
+      <div class="wb-brand">
+        <div class="wb-seal">管</div>
+        <div class="wb-tt"><b>官方工作台</b><span>总控 · 全服</span></div>
+      </div>
+      <nav class="wb-nav" id="wbNav">
+        <button data-wb="dash" class="on">总览</button>
+        <button data-wb="acc">账号管理</button>
+        <button data-wb="notice">全服公告</button>
+        <button data-wb="mail">邮件发放</button>
+        <button data-wb="fb">问题反馈</button>
+      </nav>
+      <div class="wb-side-foot">
+        <span id="wbWho">官方账号 · 全权限</span>
+        <button id="admBack">返回首页</button>
+      </div>
+    </aside>
+    <main class="wb-main">
+      <div class="wb-head">
+        <h2 id="wbTitle">总览</h2>
+        <p id="wbSub">全服运行状态与活跃</p>
+        <span class="wb-live" id="wbLive">● 实时</span>
+      </div>
+      <div class="wb-body" id="wbBody"></div>
+    </main>
+  </div>
+  <div class="wb-drawer" id="wbDrawer">
+    <span class="close" id="wbDrawerX">×</span>
+    <div id="wbDrawerBody"></div>
   </div>
 </div>
 
@@ -3253,8 +3435,9 @@
      tag:'提子一刻金屑爆开，屑落无声', sw:'#e8bd76', sw2:'#fff3d6', sw3:'#a5741f'}
   ];
   const PREFIX = {board: 'b_', piece: 'p_', font: 'f_', fx: 'fx_'};
+  function isOfficialDb(db){ return !!(db && db.official); }
   function hardOfficial(db){
-    if (!OFFICIAL || !db) return db;
+    if (!OFFICIAL || !db || !db.official) return db;
     db.vip = true;
     if (!Array.isArray(db.unlocks)) db.unlocks = [];
     for (let i = 0; i < SHOP.length; i++){
@@ -3267,7 +3450,7 @@
   }
 
   function ownedOf(k, key){
-    if (OFFICIAL || (DB && DB.vip)) return true;
+    if (isOfficialDb(DB)) return true;
     if ((FREE[k] || []).indexOf(key) >= 0) return true;
     return !!(DB && DB.unlocks && DB.unlocks.indexOf((PREFIX[k] || '') + key) >= 0);
   }
@@ -7633,7 +7816,7 @@
 
   function dbDefault(){
     return {v: 2, player: {name: '无名棋士', rating: 1200, since: Date.now()}, games: [],
-      points: OFFICIAL ? 8888 : 300, unlocks: [], vip: OFFICIAL, achs: {}, ck: {last: '', streak: 0, days: 0}};
+      points: 300, unlocks: [], vip: false, official: false, achs: {}, ck: {last: '', streak: 0, days: 0}};
   }
   function dbLoad(){
     let o = null;
@@ -7648,14 +7831,11 @@
     if (!o.player.since) o.player.since = Date.now();
     if (typeof o.points !== 'number' || !isFinite(o.points)) o.points = 300;
     if (!Array.isArray(o.unlocks)) o.unlocks = [];
-    if (typeof o.vip !== 'boolean') o.vip = OFFICIAL;
+    if (typeof o.official !== 'boolean') o.official = !!(o.seed8888 && (o.points || 0) >= 8888);
+    o.vip = !!o.official;
     if (!o.achs || typeof o.achs !== 'object') o.achs = {};
     if (!o.ck || typeof o.ck !== 'object') o.ck = {last: '', streak: 0, days: 0};
     if (typeof o.ck.streak !== 'number') o.ck.streak = 0;
-    if (OFFICIAL && !o.vip){
-      o.vip = true;
-      if ((o.points || 0) < 3000) o.points = 8888;
-    }
     return hardOfficial(o);
   }
   function dbSave(){
@@ -8180,11 +8360,13 @@
       try{ renderNetHist(); }catch(err){}
     } else if (name === 'admin'){
       renderAdmin();
+      try{ syncBans(); wbFetch().then(function(){ if (curScreen === 'admin') renderAdmin(); }); }catch(err){}
     }
   }
 
   let cvEndSubEl = null;
   function updateCover(){
+    try{ applyNotice(); }catch(err){}
     updateAccChip();
     try{ updateWallet(); }catch(err){}
     const g = DB.games;
@@ -9092,105 +9274,701 @@
     }
     return {fast: fast, rush: rush >= 6 ? rush : 0};
   }
-  function renderAdmin(){
-    if (!(DB && DB.vip)){ gtoast('官方后台只对官方账号开放'); nav('cover'); return; }
-    const rows = nEl('admRows'), kpi = nEl('admKpi');
-    if (!rows) return;
-    try{ accPull(); accWrite(); }catch(err){}
-    let online = 0, banned = 0, sus = 0;
-    const list = ACC.list.slice().sort(function(a, b){
-      const pa = presOf(a.id), pb = presOf(b.id);
-      const oa = pa >= 0 && pa < 4000, ob = pb >= 0 && pb < 4000;
-      if (oa !== ob) return oa ? -1 : 1;
-      const ra = (a.db && a.db.player) ? a.db.player.rating : 0;
-      const rb = (b.db && b.db.player) ? b.db.player.rating : 0;
-      return rb - ra;
-    });
-    let html = '';
-    for (let i = 0; i < list.length; i++){
-      const it = list[i];
+  // ================= 官方工作台 =================
+  const OPS_KEY = 'xq_ops_v1';
+  const WB = {q: '', tab: 'dash', loading: false, data: {games: [], names: [], ops: [], ok: false, lag: -1}, sel: ''};
+
+  function opsLocal(){ try{ const a = JSON.parse(localStorage.getItem(OPS_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(err){ return []; } }
+  function opsLocalSet(a){ try{ localStorage.setItem(OPS_KEY, JSON.stringify(a.slice(0, 240))); }catch(err){} }
+  function opsPush(kind, target, payload){
+    const row = {kind: kind, target: target || '', payload: payload || {}, created_at: new Date().toISOString()};
+    const a = opsLocal(); a.unshift(row); opsLocalSet(a);
+    try{
+      if (cloudReady()){
+        cloudApi('xq_ops', {method: 'POST', headers: {'Prefer': 'return=minimal'},
+          body: JSON.stringify([{kind: kind, target: row.target, payload: row.payload}])}).catch(function(){});
+      }
+    }catch(err){}
+    return row;
+  }
+  function wbFetch(){
+    if (!cloudReady()){ WB.data.ok = false; WB.data.lag = -1; return Promise.resolve(); }
+    const t0 = Date.now();
+    const g = cloudApi('xq_games?select=owner,result,plies,dur_ms,mate,created_at&order=created_at.desc&limit=300')
+      .then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+    const n = cloudApi('xq_names?select=name,created_at&order=created_at.desc&limit=200')
+      .then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+    const o = cloudApi('xq_ops?select=kind,target,payload,created_at&order=created_at.desc&limit=200')
+      .then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+    WB.loading = true;
+    return Promise.all([g, n, o]).then(function(res){
+      WB.data.games = res[0] || []; WB.data.names = res[1] || []; WB.data.ops = res[2] || [];
+      WB.data.lag = Date.now() - t0; WB.data.ok = true; WB.loading = false;
+    }).catch(function(){ WB.loading = false; WB.data.ok = false; });
+  }
+  function wbOps(kind){ return (WB.data.ops || []).filter(function(x){ return x.kind === kind; }); }
+  function wbAllOps(){
+    const loc = opsLocal();
+    const cloud = WB.data.ops || [];
+    const out = loc.concat(cloud.map(function(x){
+      return {kind: x.kind, target: x.target || '', payload: x.payload || {}, created_at: x.created_at};
+    }));
+    return out;
+  }
+  function wbBanOf(name){
+    const a = wbAllOps();
+    for (let i = 0; i < a.length; i++){
+      if (a[i].target !== name) continue;
+      if (a[i].kind === 'ban') return a[i];
+      if (a[i].kind === 'unban') return null;
+    }
+    return null;
+  }
+  function wbBanLatest(name){
+    const a = wbAllOps(); let hit = null;
+    for (let i = 0; i < a.length; i++){
+      if (a[i].target !== name) continue;
+      if (a[i].kind === 'ban' || a[i].kind === 'unban') hit = a[i];
+    }
+    return hit;
+  }
+  function wbWarnOf(name){
+    const a = wbAllOps(); let c = 0;
+    for (let i = 0; i < a.length; i++) if (a[i].kind === 'warn' && a[i].target === name) c++;
+    return c;
+  }
+  function wbLimitOf(name){
+    const a = wbAllOps();
+    for (let i = 0; i < a.length; i++) if (a[i].kind === 'limit' && a[i].target === name) return a[i];
+    return null;
+  }
+
+  // 账号汇总：本机 + 云端
+  function wbAccounts(){
+    const map = {};
+    const add = function(name, src){
+      if (!name) return;
+      if (!map[name]) map[name] = {name: name, src: src, games: 0, win: 0, draw: 0, plies: 0,
+        last: 0, created: 0, local: null, cloud: 0, mates: {}};
+      else if (src === '本机') map[name].src = '本机';
+    };
+    let i;
+    for (i = 0; i < ACC.list.length; i++){
+      const it = ACC.list[i];
       const db = it.db || dbDefault();
       const st = accStat(db);
-      const last = presOf(it.id);
-      const isOn = last >= 0 && last < 4000;
-      const isBan = !!db.banned;
-      const sp = suspicionOf(db);
-      if (isOn) online++;
-      if (isBan) banned++;
-      if (sp.fast || sp.rush) sus++;
-      const nm = accEsc(it.name || '无名');
-      const rating = (db.player && db.player.rating) || 1200;
-      let lose = st.games - st.win;
-      let draw = 0;
+      const nm = it.name || (db.player && db.player.name) || '无名棋士';
+      add(nm, '本机');
+      const o = map[nm];
+      o.local = it; o.games += st.games; o.win += st.win; o.created = it.created || 0;
       const gg = db.games || [];
-      for (let j = 0; j < gg.length; j++) if (gg[j].result === 'draw') draw++;
-      lose = Math.max(0, lose - draw);
-      const statePill = isBan
-        ? '<span class="adm-pill ban">已封禁</span>'
-        : (isOn ? '<span class="adm-pill on">在线</span>' : '<span class="adm-pill">离线</span>');
-      const susPill = (sp.fast || sp.rush)
-        ? '<span class="adm-pill sus" title="速胜 ' + sp.fast + ' 次 · 快连 ' + sp.rush + ' 局">可疑</span>'
-        : '';
-      const act = isBan
-        ? '<button class="adm-btn" data-unban="' + it.id + '">解封</button>'
-        : '<button class="adm-btn ban" data-ban="' + it.id + '"' + (it.id === ACC.cur ? ' disabled title="当前账号"' : '') + '>封号</button>';
-      html += '<div class="adm-tr">' +
-        '<div class="nm"><div class="av">' + nm.slice(0, 1) + '</div><div><b>' + nm + '</b><em>' +
-          (db.vip ? '官方 · ' : '') + it.id.slice(-6) + '</em></div></div>' +
-        '<span>' + statePill + ' ' + susPill + '</span>' +
-        '<span>' + rating + ' · ' + rankOf(rating) + '</span>' +
-        '<span>' + st.win + ' 胜 ' + draw + ' 和 ' + lose + ' 负</span>' +
-        '<span>✦ ' + fmtPts(db.points || 0) + '</span>' +
-        '<span>' + (last >= 0 ? agoText(last) : '—') + '</span>' +
-        '<span>' + act + '</span>' +
-      '</div>';
+      let d = 0, pl = 0;
+      for (let j = 0; j < gg.length; j++){
+        if (gg[j].result === 'draw') d++;
+        pl += (gg[j].plies || 0);
+        if (gg[j].mate) o.mates[gg[j].mate] = 1;
+      }
+      o.draw += d; o.plies += pl;
     }
-    rows.innerHTML = html || '<div class="adm-tr"><span style="color:#8d8677">还没有账号</span></div>';
-    if (kpi){
-      kpi.innerHTML =
-        '<div><b>' + ACC.list.length + '</b><i>账号总数</i></div>' +
-        '<div><b>' + online + '</b><i>当前在线</i></div>' +
-        '<div><b>' + banned + '</b><i>已封禁</i></div>' +
-        '<div><b>' + sus + '</b><i>作弊嫌疑</i></div>';
+    const gs = WB.data.games || [];
+    for (i = 0; i < gs.length; i++){
+      const row = gs[i];
+      const owner = String(row.owner || '');
+      const nm = owner.indexOf('|') >= 0 ? owner.split('|')[1] : owner;
+      if (!nm) continue;
+      add(nm, '云端');
+      const o = map[nm];
+      o.games += 1; o.cloud += 1; o.plies += (row.plies || 0);
+      if (row.result === 'win') o.win += 1;
+      if (row.result === 'draw') o.draw += 1;
+      if (row.mate) o.mates[row.mate] = 1;
+      const ts = row.created_at ? Date.parse(row.created_at) : 0;
+      if (ts > o.last) o.last = ts;
     }
+    const ns = WB.data.names || [];
+    for (i = 0; i < ns.length; i++){
+      const nm = ns[i].name; if (!nm) continue;
+      add(nm, '云端');
+      const ts = ns[i].created_at ? Date.parse(ns[i].created_at) : 0;
+      if (!map[nm].created && ts) map[nm].created = ts;
+    }
+    const out = [];
+    for (const k in map) out.push(map[k]);
+    out.sort(function(a, b){ return (b.last || b.created || 0) - (a.last || a.created || 0); });
+    return out;
   }
-  function admBan(id){
-    const it = ACC.list.filter(function(a){ return a.id === id; })[0];
-    if (!it) return;
-    if (it.id === ACC.cur){ gtoast('不能封当前正在使用的账号'); return; }
-    showConfirm('封禁「' + (it.name || '账号') + '」', '封禁后该账号无法开局、无法领奖、无法切换进入；随时可解封。', function(){
-      accPull();
-      it.db = it.db || dbDefault();
-      it.db.banned = {at: Date.now(), by: (DB && DB.player && DB.player.name) || '官方'};
-      accWrite();
-      renderAdmin();
-      gtoast('已封禁 ' + (it.name || '账号'));
+  function fiveDims(a){
+    const g = Math.max(1, a.games);
+    const wr = a.win / g, dr = a.draw / g;
+    const avg = a.plies / g;
+    const mates = Object.keys(a.mates || {}).length;
+    return [
+      {k: '攻杀', v: Math.min(100, Math.round(wr * 130))},
+      {k: '稳健', v: Math.min(100, Math.round((1 - wr) * 40 + dr * 55 + 12))},
+      {k: '布局', v: Math.min(100, Math.round(100 - Math.min(60, Math.max(0, (avg - 24) * 1.2)) + avg * 0.6))},
+      {k: '残局', v: Math.min(100, Math.round(30 + mates * 9 + wr * 30))},
+      {k: '节奏', v: Math.min(100, Math.round(100 - Math.min(70, Math.max(0, (avg - 30) * 1.6)) + wr * 20))}
+    ];
+  }
+
+  function wbSwitch(tab){
+    WB.tab = tab;
+    const nav = nEl('wbNav');
+    if (nav){
+      const bs = nav.querySelectorAll('button[data-wb]');
+      for (let i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].dataset.wb === tab);
+    }
+    const t = {dash: ['总览', '全服运行状态与活跃'], acc: ['账号管理', '全服账号 · 处置 · 详情'],
+      notice: ['全服公告', '发给所有玩家'], mail: ['邮件发放', '奖励 · 名牌 · 定向'], fb: ['问题反馈', '玩家反馈与回信']}[tab] || ['总览', ''];
+    if (nEl('wbTitle')) nEl('wbTitle').textContent = t[0];
+    if (nEl('wbSub')) nEl('wbSub').textContent = t[1];
+    renderAdmin();
+  }
+
+  function wbDraw(host){
+    if (!host) return;
+    const cv = host.querySelector('canvas'); if (!cv) return;
+    const gs = WB.data.games || [];
+    const buckets = new Array(24).fill(0);
+    const now = Date.now();
+    for (let i = 0; i < gs.length; i++){
+      const ts = gs[i].created_at ? Date.parse(gs[i].created_at) : 0;
+      if (!ts || now - ts > 7 * 864e5) continue;
+      const h = new Date(ts).getHours();
+      buckets[h]++;
+    }
+    const w = cv.clientWidth || 600, h2 = cv.clientHeight || 170;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h2 * dpr;
+    const cx = cv.getContext('2d');
+    cx.scale(dpr, dpr);
+    cx.clearRect(0, 0, w, h2);
+    const pad = 22, max = Math.max(1, Math.max.apply(null, buckets));
+    cx.strokeStyle = 'rgba(255,255,255,.07)'; cx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++){
+      const y = pad + (h2 - pad * 2) * i / 4;
+      cx.beginPath(); cx.moveTo(pad, y); cx.lineTo(w - pad, y); cx.stroke();
+    }
+    const px = function(i){ return pad + (w - pad * 2) * (i / 23); };
+    const py = function(v){ return h2 - pad - (h2 - pad * 2) * (v / max); };
+    const grad = cx.createLinearGradient(0, pad, 0, h2 - pad);
+    grad.addColorStop(0, 'rgba(217,184,114,.75)'); grad.addColorStop(1, 'rgba(217,184,114,.06)');
+    cx.beginPath();
+    for (let i = 0; i < 24; i++){
+      const x = px(i), y = py(buckets[i]);
+      if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+    }
+    cx.strokeStyle = '#d9b872'; cx.lineWidth = 1.6; cx.stroke();
+    cx.lineTo(px(23), h2 - pad); cx.lineTo(px(0), h2 - pad); cx.closePath();
+    cx.fillStyle = grad; cx.globalAlpha = .35; cx.fill(); cx.globalAlpha = 1;
+    cx.fillStyle = 'rgba(217,184,114,.9)';
+    for (let i = 0; i < 24; i++){
+      if (!buckets[i]) continue;
+      cx.beginPath(); cx.arc(px(i), py(buckets[i]), 2.2, 0, Math.PI * 2); cx.fill();
+    }
+    cx.fillStyle = 'rgba(255,255,255,.35)'; cx.font = '10px "Noto Sans SC",sans-serif';
+    cx.fillText('0 时', pad, h2 - 6); cx.fillText('12 时', w / 2 - 12, h2 - 6); cx.fillText('23 时', w - pad - 22, h2 - 6);
+  }
+
+  function wbDash(){
+    const gs = WB.data.games || [];
+    const accs = wbAccounts();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let todayN = 0, owners = {};
+    for (let i = 0; i < gs.length; i++){
+      const ts = gs[i].created_at ? Date.parse(gs[i].created_at) : 0;
+      if (ts >= today.getTime()) todayN++;
+    }
+    let online = 0;
+    for (let i = 0; i < ACC.list.length; i++){ const p = presOf(ACC.list[i].id); if (p >= 0 && p < 4000) online++; }
+    for (let i = 0; i < gs.length; i++){
+      const ts = gs[i].created_at ? Date.parse(gs[i].created_at) : 0;
+      if (ts && Date.now() - ts < 120000) owners[gs[i].owner] = 1;
+    }
+    const cl = Object.keys(owners).length;
+    let total = gs.length;
+    for (let i = 0; i < ACC.list.length; i++) total += ((ACC.list[i].db && ACC.list[i].db.games) || []).length;
+    let plies = 0, n = 0;
+    for (let i = 0; i < gs.length; i++){ plies += (gs[i].plies || 0); n++; }
+    const avg = n ? Math.round(plies / n) : 0;
+    const lag = WB.data.lag;
+    const srv = !WB.data.ok ? 'bad' : (lag < 0 ? 'warn' : (lag > 800 ? 'warn' : 'ok'));
+    const html =
+      '<div class="wb-cards">' +
+        '<div class="wb-card"><i>今日对局</i><b>' + todayN + '</b><span>全服统计</span></div>' +
+        '<div class="wb-card"><i>在线人数</i><b>' + (online + cl) + '</b><span>本机 ' + online + ' · 云端 ' + cl + '</span></div>' +
+        '<div class="wb-card"><i>累计对局</i><b>' + total + '</b><span>本机 + 云端</span></div>' +
+        '<div class="wb-card"><i>平均手数</i><b>' + avg + '</b><span>云端样本 ' + n + ' 局</span></div>' +
+      '</div>' +
+      '<div class="wb-panel"><h3>在线活跃 · 近 7 天按小时分布</h3>' + (gs.length
+        ? '<canvas class="wb-chart" id="wbChart"></canvas>'
+        : '<div class="wb-empty" style="padding:46px 0">还没有云端对局数据，曲线会在对局产生后出现</div>') + '</div>' +
+      '<div class="wb-cols">' +
+      '<div class="wb-panel"><h3>运行状态</h3><div class="wb-status">' +
+        '<div class="wb-st"><b>页面</b><span class="dot ok"></span>运行正常 · 版本自检开启</div>' +
+        '<div class="wb-st"><b>服务器</b><span class="dot ' + srv + '"></span>' + (WB.data.ok ? ('云端可达 ' + lag + 'ms') : '未连接云端') + '</div>' +
+        '<div class="wb-st"><b>数据存储</b><span class="dot ' + (WB.data.ok ? 'ok' : 'warn') + '"></span>' + (WB.data.ok ? ('已同步 ' + (gs.length + (WB.data.names || []).length) + ' 条') : '本机缓存中') + '</div>' +
+      '</div></div>' +
+      '<div class="wb-panel"><h3>最近动作</h3>' + (function(){
+        const a = wbAllOps().slice(0, 6);
+        if (!a.length) return '<div class="wb-empty">暂无记录</div>';
+        const map = {ban: '封号', unban: '解封', warn: '警告', limit: '限权', mail: '邮件', notice: '公告', fb: '反馈', fbDone: '回信'};
+        let h = '<div class="wb-table">';
+        for (let i = 0; i < a.length; i++){
+          h += '<div class="wb-tr" style="grid-template-columns:90px 1fr 1fr"><span class="wb-tag">' + (map[a[i].kind] || a[i].kind) + '</span><span>' + accEsc(a[i].target || '全服') + '</span><span>' + (a[i].created_at ? new Date(a[i].created_at).toLocaleString('zh-CN', {hour12: false}).slice(5) : '') + '</span></div>';
+        }
+        return h + '</div>';
+      })() + '</div></div>' +
+      '<div class="wb-cols">' +
+       '<div class="wb-panel"><h3>对局模式分布</h3>' + (function(){
+          const mo = {};
+          for (let i = 0; i < gs.length; i++){ const k = gs[i].mode || '人机对局'; mo[k] = (mo[k] || 0) + 1; }
+          const ks = Object.keys(mo).sort(function(a, b){ return mo[b] - mo[a]; }).slice(0, 5);
+          if (!ks.length) return '<div class="wb-empty" style="padding:32px 0">暂无云端对局</div>';
+          const mx = Math.max.apply(null, ks.map(function(k){ return mo[k]; }));
+          let h = '';
+          for (let i = 0; i < ks.length; i++){
+            h += '<div class="wb-bar"><span>' + accEsc(ks[i]) + '</span><i style="width:' + Math.max(6, Math.round(mo[ks[i]] / mx * 100)) + '%"></i><b>' + mo[ks[i]] + '</b></div>';
+          }
+          return h;
+       })() + '</div>' +
+       '<div class="wb-panel"><h3>快捷操作</h3><div class="wb-quick">' +
+          '<button data-goto="notice"><b>全服公告</b><span>首页横幅推送</span></button>' +
+          '<button data-goto="mail"><b>邮件发放</b><span>奖励与名牌</span></button>' +
+          '<button data-goto="fb"><b>问题反馈</b><span>回信并结案</span></button>' +
+          '<button data-goto="acc"><b>账号管理</b><span>封号与限权</span></button>' +
+       '</div></div>' +
+      '</div>';
+    return html;
+  }
+
+  function wbAccTable(q){
+    let accs = wbAccounts();
+    if (q) accs = accs.filter(function(a){ return a.name.indexOf(q) >= 0; });
+    let h = '<div class="wb-table"><div class="wb-tr th"><span>账号</span><span>状态</span><span>对局</span><span>胜率</span><span>最近</span><span>处置</span></div>';
+    if (!accs.length) return '<div class="wb-empty">还没有账号</div>';
+    for (let i = 0; i < accs.length; i++){
+      const a = accs[i];
+      const ban = wbBanOf(a.name), lim = wbLimitOf(a.name), wn = wbWarnOf(a.name);
+      const rate = a.games ? Math.round(a.win / a.games * 100) + '%' : '—';
+      const st = ban ? '<span class="wb-tag bad">已封</span>' : (lim ? '<span class="wb-tag mut">受限</span>' : '<span class="wb-tag">正常</span>');
+      h += '<div class="wb-tr wb-row" data-nm="' + accEsc(a.name) + '">' +
+        '<span class="wb-name">' + accEsc(a.name) + (a.local && isOfficialDb(a.local.db) ? '<i class="wb-tag">官方</i>' : '') +
+        (wn ? '<i class="wb-tag mut">' + wn + ' 警</i>' : '') + '</span>' +
+        '<span>' + st + '</span><span>' + a.games + '</span><span>' + rate + '</span>' +
+        '<span>' + (a.last ? agoText(Date.now() - a.last) : (a.created ? agoText(Date.now() - a.created) : '—')) + '</span>' +
+        '<span class="wb-ops">' +
+          '<button data-op="warn" data-nm="' + accEsc(a.name) + '">警告</button>' +
+          '<button data-op="limit" data-nm="' + accEsc(a.name) + '">限权</button>' +
+          (ban ? '<button data-op="unban" data-nm="' + accEsc(a.name) + '">解封</button>'
+               : '<button class="dan" data-op="ban" data-nm="' + accEsc(a.name) + '">封号</button>') +
+        '</span></div>';
+    }
+    return h + '</div>';
+  }
+
+  function wbAccPage(){
+    const n = wbAccounts().length;
+    return '<div class="wb-panel"><h3>全服账号（' + n + '） · 点行查看详情</h3>' +
+      '<div class="wb-form" style="margin-bottom:12px"><input id="wbAccQ" placeholder="按昵称搜索全服账号" value="' + accEsc(WB.q || '') + '"></div>' +
+      wbAccTable(WB.q) + '</div>';
+  }
+
+  function wbNoticePage(){
+    let h = '<div class="wb-panel"><h3>发布全服公告</h3><div class="wb-form">' +
+      '<textarea id="wbNoticeText" placeholder="写一条公告，玩家进入首页时会看到"></textarea>' +
+      '<button id="wbNoticeSend">发布公告</button></div></div>';
+    const list = wbOps('notice').concat(opsLocal().filter(function(x){ return x.kind === 'notice'; }));
+    h += '<div class="wb-panel"><h3>历史公告</h3>';
+    if (!list.length) h += '<div class="wb-empty">还没有公告</div>';
+    else {
+      h += '<div class="wb-table">';
+      for (let i = 0; i < list.length && i < 12; i++){
+        h += '<div class="wb-tr" style="grid-template-columns:1fr 150px"><span>' + accEsc((list[i].payload || {}).text || '') + '</span><span>' + (list[i].created_at ? new Date(list[i].created_at).toLocaleString('zh-CN', {hour12: false}) : '') + '</span></div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function wbMailPage(){
+    const accs = wbAccounts();
+    let opts = '<option value="*">全服所有人</option>';
+    for (let i = 0; i < accs.length; i++) opts += '<option value="' + accEsc(accs[i].name) + '">' + accEsc(accs[i].name) + '</option>';
+    let h = '<div class="wb-panel"><h3>发送邮件 / 奖励</h3><div class="wb-form">' +
+      '<div class="row2"><select id="wbMailTo">' + opts + '</select><input id="wbMailPts" type="number" min="0" placeholder="奖励弈魂 ✦（可留空）"></div>' +
+      '<div class="row2"><input id="wbMailTitle" placeholder="邮件标题，例如 新手礼包"><input id="wbMailTag" placeholder="自定义名牌（可选），例如 春季赛冠军"></div>' +
+      '<textarea id="wbMailBody" placeholder="正文：说明奖励来源、活动信息或处罚通知"></textarea>' +
+      '<button id="wbMailSend">发送</button></div></div>';
+    const list = wbOps('mail').concat(opsLocal().filter(function(x){ return x.kind === 'mail'; }));
+    h += '<div class="wb-panel"><h3>已发邮件</h3>';
+    if (!list.length) h += '<div class="wb-empty">还没有发过邮件</div>';
+    else {
+      h += '<div class="wb-table">';
+      for (let i = 0; i < list.length && i < 10; i++){
+        const p = list[i].payload || {};
+        h += '<div class="wb-tr" style="grid-template-columns:1fr .8fr .6fr 150px"><span>' + accEsc(p.title || '') + '</span><span>' + accEsc(list[i].target === '*' ? '全服' : list[i].target) + '</span><span>' + (p.pts ? ('✦' + p.pts) : '—') + '</span><span>' + (list[i].created_at ? new Date(list[i].created_at).toLocaleString('zh-CN', {hour12: false}) : '') + '</span></div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function fbKey(row){
+    const p = (row && row.payload) || {};
+    return (row.target || '') + '|' + String(p.text || '').slice(0, 40);
+  }
+  function wbFbList(){
+    const el = wbOps('fb').concat(opsLocal().filter(function(x){ return x.kind === 'fb'; }));
+    const dd = wbOps('fbDone').concat(opsLocal().filter(function(x){ return x.kind === 'fbDone'; }));
+    const map = {};
+    for (let i = 0; i < dd.length; i++){
+      const p = dd[i].payload || {};
+      if (p.ref) map[p.ref] = p;
+    }
+    const seen = {}; const out = [];
+    for (let i = 0; i < el.length; i++){
+      const k = fbKey(el[i]);
+      if (seen[k]) continue;
+      seen[k] = 1;
+      const p = Object.assign({}, el[i].payload || {});
+      if (map[k]){ p.status = 'done'; p.reply = map[k].reply; p.pts = map[k].pts; }
+      out.push({target: el[i].target, payload: p, created_at: el[i].created_at, key: k});
+    }
+    return out.sort(function(a, b){ return (b.created_at || '') > (a.created_at || '') ? 1 : -1; });
+  }
+  function wbFbPage(){
+    const list = wbFbList();
+    let h = '<div class="wb-panel"><h3>待处理反馈 ' + list.filter(function(x){ return (x.payload || {}).status !== 'done'; }).length + ' 条</h3>';
+    if (!list.length) return h + '<div class="wb-empty">还没有收到反馈</div></div>';
+    h += '<div class="wb-table">';
+    for (let i = 0; i < list.length; i++){
+      const p = list[i].payload || {};
+      h += '<div class="wb-tr" style="grid-template-columns:1fr .7fr .8fr 90px"><span>' + accEsc((p.text || '').slice(0, 46)) + '</span>' +
+        '<span>' + accEsc(list[i].target || '—') + '</span><span>' + (p.status === 'done' ? '已回信' : '待处理') + '</span>' +
+        '<span class="wb-ops"><button data-fb="' + i + '">处理</button></span></div>';
+    }
+    h += '</div><div class="wb-panel" style="margin-top:12px" id="wbFbBox" style="display:none"></div></div>';
+    return h;
+  }
+  function wbFbOpen(idx){
+    const list = wbFbList();
+    const row = list[idx]; if (!row) return;
+    const p = row.payload || {};
+    const box = nEl('wbFbBox'); if (!box) return;
+    box.style.display = 'block';
+    box.innerHTML = '<h3>处理反馈 · ' + accEsc(row.target || '匿名') + '</h3>' +
+      '<div class="wb-form">' +
+      '<textarea readonly style="opacity:.75">' + accEsc(p.text || '') + '</textarea>' +
+      '<textarea id="wbFbReply" placeholder="回信内容">' + accEsc(p.reply || '') + '</textarea>' +
+      '<div class="row2"><input id="wbFbPts" type="number" min="0" value="' + (p.pts || 0) + '" placeholder="随信奖励 ✦">' +
+      '<button class="ghost" id="wbFbAI" style="justify-self:stretch">AI 生成回信</button></div>' +
+      '<button id="wbFbSend">发送回信并结案</button></div>';
+    const ai = nEl('wbFbAI');
+    if (ai) ai.addEventListener('click', function(){
+      const t = nEl('wbFbReply'); if (t) t.value = aiReply(p.text || '', row.target || '');
+    });
+    const sd = nEl('wbFbSend');
+    if (sd) sd.addEventListener('click', function(){
+      const t = (nEl('wbFbReply') || {}).value || '';
+      const pts = Math.max(0, Math.min(500, parseInt((nEl('wbFbPts') || {}).value || '0', 10) || 0));
+      if (!t.trim()){ gtoast('回信不能空'); return; }
+      opsPush('mail', row.target || '*', {title: '关于你的反馈', body: t, pts: pts, tag: ''});
+      opsPush('fbDone', row.target || '', {ref: row.key || fbKey(row), reply: t, pts: pts, status: 'done'});
+      gtoast('回信已发出' + (pts ? '，附 ✦' + pts : ''));
+      wbSwitch('fb');
     });
   }
-  function admUnban(id){
-    const it = ACC.list.filter(function(a){ return a.id === id; })[0];
-    if (!it) return;
-    accPull();
-    if (it.db) delete it.db.banned;
-    accWrite();
-    renderAdmin();
-    gtoast('已解封 ' + (it.name || '账号'));
+  function aiReply(text, who){
+    const s = String(text || '');
+    const hi = /卡|闪退|黑屏|打不开|加载|慢|崩/.test(s);
+    const rule = /规则|长将|禁手|判|和棋|步数|超时/.test(s);
+    const acc = /账号|登录|密码|昵称|名字|重名/.test(s);
+    const skin = /皮肤|棋盘|棋子|字体|特效|商城/.test(s);
+    const cheat = /作弊|外挂|刷分|不公平|挂/.test(s);
+    let body = who ? (who + '，你好。' ) : '你好。';
+    if (cheat) body += '你反映的对局公平性问题我们已经记录，并会核对相关对局的时间与走子记录；一经确认异常，会按规则处理并公示。';
+    else if (hi) body += '你遇到的卡顿/打不开已记录。请先强制刷新页面（Ctrl+F5）再试；如果仍不行，麻烦补充设备型号与浏览器版本，我们继续排查。';
+    else if (rule) body += '关于规则：现在长将/长捉连续 5 次后必须变招，90 步无吃子判和、70 步会提前提醒，联机每方 13 分钟总时、每步 45 秒、开局三步 15 秒。你描述的情况我们会复核判定是否符合这条。';
+    else if (acc) body += '账号相关问题已收到。昵称现在全局唯一、且不能含违规词；如果你原名字被占用，换一个即可，旧战绩不受影响。';
+    else if (skin) body += '外观相关的建议已记录。棋盘、棋子、字体与落子特效会继续打磨，你提到的细节我们会排进下一轮调整。';
+    else body += '你的反馈我们已经收到并转给对应同学，会在下一次更新里处理。感谢你把这局棋当回事。';
+    body += '\n\n—— 官方运营';
+    return body;
   }
+
+  function wbMailSend(){
+    const to = (nEl('wbMailTo') || {}).value || '*';
+    const title = ((nEl('wbMailTitle') || {}).value || '').trim();
+    const body = ((nEl('wbMailBody') || {}).value || '').trim();
+    const pts = Math.max(0, Math.min(8888, parseInt((nEl('wbMailPts') || {}).value || '0', 10) || 0));
+    const tag = ((nEl('wbMailTag') || {}).value || '').trim().slice(0, 8);
+    if (!title){ gtoast('标题不能空'); return; }
+    opsPush('mail', to, {title: title, body: body, pts: pts, tag: tag});
+    gtoast('已发送给 ' + (to === '*' ? '全服' : to));
+    wbSwitch('mail');
+  }
+  function wbNoticeSend(){
+    const t = ((nEl('wbNoticeText') || {}).value || '').trim();
+    if (!t){ gtoast('公告不能空'); return; }
+    opsPush('notice', '*', {text: t});
+    applyNotice();
+    gtoast('公告已发布');
+    wbSwitch('notice');
+  }
+
+  // 玩家侧：公告横幅
+  function applyNotice(){
+    const a = wbAllOps().filter(function(x){ return x.kind === 'notice'; });
+    const box = nEl('coverNotice');
+    if (!box) return;
+    if (!a.length){ box.style.display = 'none'; return; }
+    box.style.display = '';
+    box.innerHTML = '<b>公告</b><span>' + accEsc((a[0].payload || {}).text || '') + '</span>';
+  }
+
+  // 玩家侧：邮件箱
+  function mailFor(name){
+    if (!name) return [];
+    const all = wbOps('mail').concat(opsLocal().filter(function(x){ return x.kind === 'mail'; }));
+    const out = [];
+    for (let i = 0; i < all.length; i++){
+      const t = all[i].target || '';
+      if (t === '*' || t === name) out.push(all[i]);
+    }
+    return out;
+  }
+  function mailReadSet(){
+    try{ return JSON.parse(localStorage.getItem('xq_mail_read_v1') || '{}') || {}; }catch(err){ return {}; }
+  }
+  function mailMarkRead(k){
+    const m = mailReadSet(); m[k] = 1;
+    try{ localStorage.setItem('xq_mail_read_v1', JSON.stringify(m)); }catch(err){}
+  }
+  function renderMailBox(){
+    const box = nEl('mailList'), n = nEl('mailN');
+    if (!box) return;
+    const name = (DB && DB.player && DB.player.name) || '';
+    const list = mailFor(name);
+    const rd = mailReadSet();
+    if (n) n.textContent = list.length + ' 封';
+    if (!list.length){ box.innerHTML = '<div class="wb-empty" style="padding:14px">暂时没有邮件</div>'; return; }
+    let h = '';
+    for (let i = 0; i < list.length; i++){
+      const m = list[i], p = m.payload || {};
+      const k = (m.created_at || '') + '|' + (p.title || '');
+      const got = !!rd[k];
+      h += '<div class="mail-item"><b>' + accEsc(p.title || '邮件') + '</b><span>' + accEsc((p.body || '').slice(0, 40)) +
+        (p.pts ? ' · ✦' + p.pts : '') + (p.tag ? ' · 名牌「' + accEsc(p.tag) + '」' : '') + '</span>' +
+        (got ? '<span style="color:#7e786d">已领取</span>' : '<button data-mail="' + i + '">领取</button>') + '</div>';
+    }
+    box.innerHTML = h;
+  }
+  function mailClaim(i){
+    const name = (DB && DB.player && DB.player.name) || '';
+    const list = mailFor(name);
+    const m = list[i]; if (!m) return;
+    const p = m.payload || {};
+    const k = (m.created_at || '') + '|' + (p.title || '');
+    if (mailReadSet()[k]) return;
+    if (p.pts){ DB.points = (DB.points || 0) + p.pts; }
+    if (p.tag){ DB.player.tag = String(p.tag).slice(0, 8); }
+    dbSave(); try{ updateWallet(); }catch(err){}
+    mailMarkRead(k);
+    renderMailBox();
+    try{ renderProfile(); }catch(err){}
+    gtoast('已领取' + (p.pts ? ' ✦' + p.pts : '') + (p.tag ? ' · 名牌「' + p.tag + '」' : ''));
+  }
+
+  function renderAdmin(tab){
+    if (!isOfficialDb(DB)){ gtoast('工作台只对官方账号开放'); nav('cover'); return; }
+    if (tab) WB.tab = tab;
+    const body = nEl('wbBody');
+    if (!body) return;
+    if (nEl('wbWho')) nEl('wbWho').textContent = (DB.player && DB.player.name ? DB.player.name : '官方') + ' · 全权限';
+    let html = '';
+    if (WB.tab === 'dash') html = wbDash();
+    else if (WB.tab === 'acc') html = wbAccPage();
+    else if (WB.tab === 'notice') html = wbNoticePage();
+    else if (WB.tab === 'mail') html = wbMailPage();
+    else html = wbFbPage();
+    body.innerHTML = html;
+    if (WB.tab === 'dash') { try{ wbDraw(body); }catch(err){} }
+    if (WB.tab === 'acc'){
+      const qi = nEl('wbAccQ');
+      if (qi){
+        qi.addEventListener('keydown', function(e){
+          if (e.key === 'Enter'){ WB.q = this.value.trim(); renderAdmin(); }
+        });
+        qi.addEventListener('blur', function(){ if (this.value.trim() !== (WB.q || '')){ WB.q = this.value.trim(); renderAdmin(); } });
+      }
+      const tbl = body.querySelector('.wb-table');
+      if (tbl) tbl.addEventListener('click', function(e){
+        const b = e.target.closest('button[data-op]');
+        if (b){ e.stopPropagation(); wbOp(b.dataset.op, b.dataset.nm); return; }
+        const row0 = e.target.closest('.wb-row');
+        if (row0) wbOpenAcc(row0.dataset.nm);
+      });
+    }
+    if (WB.tab === 'fb'){
+      const btns = body.querySelectorAll('[data-fb]');
+      for (let i = 0; i < btns.length; i++){
+        btns[i].addEventListener('click', function(){ wbFbOpen(parseInt(this.dataset.fb, 10)); });
+      }
+    }
+    const qs = body.querySelectorAll('[data-goto]');
+    for (let i = 0; i < qs.length; i++){
+      qs[i].addEventListener('click', function(){ wbSwitch(this.dataset.goto); });
+    }
+    const ns = nEl('wbNoticeSend'); if (ns) ns.addEventListener('click', wbNoticeSend);
+    const ms = nEl('wbMailSend'); if (ms) ms.addEventListener('click', wbMailSend);
+  }
+
+  function wbOp(kind, name){
+    if (!name) return;
+    if (kind === 'ban'){
+      showConfirm('封禁「' + name + '」', '封号后该账号无法开局、无法领奖、无法切换进入，可随时解封。', function(){
+        opsPush('ban', name, {at: Date.now()});
+        syncBans(); renderAdmin(); gtoast('已封禁 ' + name);
+      });
+    } else if (kind === 'unban'){
+      opsPush('unban', name, {at: Date.now()});
+      syncBans(); renderAdmin(); gtoast('已解封 ' + name);
+    } else if (kind === 'warn'){
+      opsPush('warn', name, {text: '破坏游戏环境的行为已记录，再犯将限制功能。', at: Date.now()});
+      gtoast('已警告 ' + name);
+      renderAdmin();
+    } else if (kind === 'limit'){
+      opsPush('limit', name, {net: false, shop: false, at: Date.now()});
+      gtoast('已限制 ' + name + ' 的联机与商城');
+      renderAdmin();
+    }
+  }
+
+  function wbOpenAcc(name){
+    const a = wbAccounts().filter(function(x){ return x.name === name; })[0];
+    const dr = nEl('wbDrawer'), body = nEl('wbDrawerBody');
+    if (!dr || !body || !a) return;
+    const dims = fiveDims(a);
+    const ban = wbBanOf(name);
+    let hist = '';
+    const local = a.local && a.local.db ? (a.local.db.games || []) : [];
+    for (let i = 0; i < local.length && i < 8; i++){
+      const g = local[i];
+      hist += '<div>' + (g.result === 'win' ? '胜' : (g.result === 'draw' ? '和' : '负')) + ' · ' + (g.mate || '对局') + ' · ' + (g.plies || 0) + ' 手</div>';
+    }
+    if (!hist) hist = '<div>本机暂无对局记录</div>';
+    body.innerHTML =
+      '<h3>' + accEsc(name) + '</h3>' +
+      '<div class="sub">' + (a.src || '') + (a.local && isOfficialDb(a.local.db) ? ' · 官方账号' : '') + '</div>' +
+      '<div class="kv">' +
+        '<b>总对局</b><span>' + a.games + ' 局</span>' +
+        '<b>胜 / 和</b><span>' + a.win + ' / ' + a.draw + '</span>' +
+        '<b>平均手数</b><span>' + (a.games ? Math.round(a.plies / a.games) : 0) + '</span>' +
+        '<b>注册时间</b><span>' + (a.created ? new Date(a.created).toLocaleString('zh-CN', {hour12: false}) : '云端未记录') + '</span>' +
+        '<b>最近登录</b><span>' + (a.last ? new Date(a.last).toLocaleString('zh-CN', {hour12: false}) : (a.created ? '注册后未开局' : '—')) + '</span>' +
+        '<b>当前状态</b><span>' + (ban ? '已封禁' : (wbLimitOf(name) ? '功能受限' : '正常')) + '</span>' +
+      '</div>' +
+      '<h3 style="margin-top:18px;font-size:13px">能力五维</h3>' +
+      '<canvas id="wbRadar"></canvas>' +
+      '<h3 style="margin-top:14px;font-size:13px">最近对局</h3>' +
+      '<div class="hist">' + hist + '</div>' +
+      '<div class="wb-form" style="margin-top:16px"><div class="row2">' +
+        '<button id="wbDBAction">' + (ban ? '解封该账号' : '封禁该账号') + '</button>' +
+        '<button class="ghost" id="wbDWarn">发警告</button></div></div>';
+    dr.classList.add('on');
+    const cv = nEl('wbRadar');
+    if (cv){
+      const w = cv.clientWidth || 380, h2 = 180, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = w * dpr; cv.height = h2 * dpr;
+      const cx = cv.getContext('2d'); cx.scale(dpr, dpr);
+      const cxx = w / 2, cyy = h2 / 2 + 4, R = Math.min(w / 2 - 34, h2 / 2 - 14);
+      cx.strokeStyle = 'rgba(255,255,255,.1)';
+      for (let k = 1; k <= 4; k++){
+        cx.beginPath();
+        for (let i = 0; i < 5; i++){
+          const ang = -Math.PI / 2 + i * Math.PI * 2 / 5;
+          const x = cxx + Math.cos(ang) * R * k / 4, y = cyy + Math.sin(ang) * R * k / 4;
+          if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+        }
+        cx.closePath(); cx.stroke();
+      }
+      cx.beginPath();
+      for (let i = 0; i < 5; i++){
+        const ang = -Math.PI / 2 + i * Math.PI * 2 / 5;
+        const r2 = R * (dims[i].v / 100);
+        const x = cxx + Math.cos(ang) * r2, y = cyy + Math.sin(ang) * r2;
+        if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+      }
+      cx.closePath();
+      cx.fillStyle = 'rgba(217,184,114,.22)'; cx.fill();
+      cx.strokeStyle = '#d9b872'; cx.lineWidth = 1.4; cx.stroke();
+      cx.fillStyle = 'rgba(240,226,196,.85)'; cx.font = '10.5px "Noto Sans SC",sans-serif';
+      for (let i = 0; i < 5; i++){
+        const ang = -Math.PI / 2 + i * Math.PI * 2 / 5;
+        cx.fillText(dims[i].k, cxx + Math.cos(ang) * (R + 16) - 10, cyy + Math.sin(ang) * (R + 16) + 3);
+      }
+    }
+    const dba = nEl('wbDBAction');
+    if (dba) dba.addEventListener('click', function(){ dr.classList.remove('on'); wbOp(ban ? 'unban' : 'ban', name); });
+    const dw = nEl('wbDWarn');
+    if (dw) dw.addEventListener('click', function(){ wbOp('warn', name); });
+  }
+
+  function syncBans(){
+    try{
+      const a = wbAllOps().filter(function(x){ return x.kind === 'ban' || x.kind === 'unban'; });
+      const map = {};
+      for (let i = a.length - 1; i >= 0; i--) map[a[i].target] = (a[i].kind === 'ban');
+      accPull();
+      for (let i = 0; i < ACC.list.length; i++){
+        const it = ACC.list[i];
+        const nm = it.name || ((it.db || {}).player || {}).name;
+        if (!nm) continue;
+        if (map[nm] === true){ it.db = it.db || dbDefault(); it.db.banned = {at: Date.now(), by: '官方'}; }
+        else if (map[nm] === false && it.db) delete it.db.banned;
+      }
+      accWrite();
+    }catch(err){}
+  }
+
   function adminBindUI(){
     if (adminBindUI.done) return;
     adminBindUI.done = true;
-    const rows = nEl('admRows');
-    if (rows){
-      rows.addEventListener('click', function(e){
-        const b = e.target.closest('button[data-ban]');
-        if (b){ admBan(b.dataset.ban); return; }
-        const u = e.target.closest('button[data-unban]');
-        if (u) admUnban(u.dataset.unban);
-      });
-    }
+    const navEl = nEl('wbNav');
+    if (navEl) navEl.addEventListener('click', function(e){
+      const b = e.target.closest('button[data-wb]');
+      if (b) wbSwitch(b.dataset.wb);
+    });
     const back = nEl('admBack');
     if (back) back.addEventListener('click', function(){ nav('cover'); });
-    setInterval(function(){ if (curScreen === 'admin') { try{ renderAdmin(); }catch(err){} } }, 1500);
+    const dx = nEl('wbDrawerX');
+    if (dx) dx.addEventListener('click', function(){ nEl('wbDrawer').classList.remove('on'); });
+    const mail = nEl('mailList');
+    if (mail) mail.addEventListener('click', function(e){
+      const b = e.target.closest('button[data-mail]');
+      if (b) mailClaim(parseInt(b.dataset.mail, 10));
+    });
+    const mb = nEl('accMailBtn');
+    if (mb) mb.addEventListener('click', function(){ renderMailBox(); gtoast('邮件已刷新'); });
+    const fb = nEl('accFbBtn');
+    if (fb) fb.addEventListener('click', function(){ const p = nEl('fbPop'); if (p) p.classList.add('on'); });
+    const fc = nEl('fbCancel');
+    if (fc) fc.addEventListener('click', function(){ nEl('fbPop').classList.remove('on'); });
+    const fs = nEl('fbSend');
+    if (fs) fs.addEventListener('click', function(){
+      const t = ((nEl('fbText') || {}).value || '').trim();
+      if (!t){ gtoast('先写点内容'); return; }
+      const name = (DB && DB.player && DB.player.name) || '';
+      opsPush('fb', name, {text: t, status: 'new', ts: Date.now()});
+      nEl('fbText').value = '';
+      nEl('fbPop').classList.remove('on');
+      gtoast('反馈已提交，官方会通过邮件回复');
+    });
+    setInterval(function(){
+      if (curScreen === 'admin' && WB.tab === 'dash'){ try{ renderAdmin(); }catch(err){} }
+    }, 6000);
+    try{ applyNotice(); }catch(err){}
   }
 
   // ---------- 开局（可指定起始局面） ----------
@@ -10842,11 +11620,33 @@
     try{ const raw = localStorage.getItem(ACC_KEY); if (raw) saved = JSON.parse(raw); }catch(err){ saved = null; }
     if (saved && Array.isArray(saved.list) && saved.list.length){
       ACC = saved;
+      let oid = '';
+      try{ oid = localStorage.getItem('xq_official_id_v1') || ''; }catch(err){ oid = ''; }
+      if (!oid){
+        let best = null;
+        for (let i = 0; i < ACC.list.length; i++){
+          const d = ACC.list[i].db || {};
+          const nm = (d.player && d.player.name) || ACC.list[i].name || '';
+          if ((d.points || 0) >= 8888 && (nm === '我的账号' || !best)) best = ACC.list[i];
+        }
+        if (!best){
+          for (let i = 0; i < ACC.list.length; i++){
+            if (!best || (ACC.list[i].created || 0) < (best.created || 0)) best = ACC.list[i];
+          }
+        }
+        if (best){ oid = best.id; try{ localStorage.setItem('xq_official_id_v1', oid); }catch(err){} }
+      }
       for (let i = 0; i < ACC.list.length; i++){
         const it = ACC.list[i];
         if (!it.id) it.id = accId();
         if (!it.db || !Array.isArray(it.db.games)) it.db = dbDefault();
         if (!it.db.player) it.db.player = dbDefault().player;
+        it.db.official = (it.id === oid);
+        it.db.vip = it.db.official;
+        if (!it.db.official){
+          delete it.db.seed8888;
+          if (!(it.db.games || []).length && (it.db.points || 0) > 300) it.db.points = 300;
+        }
         hardOfficial(it.db);
         if (!it.name) it.name = it.db.player.name || '无名棋士';
         it.created = it.created || Date.now();
@@ -10859,7 +11659,11 @@
       if (!DB.player.name || DB.player.name === '无名棋士'){
         DB.player.name = '我的账号';
       }
-      ACC = {cur: '', list: [{id: accId(), name: DB.player.name, pin: '', created: Date.now(), db: DB}]};
+      const firstId = accId();
+      DB.official = true; DB.vip = true;
+      hardOfficial(DB);
+      try{ localStorage.setItem('xq_official_id_v1', firstId); }catch(err){}
+      ACC = {cur: '', list: [{id: firstId, name: DB.player.name, pin: '', created: Date.now(), db: DB}]};
       ACC.cur = ACC.list[0].id;
     }
     accWrite();
@@ -10996,6 +11800,7 @@
     const commit = function(){
       accPull();
       const db = dbDefault();
+      db.official = false; db.vip = false; delete db.seed8888;
       db.player.name = nm;
       db.player.since = Date.now();
       const id = accId();
@@ -11090,7 +11895,8 @@
     const st = accStat(DB);
     const init = (DB.player.name || '棋').slice(0, 1);
     if (accAvaEl) accAvaEl.textContent = init;
-    if (accNameEl) accNameEl.textContent = DB.player.name || '无名棋士';
+    if (accNameEl) accNameEl.textContent = (DB.player.name || '无名棋士') + (DB.player.tag ? ' · ' + DB.player.tag : '');
+    try{ renderMailBox(); }catch(err){}
     const since = new Date(DB.player.since || Date.now());
     const rating = DB.player.rating || 1200;
     if (accMetaEl){
@@ -11197,7 +12003,7 @@
       get land(){ return land; }, setLandT: function(k){ if (land) land.t0 = performance.now() - k*1000; },
       NET: NET, NET_SID: NET_SID, netQuickMatch: netQuickMatch, netBegin: netBegin, netOnMsg: netOnMsg, netHostStart: netHostStart, netJoinStart: netJoinStart,
       playMove: playMove, CLOUD: CLOUD, cloudReady: cloudReady, verProbe: verProbe,
-      netUndoNow: netUndoNow, renderAdmin: renderAdmin, admBan: admBan, admUnban: admUnban,
+      netUndoNow: netUndoNow, renderAdmin: renderAdmin, wbOp: wbOp, wbFetch: wbFetch, syncBans: syncBans,
       presOf: presOf, suspicionOf: suspicionOf, startFrom: startFrom,
       geo: function(){ return {CELL:CELL, MX:MX, MY:MY, CW:CW, CH:CH, DPR:DPR, FLIP:FLIP,
         yr4: yr(4), yr5: yr(5), ry:(yr(4)+yr(5))/2,
