@@ -1979,7 +1979,7 @@
         <input id="accNewPin" maxlength="4" inputmode="numeric" placeholder="4 位密码（可留空）">
         <button id="accNewBtn">注册</button>
       </div>
-      <p class="acc-note" style="margin-top:10px">账号与战绩只保存在这台设备的浏览器里。<br>你之前积累的战绩已经自动归入当前账号，不会丢。</p>
+      <p class="acc-note" style="margin-top:10px">昵称 2–10 字，只能用中文、字母、数字或下划线；<br>不能含违规词，且全局唯一——取过的名字会进账号库，别人无法再用。</p>
     </section>
   </div>
 </div>
@@ -10534,35 +10534,110 @@
     }
   }
 
-  function accCreate(name, pin){
-    name = (name || '').replace(/\s+/g, ' ').trim().slice(0, 10);
-    if (!name){ accFlashInput(); return; }
-    for (let i = 0; i < ACC.list.length; i++){
-      if (ACC.list[i].name === name){ name = name + '·2'; }
+  // ---------- 昵称规则：敏感词过滤 + 全局唯一占用 ----------
+  const NAMES_KEY = 'xq_names_v1';
+  const NAME_BAD = ['傻逼','傻b','煞笔','沙比','蠢货','蠢猪','贱人','贱货','狗东西','狗屎','吃屎',
+    '操你','草你','妈的','尼玛','滚蛋','去死','废物','垃圾人','骗子','外挂','代练','刷分','开挂',
+    '官方','管理员','客服','gm','admin','administrator','root'];
+  function nameNorm(n){ return String(n == null ? '' : n).replace(/[\s\u3000]+/g, '').toLowerCase(); }
+  function nameLib(){
+    let o = {};
+    try{ o = JSON.parse(localStorage.getItem(NAMES_KEY) || '{}') || {}; }catch(err){ o = {}; }
+    try{
+      for (let i = 0; i < ACC.list.length; i++){
+        const k = nameNorm(ACC.list[i].name);
+        if (k && !o[k]) o[k] = {id: ACC.list[i].id, at: ACC.list[i].created || Date.now()};
+      }
+    }catch(err){}
+    return o;
+  }
+  function nameLibSet(map){ try{ localStorage.setItem(NAMES_KEY, JSON.stringify(map)); }catch(err){} }
+  function nameClaim(name, id){
+    const k = nameNorm(name);
+    if (!k) return;
+    const lib = nameLib();
+    if (!lib[k]){ lib[k] = {id: id || '', at: Date.now()}; nameLibSet(lib); }
+  }
+  function nameShapeOk(s){
+    if (s.length < 2) return '名字至少 2 个字';
+    if (s.length > 10) return '名字最多 10 个字';
+    if (!/^[\u4e00-\u9fa5A-Za-z0-9_·•]+$/.test(s)) return '只能用中文、字母、数字或下划线';
+    if (/^[\d_·•]+$/.test(s)) return '名字不能是纯数字或符号';
+    return '';
+  }
+  function nameCheck(n){
+    const s = String(n || '').replace(/[\s\u3000]+/g, ' ').trim();
+    const shape = nameShapeOk(s);
+    if (shape) return {ok: false, msg: shape};
+    const low = s.toLowerCase();
+    for (let i = 0; i < NAME_BAD.length; i++){
+      if (low.indexOf(NAME_BAD[i]) >= 0) return {ok: false, msg: '“' + s + '”里有不允许的词，换一个吧'};
     }
-    accPull();
-    const db = dbDefault();
-    db.player.name = name;
-    db.player.since = Date.now();
-    const id = accId();
-    ACC.list.push({id: id, name: name, pin: (pin || '').replace(/\D/g, '').slice(0, 4), created: Date.now(), db: db});
-    ACC.cur = id;
-    DB = db;
-    accWrite();
-    dbSave();
-    renderAccount();
-    updateCover();
-    try{ renderProfile(); }catch(err){}
-    setTip('');
+    if (/(.)\1{3,}/.test(s)) return {ok: false, msg: '名字里重复字太多了，换一个吧'};
+    if (nameLib()[nameNorm(s)]) return {ok: false, msg: '“' + s + '”已经被占用，换一个吧'};
+    return {ok: true, msg: ''};
+  }
+  function nameWithTimeout(pr, ms){
+    return Promise.race([pr, new Promise(function(res){ setTimeout(function(){ res(false); }, ms); })]);
+  }
+  function nameTakenCloud(n){
+    try{
+      if (typeof cloudReady !== 'function' || !cloudReady()) return Promise.resolve(false);
+      return cloudApi('xq_names?select=name&name=eq.' + encodeURIComponent(n) + '&limit=1')
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(rows){ return Array.isArray(rows) && rows.length > 0; })
+        .catch(function(){ return false; });
+    }catch(err){ return Promise.resolve(false); }
+  }
+  function nameClaimCloud(n, id){
+    try{
+      if (typeof cloudReady !== 'function' || !cloudReady()) return Promise.resolve(true);
+      const row = {name: n, owner: String(id || '')};
+      return cloudApi('xq_names', {method: 'POST', headers: {'Prefer': 'return=minimal'},
+        body: JSON.stringify([row])})
+        .then(function(r){ return r.status === 201 || r.status === 200 || r.status === 204; })
+        .catch(function(){ return true; });
+    }catch(err){ return Promise.resolve(true); }
   }
 
-  function accFlashInput(){
+  function accCreate(name, pin, onOk){
+    const nm = String(name || '').replace(/[\s\u3000]+/g, ' ').trim();
+    const chk = nameCheck(nm);
+    if (!chk.ok){ setTip(chk.msg); accFlashInput(chk.msg); return; }
+    const commit = function(){
+      accPull();
+      const db = dbDefault();
+      db.player.name = nm;
+      db.player.since = Date.now();
+      const id = accId();
+      ACC.list.push({id: id, name: nm, pin: (pin || '').replace(/\D/g, '').slice(0, 4), created: Date.now(), db: db});
+      ACC.cur = id;
+      DB = db;
+      accWrite();
+      dbSave();
+      nameClaim(nm, id);
+      nameClaimCloud(nm, id);
+      renderAccount();
+      updateCover();
+      try{ renderProfile(); }catch(err){}
+      setTip('');
+      if (onOk) onOk();
+    };
+    nameWithTimeout(nameTakenCloud(nm), 1500).then(function(taken){
+      if (taken){ setTip('“' + nm + '”已经被别人注册了，换一个吧'); accFlashInput('这个名字有人在用了'); return; }
+      commit();
+    }).catch(function(){ commit(); });
+  }
+
+  function accFlashInput(msg){
     const el = document.getElementById('accNewName');
     if (!el) return;
+    let ph = el.getAttribute('data-ph');
+    if (!ph){ ph = el.placeholder; el.setAttribute('data-ph', ph); }
     el.style.borderColor = 'rgba(212,85,63,.7)';
-    el.placeholder = '先给账号起个名字';
+    el.placeholder = msg || '先给账号起个名字';
     try{ el.focus(); }catch(err){}
-    setTimeout(function(){ el.style.borderColor = ''; }, 1400);
+    setTimeout(function(){ el.style.borderColor = ''; el.placeholder = ph; }, 1800);
   }
 
   function accDelete(id){
@@ -10590,12 +10665,21 @@
     if (!cur) return;
     accAskPin('修改昵称', '给「' + cur.name + '」换个新名字', 'text').then(function(v){
       if (v === null) return;
-      const nm = (v || '').trim().slice(0, 10);
+      const nm = (v || '').trim();
       if (!nm){ renderAccount(); return; }
-      DB.player.name = nm;
-      cur.name = nm;
-      accRefresh();
-      try{ renderProfile(); }catch(err){}
+      const chk = nameCheck(nm);
+      if (!chk.ok){ setTip(chk.msg); renderAccount(); return; }
+      nameWithTimeout(nameTakenCloud(nm), 1500).then(function(taken){
+        if (taken){ setTip('“' + nm + '”已经被别人注册了'); renderAccount(); return; }
+        const cc = accCurAcc();
+        if (!cc) return;
+        DB.player.name = nm;
+        cc.name = nm;
+        nameClaim(nm, cc.id);
+        nameClaimCloud(nm, cc.id);
+        accRefresh();
+        try{ renderProfile(); }catch(err){}
+      });
     });
   }
 
@@ -10663,8 +10747,7 @@
   document.getElementById('accNewBtn').addEventListener('click', function(){
     const nm = document.getElementById('accNewName');
     const pn = document.getElementById('accNewPin');
-    accCreate(nm.value, pn.value);
-    nm.value = ''; pn.value = '';
+    accCreate(nm.value, pn.value, function(){ nm.value = ''; pn.value = ''; });
   });
   document.getElementById('accNewName').addEventListener('keydown', function(e){
     if (e.key === 'Enter') document.getElementById('accNewBtn').click();
