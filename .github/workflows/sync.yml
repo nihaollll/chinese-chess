@@ -1,0 +1,32 @@
+name: sync-chess
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync.yml'
+      - 'sync-version.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest build
+        run: |
+          curl -L --fail --max-time 180 -o index.html "https://aka.doubaocdn.com/s/dUBnbeh2fJ"
+          ls -l index.html
+      - name: Commit index.html
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "sync latest build $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
