@@ -1557,6 +1557,55 @@
     .adm-tr span:nth-child(n+4){display:none;}
     .adm-kpi{grid-template-columns:repeat(2,1fr);}
   }
+
+  /* ===== 联机对局：棋盘左右浮层 ===== */
+  .net-hud{position:absolute; z-index:15; display:none; flex-direction:column; gap:6px;
+    padding:9px 10px; border-radius:12px;
+    background:linear-gradient(180deg, rgba(24,28,30,.86), rgba(15,18,20,.94));
+    border:1px solid rgba(217,184,114,.22);
+    box-shadow:0 16px 38px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.03);
+    backdrop-filter:blur(7px);}
+  .net-hud.on{display:flex;}
+  .net-hud-l{left:16px; bottom:16px; width:158px;}
+  .net-hud-r{right:16px; bottom:16px; width:236px;}
+  .net-hud .h-tag{font-size:10.5px; letter-spacing:.7px; color:#8d877b;}
+  .net-hud .h-btns{display:grid; grid-template-columns:1fr 1fr; gap:5px;}
+  .net-hud button{font:500 11.5px/1.2 "Noto Sans SC",system-ui,sans-serif; color:#ddd2bb; cursor:pointer;
+    padding:7px 8px; border-radius:8px; border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.045); white-space:nowrap; transition:.14s;}
+  .net-hud button:hover:not(:disabled){border-color:rgba(217,184,114,.5); color:#f4ead2; background:rgba(217,184,114,.09);}
+  .net-hud button:disabled{opacity:.4; cursor:not-allowed;}
+  .net-chat-log{display:flex; flex-direction:column; gap:3px; min-height:14px;}
+  .net-chat-log div{font-size:11px; line-height:1.45; color:#cfc6b3;}
+  .net-emoji{display:flex; gap:4px;}
+  .net-emoji button{flex:1; font-size:14px; padding:5px 0; line-height:1;}
+  .net-cd{font-size:10.5px; color:#8d877b; letter-spacing:.4px;}
+  .net-cd.hot{color:#d9b872;}
+  /* 规则弹窗 */
+  .rule-pop{position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center;
+    background:rgba(6,8,9,.62); backdrop-filter:blur(3px);}
+  .rule-pop.on{display:flex;}
+  .rule-card{width:min(360px,86vw); padding:22px 22px 16px; border-radius:16px;
+    background:linear-gradient(180deg,#14181a,#0f1214); border:1px solid rgba(217,184,114,.3);
+    box-shadow:0 26px 60px rgba(0,0,0,.6); text-align:center; animation:ruleIn .22s ease-out;}
+  @keyframes ruleIn{from{transform:translateY(10px) scale(.97); opacity:0;} to{transform:none; opacity:1;}}
+  .rule-card h3{margin:0 0 8px; font-size:16px; color:#f0e2c4; letter-spacing:1px;}
+  .rule-card p{margin:0 0 16px; font-size:12.5px; line-height:1.75; color:#a9a294;}
+  .rule-card button{font:500 13px/1 "Noto Sans SC",sans-serif; color:#14181a; cursor:pointer;
+    padding:10px 22px; border-radius:9px; border:0;
+    background:linear-gradient(180deg,#e2c88c,#cba85f);}
+  /* 棋钟 */
+  .clk-bar{display:none; gap:8px; align-items:center; font-size:11.5px; color:#cfc6b3;
+    padding:6px 10px; border-radius:9px; background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);}
+  .clk-bar.on{display:flex;}
+  .clk-bar b{font-weight:600; letter-spacing:.5px; color:#efd9a8; font-variant-numeric:tabular-nums;}
+  .clk-bar .clk-side{padding:2px 7px; border-radius:6px; border:1px solid rgba(255,255,255,.1);}
+  .clk-bar .clk-side.turn{border-color:rgba(217,184,114,.55); color:#f4ead2; background:rgba(217,184,114,.1);}
+  .clk-bar .clk-warn{color:#f0a591;}
+  .rule-card .rule-acts{display:flex; gap:8px; justify-content:center;}
+  .rule-card .ghost{background:rgba(255,255,255,.06); color:#d7cdb8; border:1px solid rgba(255,255,255,.14);}
+  .rule-card .ghost:hover{background:rgba(255,255,255,.1);}
 </style>
 </head>
 <body>
@@ -1706,6 +1755,37 @@
         </div>
       </div>
     </div>
+    <div class="clk-bar" id="clkBar">
+      <span class="clk-side" id="clkMine">你 —</span>
+      <span class="clk-side" id="clkPeer">对手 —</span>
+      <span id="clkStep">本步 —</span>
+    </div>
+    <div class="net-hud net-hud-l" id="netHudL">
+      <div class="h-tag">对局操作</div>
+      <div class="h-btns">
+        <button data-hud="hint">提示</button>
+        <button data-hud="draw">求和</button>
+        <button data-hud="undo">悔棋</button>
+        <button data-hud="resign">认输</button>
+      </div>
+    </div>
+    <div class="net-hud net-hud-r" id="netHudR">
+      <div class="h-tag">说两句 <span id="netCd" class="net-cd">可以发言</span></div>
+      <div class="net-chat-log" id="netChatLog"></div>
+      <div class="h-btns">
+        <button data-chat="快点吧，我等的花都谢了">催一手</button>
+        <button data-chat="这步，有点厉害">夸一句</button>
+        <button data-chat="承让承让">客气</button>
+        <button data-chat="要不这局和了吧？">求和</button>
+      </div>
+      <div class="net-emoji">
+        <button data-chat="👍">👍</button>
+        <button data-chat="😂">😂</button>
+        <button data-chat="🤝">🤝</button>
+        <button data-chat="😏">😏</button>
+        <button data-chat="🙏">🙏</button>
+      </div>
+    </div>
     <div class="curve-box" id="curveBox">
       <div class="curve-head">
         <b>局势曲线</b>
@@ -1802,7 +1882,7 @@
       </div>
     </div>
 
-    <div class="block">
+    <div class="block" id="anaBlock">
       <div class="block-title"><span>局面分析</span><b class="val even" id="evalTxt">均势</b></div>
       <div class="evalbar">
         <div class="eb-fill" id="evalFill"></div>
@@ -1981,6 +2061,14 @@
       </div>
       <p class="acc-note" style="margin-top:10px">昵称 2–10 字，只能用中文、字母、数字或下划线；<br>不能含违规词，且全局唯一——取过的名字会进账号库，别人无法再用。</p>
     </section>
+  </div>
+</div>
+
+<div class="rule-pop" id="rulePop">
+  <div class="rule-card">
+    <h3 id="ruleTitle">规则提示</h3>
+    <p id="ruleText"></p>
+    <div class="rule-acts"><button id="ruleOk">知道了</button><button id="ruleNo" class="ghost">取消</button></div>
   </div>
 </div>
 
@@ -2957,6 +3045,8 @@
   const diffLabel = document.getElementById('diffLabel');
   const tipEl = document.getElementById('tip');
   const undoBtn = document.getElementById('undoBtn');
+  const anaBlock = document.getElementById('anaBlock');
+  const ovReviewEl = document.getElementById('ovReview');
   const hintBtn = document.getElementById('hintBtn');
   const restartBtn = document.getElementById('restartBtn');
   const soundBtn = document.getElementById('soundBtn');
@@ -4641,6 +4731,7 @@
     sound: true,
     token: 0,
     plyCount: 0,
+    limitWarned: false,
     posCounts: {},
     resultTitle: '',
     resultSub: '',
@@ -5486,6 +5577,7 @@
 
   function endGame(winnerRed, reason, mateName){
     game.over = true;
+    if (game.net) liveClear();
     game.rewardText = '';
     game.ratingDelta = 0;
     game.thinking = false;
@@ -5870,6 +5962,7 @@
     ovMate.textContent = game.mateName || '';
     ovMate.classList.toggle('on', !!game.mateName);
     ovBtn.textContent = game.net ? '回联机页' : '再来一局';
+    if (ovReviewEl) ovReviewEl.style.display = game.net ? 'none' : '';
     overlay.classList.add('show');
     if (game.mateName) setTimeout(function(){
       if (game.mateName) playMateFx(game.mateName);
@@ -6043,6 +6136,15 @@
   // ---------- 走子 ----------
   function playMove(mv){
     if (!mv) return;
+    if (!NET.applying && !game.over){
+      let ban = null;
+      try{ ban = forbiddenFor(game.turnRed); }catch(err){ ban = null; }
+      if (ban && ban.indexOf(mv) >= 0){
+        rulePop('长将禁手 · 必须变招', '这一方已连续将军（或长捉）5 次，规则要求下一步必须变招，不能再用同一子将军。');
+        setTip('禁手：连续长将 5 次，必须先变招');
+        return;
+      }
+    }
     const from = mv >> 7, to = mv & 127;
     const p = board[from];
     const movedRed = p > 0;
@@ -6074,8 +6176,12 @@
       endGame(movedRed, chk ? '将死' : '困毙', name);
     } else if (game.posCounts[posKey()] >= 3){
       endGame(null, '三次重复局面');
-    } else if (game.plyCount >= 120){
-      endGame(null, '60 回合无吃子');
+    } else if (game.plyCount >= 90){
+      endGame(null, '90 步无吃子，判和');
+    } else if (game.plyCount >= 70 && !game.limitWarned){
+      game.limitWarned = true;
+      setTip('无吃子已 ' + game.plyCount + ' 步，再有 ' + (90 - game.plyCount) + ' 步自动判和');
+      try{ gtoast('红黑双方注意：还剩 ' + (90 - game.plyCount) + ' 步无吃子即判和'); }catch(err){}
     }
 
     if (!game.over){
@@ -6093,6 +6199,8 @@
 
     updateUI();
     if (review.classList.contains('show')) openReview();
+    if (game.net && NET.started && !game.over){ CLK.step = clkPer(); CLK.last = Date.now(); liveSave(); }
+    try{ netHudSync(); }catch(err){}
     if (!game.over && game.turnRed !== game.playerRed) scheduleAI();
     else if (!game.over) maybeOfferDraw();
   }
@@ -6284,8 +6392,11 @@
 
     undoBtn.disabled = !game.history.length || game.thinking;
     hintBtn.disabled = game.over || game.thinking || game.turnRed !== game.playerRed;
-    reviewBtn.disabled = !game.history.length;
-    diffLabel.textContent = LEVELS[game.difficulty].label;
+    reviewBtn.disabled = !game.history.length || !!game.net;
+    reviewBtn.title = game.net ? '真人对局不提供复盘' : '';
+    undoBtn.disabled = undoBtn.disabled || !!game.net;
+    if (anaBlock) anaBlock.hidden = !!game.net;
+    diffLabel.textContent = game.net ? '联机对局' : LEVELS[game.difficulty].label;
 
     refreshThreats();
   }
@@ -7362,7 +7473,19 @@
 
   // ---------- 事件绑定 ----------
   undoBtn.addEventListener('click', undo);
-  restartBtn.addEventListener('click', restart);
+  restartBtn.addEventListener('click', function(){
+    if (game.net && NET.started){
+      if (game.over){ nav('net'); return; }
+      showConfirm('退出对局？', '现在退出将判你负，这一局会记进联机战绩和云端对局。', function(){
+        try{ netSend('resign'); }catch(err){}
+        netLogAdd('你退出了对局（判负）');
+        endGame(!game.playerRed, '中途退出');
+        nav('net');
+      });
+      return;
+    }
+    restart();
+  });
   hintBtn.addEventListener('click', giveHint);
   ovBtn.addEventListener('click', restart);
   overlay.addEventListener('pointerdown', function(e){
@@ -8264,6 +8387,11 @@
     game.net = null;
     const bar = nEl('netBar'); if (bar){ bar.classList.remove('on'); bar.innerHTML = ''; }
     const ops = nEl('netOps'); if (ops) ops.hidden = true;
+    NET.chatAt = 0; NET.undoMine = false;
+    liveClear();
+    netHudOff();
+    clkStop();
+    const chatEl = nEl('netChatLog'); if (chatEl) chatEl.innerHTML = '';
   }
   const NET_SID = uid();
   function netQuickMatch(){
@@ -8407,8 +8535,12 @@
     netLogAdd('落座：你执' + (game.playerRed ? '红' : '黑'));
     try{ syncOp(); }catch(err){}
     netBarRefresh();
+    netHudOn();
+    clkStart();
+    liveSave();
   }
   function netOnMsg(m){
+    NET.peerBeat = Date.now();
     const d = m.data || {};
     const who = (m.name || '对手');
     if (m.kind === 'join'){
@@ -8439,22 +8571,46 @@
     } else if (m.kind === 'bad'){
       netLogAdd('<b>' + who + '</b> 没接上这步');
       try{ gtoast('对手没接上这一步，网络抖动，建议重开一局'); }catch(err){}
+    } else if (m.kind === 'resume'){
+      netLogAdd('<b>' + who + '</b> 回到对局了');
+      netChatLogAdd('<b>' + who + '</b> 回来了');
+      try{ netSend('ping'); }catch(err){}
     } else if (m.kind === 'ping'){
       /* 心跳，无需处理 */
     } else if (m.kind === 'say'){
       const t = String(d.text || '').slice(0, 40);
       netLogAdd('<b>' + who + '</b>：' + accEsc(t));
+      netChatLogAdd('<b>' + accEsc(who) + '</b>：' + accEsc(t));
       try{ gtoast(who + '：' + t); }catch(err){}
+    } else if (m.kind === 'drawReq'){
+      netLogAdd('<b>' + who + '</b> 提议和棋');
+      netChatLogAdd('<b>' + who + '</b> 提议和棋');
+      showConfirm('对手提议和棋', '同意则本局判和，双方都不涨分。', function(){
+        netSend('drawOK');
+        netLogAdd('双方同意和棋');
+        endGame(null, '双方同意和棋');
+      });
+    } else if (m.kind === 'drawOK'){
+      netLogAdd('对方同意和棋');
+      if (!game.over) endGame(null, '双方同意和棋');
     } else if (m.kind === 'undoReq'){
       netLogAdd('<b>' + who + '</b> 申请悔棋');
-      showConfirm('对手申请悔棋', '同意后双方各退两步，回到上一回合。', function(){
+      netChatLogAdd('<b>' + who + '</b> 申请悔棋');
+      showConfirm('对手申请悔棋', '同意后双方各退两步，你会得到 ✦50 补偿。', function(){
         netSend('undoYes');
         netUndoNow();
+        DB.points = (DB.points || 0) + 50;
+        dbSave(); try{ updateWallet(); }catch(err){}
+        netLogAdd('你同意悔棋，获得 ✦50');
       });
     } else if (m.kind === 'undoNo'){
       netLogAdd('<b>' + who + '</b> 没同意悔棋');
     } else if (m.kind === 'undoYes'){
       netUndoNow();
+      if (NET.undoMine){
+        NET.undoMine = false;
+        try{ spendPts(50, '给对手的悔棋补偿'); }catch(err){}
+      }
       netLogAdd('双方各退两步');
     } else if (m.kind === 'resign'){
       netLogAdd('<b>' + who + '</b> 认输');
@@ -8589,6 +8745,8 @@
     updateUI();
     render();
     netBarRefresh();
+    if (game.net && NET.started){ CLK.step = clkPer(); CLK.last = Date.now(); }
+    netHudSync();
   }
   function netResign(){
     if (game.over) return;
@@ -8598,8 +8756,239 @@
   }
   function netSay(text){
     if (!NET.started) return;
+    text = String(text || '').slice(0, 40);
     netSend('say', {text: text});
     netLogAdd('<b>你</b>：' + accEsc(text));
+    netChatLogAdd('<b>你</b>：' + accEsc(text));
+  }
+  // ---------- 规则弹窗 ----------
+  let ruleYes = null, ruleNo = null;
+  function rulePop(title, text){
+    const pop = document.getElementById('rulePop');
+    if (!pop) return;
+    const t = document.getElementById('ruleTitle'), x = document.getElementById('ruleText');
+    const ok = document.getElementById('ruleOk'), no = document.getElementById('ruleNo');
+    if (t) t.textContent = title;
+    if (x) x.textContent = text;
+    if (ok) ok.textContent = '知道了';
+    if (no) no.style.display = 'none';
+    ruleYes = null; ruleNo = null;
+    pop.classList.add('on');
+  }
+  function ruleAsk(title, text, yesText, noText, onYes, onNo){
+    const pop = document.getElementById('rulePop');
+    if (!pop) return;
+    const t = document.getElementById('ruleTitle'), x = document.getElementById('ruleText');
+    const ok = document.getElementById('ruleOk'), no = document.getElementById('ruleNo');
+    if (t) t.textContent = title;
+    if (x) x.textContent = text;
+    if (ok) ok.textContent = yesText || '确定';
+    if (no){ no.textContent = noText || '取消'; no.style.display = ''; }
+    ruleYes = onYes || null; ruleNo = onNo || null;
+    pop.classList.add('on');
+  }
+  (function(){
+    const pop = document.getElementById('rulePop');
+    const close = function(){ pop.classList.remove('on'); };
+    const ok = document.getElementById('ruleOk'), no = document.getElementById('ruleNo');
+    if (ok) ok.addEventListener('click', function(){
+      const f = ruleYes; ruleYes = null; ruleNo = null; close(); if (f) f();
+    });
+    if (no) no.addEventListener('click', function(){
+      const f = ruleNo; ruleYes = null; ruleNo = null; close(); if (f) f();
+    });
+    if (pop) pop.addEventListener('click', function(e){
+      if (e.target === pop){ ruleYes = null; ruleNo = null; close(); }
+    });
+  })();
+
+  // ---------- 联机：棋盘浮层（聊天 / 求和 / 悔棋 / 认输）----------
+  const CHAT_GAP = 13000;
+  let chatTimer = 0;
+  function chatLeft(){ return Math.max(0, Math.ceil(((NET.chatAt || 0) - Date.now()) / 1000)); }
+  function netChatLogAdd(html){
+    const el = nEl('netChatLog'); if (!el) return;
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    el.appendChild(d);
+    while (el.children.length > 3) el.removeChild(el.firstChild);
+  }
+  function netHudSync(){
+    const left = chatLeft();
+    const btns = document.querySelectorAll('[data-chat]');
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = left > 0 || !NET.started || !!(game && game.over);
+    const cd = nEl('netCd');
+    if (cd){ cd.textContent = left > 0 ? (left + ' 秒后可发言') : '可以发言'; cd.classList.toggle('hot', left > 0); }
+    const l = nEl('netHudL');
+    if (l){
+      const hb = l.querySelectorAll('[data-hud]');
+      for (let i = 0; i < hb.length; i++){
+        const k = hb[i].dataset.hud;
+        let off = !NET.started || !!(game && game.over);
+        if (k === 'hint') off = off || (game && game.turnRed !== game.playerRed);
+        hb[i].disabled = off;
+      }
+    }
+  }
+  function netHudOn(){
+    const l = nEl('netHudL'), r = nEl('netHudR');
+    if (l) l.classList.add('on');
+    if (r) r.classList.add('on');
+    netHudSync();
+    if (!chatTimer) chatTimer = setInterval(netHudSync, 500);
+  }
+  function netHudOff(){
+    const l = nEl('netHudL'), r = nEl('netHudR');
+    if (l) l.classList.remove('on');
+    if (r) r.classList.remove('on');
+    if (chatTimer){ clearInterval(chatTimer); chatTimer = 0; }
+  }
+  function netChatSend(text){
+    if (!NET.started || game.over) return;
+    const left = chatLeft();
+    if (left > 0){ gtoast('再说一句要等 ' + left + ' 秒'); return; }
+    NET.chatAt = Date.now() + CHAT_GAP;
+    netSay(text);
+    netHudSync();
+  }
+  function netDrawOffer(){
+    if (!NET.started || game.over) return;
+    netSend('drawReq');
+    netLogAdd('你提议和棋');
+    netChatLogAdd('你提议和棋');
+    gtoast('已发出求和请求，等对手回应');
+  }
+  function netUndoOffer(){
+    if (!NET.started || game.over) return;
+    if (!game.history.length){ gtoast('还没走过棋'); return; }
+    if ((DB.points || 0) < 50){ gtoast('悔棋要给对手 ✦50，你的弈魂不够'); return; }
+    NET.undoMine = true;
+    netSend('undoReq');
+    netLogAdd('你申请悔棋（同意后付 ✦50）');
+    netChatLogAdd('你申请悔棋');
+    gtoast('已申请悔棋，对手同意后扣 ✦50');
+  }
+  (function(){
+    const l = nEl('netHudL'), r = nEl('netHudR');
+    if (l) l.addEventListener('click', function(e){
+      const b = e.target.closest ? e.target.closest('button[data-hud]') : null;
+      if (!b) return;
+      const k = b.dataset.hud;
+      if (k === 'hint'){ const hb = nEl('hintBtn'); if (hb && !hb.disabled) hb.click(); else gtoast('这一步不能提示'); return; }
+      if (k === 'draw') return netDrawOffer();
+      if (k === 'undo') return netUndoOffer();
+      if (k === 'resign') return netResign();
+    });
+    if (r) r.addEventListener('click', function(e){
+      const b = e.target.closest ? e.target.closest('button[data-chat]') : null;
+      if (b) netChatSend(b.dataset.chat);
+    });
+  })();
+
+  // ---------- 联机棋钟：13 分钟总时 / 每步 45 秒 / 开局三步 15 秒 ----------
+  const CLK = {tot: 13 * 60 * 1000, per: 45 * 1000, open: 15 * 1000,
+    left: {red: 13 * 60 * 1000, black: 13 * 60 * 1000}, step: 45 * 1000, last: 0, timer: 0};
+  function clkPer(){ return (game && game.history.length < 6) ? CLK.open : CLK.per; }
+  function clkFmt(ms){
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return s >= 60 ? (Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')) : (s + 's');
+  }
+  function clkPaint(){
+    const mine = game.playerRed ? 'red' : 'black';
+    const peer = game.playerRed ? 'black' : 'red';
+    const m = nEl('clkMine'), pe = nEl('clkPeer'), st = nEl('clkStep');
+    if (m){ m.textContent = '你 ' + clkFmt(CLK.left[mine]); m.classList.toggle('turn', !game.over && game.turnRed === game.playerRed); }
+    if (pe){
+      const gone = NET.started && NET.peerBeat && (Date.now() - NET.peerBeat > 10000);
+      pe.textContent = gone ? ('对手 · 离线（' + clkFmt(CLK.left[peer]) + '）') : ('对手 ' + clkFmt(CLK.left[peer]));
+      pe.classList.toggle('turn', !game.over && game.turnRed !== game.playerRed);
+      pe.classList.toggle('clk-warn', !!gone);
+    }
+    if (st){ const left = Math.max(0, Math.ceil(CLK.step / 1000)); st.textContent = '本步 ' + left + 's'; st.classList.toggle('clk-warn', left <= 10 && !game.over); }
+  }
+  function clkStart(keep){
+    if (!keep){
+      CLK.left = {red: CLK.tot, black: CLK.tot};
+      CLK.step = clkPer();
+    }
+    CLK.last = Date.now();
+    const bar = nEl('clkBar'); if (bar) bar.classList.add('on');
+    if (CLK.timer) clearInterval(CLK.timer);
+    CLK.timer = setInterval(clkTick, 250);
+    clkPaint();
+  }
+  function clkStop(){
+    if (CLK.timer){ clearInterval(CLK.timer); CLK.timer = 0; }
+    const bar = nEl('clkBar'); if (bar) bar.classList.remove('on');
+  }
+  function clkTick(){
+    if (!game || !game.net || !NET.started || game.over){ clkStop(); return; }
+    const now = Date.now();
+    const dt = Math.max(0, now - (CLK.last || now));
+    CLK.last = now;
+    const redTurn = !!game.turnRed;
+    const side = redTurn ? 'red' : 'black';
+    CLK.left[side] = Math.max(0, CLK.left[side] - dt);
+    CLK.step = Math.max(0, CLK.step - dt);
+    if (CLK.left[side] <= 0){ clkPaint(); endGame(!redTurn, '总用时耗尽'); return; }
+    if (CLK.step <= 0){ clkPaint(); endGame(!redTurn, '单步超时'); return; }
+    clkPaint();
+  }
+  // ---------- 断线保留：对局快照 / 回来自动恢复 ----------
+  const LIVE_KEY = 'xq_live_v1';
+  function liveClear(){ try{ localStorage.removeItem(LIVE_KEY); }catch(err){} }
+  function liveLoad(){
+    try{ const r = localStorage.getItem(LIVE_KEY); return r ? JSON.parse(r) : null; }catch(err){ return null; }
+  }
+  function liveSave(){
+    if (!game || !game.net || !NET.started || game.over){ liveClear(); return; }
+    const h = [];
+    try{ for (let i = 0; i < game.history.length; i++) h.push(game.history[i].mv); }catch(err){}
+    const o = {room: NET.room, host: !!NET.host, hostRed: NET.hostRed, playerRed: !!game.playerRed,
+      peer: NET.peerName || '', moves: h,
+      clk: {red: Math.round(CLK.left.red), black: Math.round(CLK.left.black), step: Math.round(CLK.step)},
+      ts: Date.now()};
+    try{ localStorage.setItem(LIVE_KEY, JSON.stringify(o)); }catch(err){}
+  }
+  function liveResume(o){
+    if (!o || !o.room) return;
+    nav('play');
+    NET.room = o.room; NET.host = !!o.host;
+    NET.hostRed = (o.hostRed === null || o.hostRed === undefined) ? null : !!o.hostRed;
+    NET.peerName = o.peer || '对手';
+    NET.on = true; NET.seq = 0; NET.lastSeq = 0; NET.started = false; NET.applying = false;
+    NET.mode = cloudReady() ? 'cloud' : 'local';
+    NET.peerBeat = Date.now();
+    startFrom(null, false, {mode: 'classic', playerRed: !!o.playerRed, noRecord: true,
+      diff: (game.difficulty || 'normal'), net: NET});
+    game.noRecord = true;
+    NET.applying = true;
+    const ms = (o.moves || []).slice();
+    for (let i = 0; i < ms.length; i++){
+      if (game.over) break;
+      try{ playMove(ms[i]); }catch(err){}
+    }
+    NET.applying = false;
+    NET.started = true;
+    if (o.clk){
+      CLK.left = {red: o.clk.red || CLK.tot, black: o.clk.black || CLK.tot};
+      CLK.step = o.clk.step || clkPer();
+    }
+    const ops = nEl('netOps'); if (ops) ops.hidden = false;
+    if (nEl('netPeer')) nEl('netPeer').textContent = NET.peerName || '对手';
+    if (nEl('netSideTag')) nEl('netSideTag').textContent = '你执' + (game.playerRed ? '红' : '黑');
+    netBarRefresh(); netHudOn(); clkStart(true);
+    netState('已回到这盘棋 · 你执' + (game.playerRed ? '红' : '黑'), 'ok');
+    netLogAdd('回到对局');
+    try{
+      cloudLobby();
+      cloudJoinRoom(o.room, function(err){
+        if (err) return;
+        try{ netSend('resume'); }catch(e2){}
+        try{ netSend('ping'); }catch(e3){}
+      });
+    }catch(err){}
+    liveSave();
   }
   function netBindUI(){
     const host = nEl('netHost'), join = nEl('netJoin'), rand = nEl('netRand');
@@ -10815,6 +11204,22 @@
         rect:(function(){ const r=document.getElementById('board').getBoundingClientRect(); return {w:r.width, h:r.height, x:r.x, y:r.y}; })()}; }
     };
   }
+
+  // ---- 重新登录时：有未打完的真人对局，问要不要回去 ----
+  (function(){
+    const o = liveLoad();
+    if (!o || !o.room) return;
+    if (Date.now() - (o.ts || 0) > 6 * 60 * 60 * 1000){ liveClear(); return; }
+    setTimeout(function(){
+      try{
+        ruleAsk('你有一局真人对战没下完',
+          '房间 ' + (o.room || '') + ' · 你执' + (o.playerRed ? '红' : '黑') + ' · 已走 ' + ((o.moves || []).length) + ' 手。\n返回可以接着下；不返回则本局判你负。',
+          '返回继续', '结束判负',
+          function(){ liveResume(o); },
+          function(){ liveClear(); gtoast('已按判负处理'); });
+      }catch(err){}
+    }, 1500);
+  })();
 
   // ---- 版本自检：同一网址被覆盖更新后，页面自己发现并提示刷新 ----
   const VER = {base:'', timer:0, on:false};
