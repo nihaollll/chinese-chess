@@ -1016,6 +1016,13 @@
   .pf-hist-head .sp{flex:1;}
   .pf-hist-head .btn{width:auto; padding:6px 12px; font-size:11px;}
   .pf-list{display:flex; flex-direction:column; gap:6px; max-height:min(46vh,420px); overflow-y:auto; padding-right:4px;}
+  .pf-cols{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;}
+  .pf-col2{min-width:0;}
+  .pf-sub{display:flex; align-items:baseline; gap:8px; padding:0 4px 9px; flex-wrap:wrap;}
+  .pf-sub b{color:#d9b872; font:600 13px/1 "Noto Serif SC",serif; letter-spacing:.6px;}
+  .pf-sub span{color:#8d897e; font-size:12px;}
+  .pf-sub i{color:#6f6b60; font-size:11px; font-style:normal;}
+  @media (max-width:860px){ .pf-cols{grid-template-columns:1fr;} }
   .pf-list::-webkit-scrollbar{width:5px;}
   .pf-list::-webkit-scrollbar-thumb{background:rgba(217,184,114,.22); border-radius:4px;}
   .pf-row{
@@ -1777,6 +1784,128 @@
   .wb-dots button.on{border-color:rgba(217,184,114,.55); color:#f4e8cc; background:rgba(217,184,114,.1);}
   .tag-prev{display:flex; align-items:center; gap:8px; font-size:11px; color:#8b857a;}
   .tag-prev-n{color:#c9c2b3;}
+  /* ===== 巅峰排位 ===== */
+  .rk-wrap{width:100%; max-width:1080px;}
+  .bot-av{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; margin-right:7px;
+    font:600 11px/1 "Noto Serif SC",serif; color:#15191b; font-style:normal;}
+  .wb-botcard{display:flex; gap:14px; align-items:center; padding:14px 16px; border-radius:12px;
+    border:1px solid rgba(217,184,114,.2); background:rgba(217,184,114,.05);}
+  .wb-botav{width:52px; height:52px; border-radius:13px; display:grid; place-items:center;
+    font:700 20px/1 "Noto Serif SC",serif; color:#15191b; box-shadow:0 0 22px rgba(201,163,90,.35);}
+  .wb-botmeta{min-width:0; flex:1;}
+  .wb-botmeta b{display:flex; align-items:center; gap:8px; font:600 15px/1.3 "Noto Serif SC",serif; color:#f2e7cf;}
+  .wb-botmeta span{display:block; margin-top:5px; font-size:11.5px; color:#8b857a;}
+  .wb-botact button{font:500 11.5px/1 "Noto Sans SC",sans-serif; color:#14181a; cursor:pointer;
+    padding:10px 16px; border-radius:8px; border:0; background:linear-gradient(180deg,#f0d8a4,#c9a35a);}
+  .wb-bothist div{font-size:11.5px; color:#b9b2a4; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.06);}
+  .nh-empty{padding:22px 0; text-align:center; font-size:12px; color:#8b857a;}
+  .bot-bar{position:fixed; left:50%; bottom:15%; transform:translateX(-50%); z-index:28;
+    display:flex; align-items:center; gap:9px; max-width:min(520px,92vw);
+    padding:7px 14px 7px 8px; border-radius:999px; border:1px solid rgba(217,184,114,.3);
+    background:linear-gradient(90deg, rgba(26,23,17,.94), rgba(16,17,17,.94));
+    box-shadow:0 16px 36px rgba(0,0,0,.5); backdrop-filter:blur(6px);}
+  @media (min-width:1100px){
+    .bot-bar{left:auto; right:max(26px,3vw); top:44vh; bottom:auto; transform:none;
+      max-width:300px; flex-wrap:wrap; border-radius:14px; padding:10px 12px;}
+    .bb-say{max-width:100%; margin-left:0;}
+  }
+  .bb-av{width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font:600 14px/1 "Noto Serif SC",serif; color:#1a1d1f;
+    background:linear-gradient(160deg,#f0d79f,#c9a35a); box-shadow:0 0 14px rgba(201,163,90,.35);}
+  .bb-info b{display:block; font:600 12.5px/1.2 "Noto Sans SC",sans-serif; color:#f0e6cd;}
+  .bb-info span{font-size:10px; color:#8b857a; letter-spacing:.6px;}
+  .bb-say{margin-left:auto; max-width:60%; font-size:11px; color:#f2e7cf; padding:6px 10px; border-radius:8px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    opacity:0; transform:translateX(10px); transition:.35s;}
+  .bb-say.on{opacity:1; transform:none;}
+  #netInfo[hidden]{display:none !important;}
+  #blockDiff[hidden]{display:none !important;}
+  .rk-hero{position:relative; display:grid; grid-template-columns:132px 1fr auto; gap:22px; align-items:center;
+    padding:24px 26px; border-radius:16px; overflow:hidden;
+    border:1px solid rgba(217,184,114,.22);
+    background:radial-gradient(600px 240px at 12% -20%, rgba(217,184,114,.14), rgba(217,184,114,0) 62%),
+      linear-gradient(160deg, rgba(30,36,39,.95), rgba(16,20,22,.96));
+    box-shadow:0 22px 46px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);}
+  .rk-hero::after{content:''; position:absolute; left:0; right:0; top:0; height:2px;
+    background:linear-gradient(90deg, transparent, rgba(217,184,114,.7), transparent);}
+  .rk-badge{position:relative; width:128px; height:128px; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(var(--rc, #c9906a) calc(var(--p, 0) * 1%), rgba(255,255,255,.07) 0);
+    box-shadow:0 0 34px var(--rg, rgba(201,144,106,.4)); transition:.3s;}
+  .rk-badge::before{content:''; position:absolute; inset:8px; border-radius:50%;
+    background:radial-gradient(circle at 50% 30%, rgba(48,54,58,.99), rgba(11,14,16,.99) 72%);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 0 26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);}
+  .rk-badge i{position:relative; font-style:normal; font:700 42px/1 "Noto Serif SC",serif;
+    color:var(--rc, #e2bb63); letter-spacing:2px; text-shadow:0 0 18px var(--rg, rgba(226,187,99,.5));}
+  .rk-mid{min-width:0;}
+  .rk-name{font:700 26px/1.2 "Noto Serif SC",serif; color:#f6ecd4; letter-spacing:3px;}
+  .rk-sub{margin-top:8px; font-size:12px; color:#969083; letter-spacing:.6px;}
+  .rk-bar{margin-top:14px; height:9px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden;}
+  .rk-bar i{display:block; height:100%; width:0%; border-radius:6px; transition:width .5s cubic-bezier(.2,.8,.2,1);
+    background:linear-gradient(90deg, rgba(217,184,114,.5), var(--rc, #e2bb63));}
+  .rk-nums{margin-top:9px; font-size:11.5px; color:#8b857a; letter-spacing:.5px;}
+  .rk-nums b{color:#f1dcab; font-size:15px; font-family:"Noto Serif SC",serif;}
+  .rk-act{display:flex; flex-direction:column; gap:9px; align-items:stretch;}
+  .rk-hero .net-state{background:none; box-shadow:none; padding:0; text-align:right;
+    color:#8d897e; font-size:12px; letter-spacing:.4px;}
+  .rk-hero .net-state.on{color:#8fd8b0;}
+  .rk-match{font:600 15px/1 "Noto Sans SC",sans-serif; letter-spacing:2px; color:#14181a; cursor:pointer;
+    padding:16px 30px; border-radius:12px; border:0; white-space:nowrap;
+    background:linear-gradient(180deg,#f4dda7,#c9a35a);
+    box-shadow:0 14px 30px rgba(201,163,90,.28), inset 0 1px 0 rgba(255,255,255,.5); transition:.18s;}
+  .rk-match:hover{transform:translateY(-2px); box-shadow:0 18px 36px rgba(201,163,90,.36);}
+  .rk-match:disabled{opacity:.6; cursor:default; transform:none;}
+  .pc-h{display:flex; align-items:baseline; gap:12px; margin-bottom:12px;}
+  .pc-h b{font:600 14px/1 "Noto Serif SC",serif; color:#efdfbc; letter-spacing:1.5px;}
+  .pc-h span{font-size:11px; color:#8b857a;}
+  .pc-btn{margin-left:auto; font:500 11px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
+    padding:7px 11px; border-radius:7px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);}
+  .pc-btn:hover{border-color:rgba(217,184,114,.4); color:#f2e7cf;}
+  .pc-list{display:grid; gap:9px;}
+  .pc-row{display:grid; grid-template-columns:34px 1fr auto auto; gap:14px; align-items:center;
+    padding:12px 15px; border-radius:11px; border:1px solid rgba(255,255,255,.07);
+    background:rgba(255,255,255,.022); transition:.16s;}
+  .pc-row.on{border-color:rgba(217,184,114,.34); background:rgba(217,184,114,.07);}
+  .pc-row.lock{opacity:.55;}
+  .pc-dot{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+    font:600 12px/1 "Noto Serif SC",serif; color:#12161a; background:var(--rc, #c9906a);
+    box-shadow:0 0 16px var(--rg, rgba(201,144,106,.4));}
+  .pc-main b{font:600 13px/1.3 "Noto Sans SC",sans-serif; color:#eadfc6;}
+  .pc-main span{display:block; margin-top:3px; font-size:11px; color:#8b857a;}
+  .pc-req{font-size:10.5px; color:#938c7e; letter-spacing:.4px;}
+  .pc-get{font:500 11px/1 "Noto Sans SC",sans-serif; color:#14181a; cursor:pointer;
+    padding:8px 14px; border-radius:7px; border:0; background:linear-gradient(180deg,#f0d8a4,#c9a35a);}
+  .pc-get[disabled]{background:rgba(255,255,255,.07); color:#8b857a; cursor:default;}
+  .watch-list{display:grid; gap:8px;}
+  .watch-row{display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center;
+    padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.07); background:rgba(255,255,255,.025);}
+  .watch-row .wr-main b{font:600 12.5px/1.3 "Noto Sans SC",sans-serif; color:#eadfc6;}
+  .watch-row .wr-main span{display:block; font-size:10.5px; color:#8b857a; margin-top:3px;}
+  .watch-row button{font:500 11px/1 "Noto Sans SC",sans-serif; color:#f2e7cf; cursor:pointer;
+    padding:7px 13px; border-radius:7px; border:1px solid rgba(217,184,114,.4); background:rgba(217,184,114,.12);}
+  .rk-hist .net-hist-list .nh-row{grid-template-columns:1fr auto auto auto;}
+  .match-pop{position:fixed; inset:0; z-index:80; display:none; place-items:center;
+    background:radial-gradient(circle at 50% 45%, rgba(24,28,31,.9), rgba(8,10,12,.96)); backdrop-filter:blur(4px);}
+  .match-pop.on{display:grid;}
+  .mp-card{width:min(420px,90vw); padding:34px 30px 26px; border-radius:18px; text-align:center;
+    border:1px solid rgba(217,184,114,.26);
+    background:linear-gradient(165deg, rgba(32,38,41,.98), rgba(15,18,20,.99));
+    box-shadow:0 30px 70px rgba(0,0,0,.6);}
+  .mp-ring{position:relative; width:112px; height:112px; margin:0 auto 18px; border-radius:50%;
+    background:conic-gradient(rgba(217,184,114,.9) calc(var(--p,0) * 1%), rgba(255,255,255,.08) 0);
+    display:grid; place-items:center;}
+  .mp-ring::before{content:''; position:absolute; inset:6px; border-radius:50%; background:#14181b;}
+  .mp-ring b{position:relative; font:600 26px/1 "Noto Serif SC",serif; color:#f2dcab;}
+  .mp-t{font:600 16px/1.4 "Noto Serif SC",serif; color:#f3e8cd; letter-spacing:2px;}
+  .mp-s{margin-top:10px; font-size:11.5px; color:#8f8a7d; line-height:1.8;}
+  .mp-cancel{margin-top:20px; font:500 12px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
+    padding:11px 22px; border-radius:9px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05);}
+  .rk-up{position:fixed; inset:0; z-index:90; display:none; place-items:center; pointer-events:none;}
+  .rk-up.on{display:grid;}
+  .rk-up-card{text-align:center; animation:rkUp 1.6s ease both;}
+  @keyframes rkUp{0%{opacity:0; transform:scale(.8)} 30%{opacity:1; transform:scale(1.04)} 80%{opacity:1} 100%{opacity:.96}}
+  .rk-up-card i{display:block; font-style:normal; font:700 15px/1 "Noto Sans SC",sans-serif; letter-spacing:6px; color:#e9d6a8;}
+  .rk-up-card b{display:block; margin-top:12px; font:700 42px/1.2 "Noto Serif SC",serif; letter-spacing:6px; color:#fff; text-shadow:0 0 30px rgba(255,220,150,.8);}
 </style>
 </head>
 <body>
@@ -1912,6 +2041,11 @@
 <div class="app screen" id="scr-play">
   <main class="stage" id="stage">
     <div class="net-bar" id="netBar"></div>
+    <div class="bot-bar" id="botBar" hidden>
+      <div class="bb-av" id="bbAv">灯</div>
+      <div class="bb-info"><b id="bbName">青灯客</b><span id="bbRank">青铜小白 · 匹配池</span></div>
+      <div class="bb-say" id="bbSay"></div>
+    </div>
     <div class="board-holder" id="holder">
       <canvas id="board"></canvas>
       <div class="overlay" id="overlay">
@@ -2181,7 +2315,14 @@
         <span class="sp"></span>
         <button class="btn" id="pfClear">清空记录</button>
       </div>
-      <div class="pf-list" id="pfList"></div>
+      <div class="pf-cols">
+        <div class="pf-list" id="pfList"></div>
+        <div class="pf-col2">
+          <div class="pf-sub"><b>真人排位</b><span id="pfRankN">0 局</span>
+            <i>独立统计 · 只记排位和联机对局</i></div>
+          <div class="pf-list" id="pfRankList"></div>
+        </div>
+      </div>
     </section>
   </div>
 </div>
@@ -2257,6 +2398,17 @@
   </div>
 </div>
 
+<div class="match-pop" id="matchPop">
+  <div class="mp-card">
+    <div class="mp-ring" id="mpRing"><b id="mpSec">20</b></div>
+    <div class="mp-t" id="mpTitle">正在匹配对手</div>
+    <div class="mp-s" id="mpSub">优先匹配真人 · 20 秒无真人将由匹配池接手</div>
+    <button class="mp-cancel" id="mpCancel">取消匹配</button>
+  </div>
+</div>
+
+<div class="rk-up" id="rkUp"><div class="rk-up-card"><i>段位晋升</i><b id="rkUpName">白银初学</b></div></div>
+
 <div class="rule-pop" id="rulePop">
   <div class="rule-card">
     <h3 id="ruleTitle">规则提示</h3>
@@ -2284,35 +2436,66 @@
 </div>
 
 <div class="screen" id="scr-net">
-  <div class="net-wrap">
+  <div class="net-wrap rk-wrap">
     <header class="net-head">
-      <div class="net-seal">联</div>
-      <div class="net-tt"><h2>真人联机</h2><p>同设备双窗口即开即战；填好云端通道，手机与电脑也能进同一间房</p></div>
+      <div class="net-seal">战</div>
+      <div class="net-tt"><h2>巅峰排位</h2><p>只有真人匹配局才算段位 · 20 秒无真人由匹配池接手 · 王者局只排真人</p></div>
       <button class="md-back" id="netBack">返回首页</button>
     </header>
 
-    <section class="net-card">
+    <section class="rk-hero">
+      <div class="rk-badge" id="rkBadge">
+        <div class="rk-ring" id="rkRing"></div>
+        <i id="rkIcon">兵</i>
+      </div>
+      <div class="rk-mid">
+        <div class="rk-name" id="rkName">青铜小白</div>
+        <div class="rk-sub" id="rkSub">距离升段还差 3 胜</div>
+        <div class="rk-bar"><i id="rkBar"></i></div>
+        <div class="rk-nums"><b id="rkWin">0</b> / <span id="rkNeed">3</span> 胜 · 累计真人胜局 <span id="rkAllWin">0</span></div>
+      </div>
+      <div class="rk-act">
+        <button class="rk-match" id="rkMatch">开始匹配</button>
+        <div class="net-state" id="netState">未连接</div>
+      </div>
+    </section>
+
+    <section class="net-card rk-pass">
+      <div class="pc-h"><b>真人匹配通行证</b><span>升到对应段位即可领取，每档只能领一次</span></div>
+      <div class="pc-list" id="passList"></div>
+    </section>
+
+    <section class="net-card rk-watch">
+      <div class="pc-h"><b>在线观战</b><span>点对局就能看别人怎么下</span><button class="pc-btn" id="watchRefresh">刷新</button></div>
+      <div class="watch-list" id="watchList"></div>
+    </section>
+
+    <section class="net-hist rk-hist">
+      <div class="net-hist-t"><b>真人排位战绩</b><span id="netHistN">0 局</span></div>
+      <div class="net-hist-list" id="netHistList"></div>
+    </section>
+
+    <section class="net-card net-rooms">
+      <div class="pc-h"><b>自定义房间</b><span>和朋友私下开桌，不计段位</span></div>
       <div class="net-row">
         <label>房间号</label>
         <input id="netRoomIn" maxlength="4" inputmode="numeric" placeholder="4 位数字">
         <button id="netRand">换一个</button>
       </div>
       <div class="net-acts">
-        <button class="net-primary" id="netQuick">快速匹配</button>
         <button class="net-ghost" id="netHost">创建房间</button>
         <button class="net-ghost" id="netJoin">加入房间</button>
+        <button class="net-ghost" id="netQuick">快速开桌</button>
       </div>
-      <div class="net-state" id="netState">未连接</div>
       <ul class="net-tips">
-        <li>红黑由房间随机分配，创建方先抽签，另一方取剩下的一色</li>
-        <li>云端生效后手机与电脑填同一个房间号即可对弈；对手 6 秒没动静判你胜</li>
-        <li>联机局只记在“联机战绩”里，不动弈魂、不动段位，避免双开刷分</li>
+        <li>红黑由抽签决定，房间号双方一致即可入座</li>
+        <li>私下房间只记在联机战绩，不动段位，避免双开刷分</li>
       </ul>
     </section>
 
     <section class="net-card net-cloud">
       <div class="nc-h">
-        <b>云端通道</b><span>开启后可跨设备、跨网络对弈</span>
+        <b>云端通道</b><span>开启后可跨设备、跨网络对弈与观战</span>
         <i class="nc-badge" id="ncBadge">本机</i>
       </div>
       <div class="net-row nc-row">
@@ -2321,7 +2504,7 @@
       </div>
       <div class="net-row nc-row">
         <label>anon key</label>
-        <input class="nc-in" id="ncKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." spellcheck="false" autocomplete="off">
+        <input class="nc-in" id="ncKey" placeholder="eyJhbGciOiJIUzI1NiIs..." spellcheck="false" autocomplete="off">
       </div>
       <div class="net-acts">
         <button class="net-primary" id="ncSave">保存并连接</button>
@@ -2343,11 +2526,6 @@
     </section>
 
     <section class="net-hist">
-      <div class="net-hist-t"><b>联机战绩</b><span id="netHistN">0 局</span></div>
-      <div class="net-hist-list" id="netHistList"></div>
-    </section>
-
-    <section class="net-hist">
       <div class="net-hist-t"><b>云端对局</b><span id="cloudHistN">—</span></div>
       <div class="net-hist-list" id="cloudHistList"></div>
     </section>
@@ -2364,6 +2542,7 @@
       <nav class="wb-nav" id="wbNav">
         <button data-wb="dash" class="on">总览</button>
         <button data-wb="acc">账号管理</button>
+        <button data-wb="bots">AI 军团</button>
         <button data-wb="notice">全服公告</button>
         <button data-wb="mail">邮件发放</button>
         <button data-wb="fb">问题反馈</button>
@@ -5109,12 +5288,15 @@
     const card = document.getElementById('opCard');
     let net = false;
     try{ net = !!(game && game.net && NET.started); }catch(err){ net = false; }
+    const rankOn = !!(game && game.rankBot);
     if (hs) hs.textContent = net
-      ? ('真人联机 · 你执' + (game.playerRed ? '红' : '黑') + ' · 对手 ' + (NET.peerName || '棋手'))
-      : ('人机对弈 · ' + (game.playerRed ? '红方' : '黑方') + '先行');
-    if (card) card.style.display = net ? 'none' : '';
+      ? ('真人排位 · 你执' + (game.playerRed ? '红' : '黑') + ' · 对手 ' + (NET.peerName || '棋手'))
+      : (rankOn
+        ? ('排位对局 · 对手 ' + game.rankBot.n + '（' + (game.oppRank || '') + '）')
+        : ('人机对弈 · ' + (game.playerRed ? '红方' : '黑方') + '先行'));
+    if (card) card.style.display = (net || rankOn) ? 'none' : '';
     const bd = document.getElementById('blockDiff');
-    if (bd) bd.style.display = net ? 'none' : '';
+    if (bd) bd.style.display = (net || rankOn) ? 'none' : '';
     const ni = document.getElementById('netInfo');
     if (ni){
       ni.hidden = !net;
@@ -5803,7 +5985,8 @@
       game.resultSub = (reason === '将死' || reason === '困毙') ? (loser + '被' + reason) : reason;
     }
 
-    try{ if (!game.noRecord) recordGame(); }catch(err){ console.warn(err); }
+    try{ if (!game.noRecord && !game.rank) recordGame(); }catch(err){ console.warn(err); }
+    try{ if (game.rank && !game.watch) rankSettle(winnerRed, reason, mateName); }catch(err){ console.warn(err); }
     try{ onGameOver(winnerRed, reason); }catch(err){ console.warn(err); }
 
     if (game.ovTimer){ clearTimeout(game.ovTimer); game.ovTimer = 0; }
@@ -6365,6 +6548,7 @@
     if (game.net && game.net.started && !NET.applying && movedRed === game.playerRed){
       netSend('mv', {f: from, to: to});
     }
+    try{ if (game.rank || game.net) pubRoom(); }catch(err){}
     if (wasDark){
       reveal = {sq: to, t0: performance.now(), p: p};
       startReveal();
@@ -7844,7 +8028,8 @@
   }
 
   function dbDefault(){
-    return {v: 2, player: {name: '无名棋士', rating: 1200, since: Date.now()}, games: [],
+    return {v: 3, player: {name: '无名棋士', rating: 1200, since: Date.now(), rt: {i: 0, w: 0}},
+      games: [], netGames: [], pass: {c: {}},
       points: 300, unlocks: [], vip: false, official: false, achs: {}, ck: {last: '', streak: 0, days: 0}};
   }
   function dbLoad(){
@@ -7874,6 +8059,324 @@
   function rankOf(r){
     for (let i=0;i<RANK_BANDS.length;i++) if (r >= RANK_BANDS[i][0]) return RANK_BANDS[i][1];
     return '初学者';
+  }
+
+  // ---------- 排位段位（只有真人匹配局才算） ----------
+  const TIERS = [
+    {k: 'bronze',  n: '青铜小白', need: 3,  col: '#c9906a', glow: 'rgba(201,144,106,.55)'},
+    {k: 'silver',  n: '白银初学', need: 5,  col: '#cfd8e0', glow: 'rgba(207,216,224,.5)'},
+    {k: 'gold',    n: '黄金高手', need: 15, col: '#e6c069', glow: 'rgba(230,192,105,.55)'},
+    {k: 'diamond', n: '钻石大师', need: 15, col: '#8fd6ef', glow: 'rgba(143,214,239,.5)'},
+    {k: 'master',  n: '荣耀宗师', need: 20, col: '#d2a1f7', glow: 'rgba(210,161,247,.5)'},
+    {k: 'king',    n: '巅峰王者', need: 0,  col: '#f6cd79', glow: 'rgba(246,205,121,.6)'}
+  ];
+  function rtOf(db){
+    const d = db || DB;
+    if (!d.player.rt || typeof d.player.rt.i !== 'number') d.player.rt = {i: 0, w: 0};
+    d.player.rt.i = Math.max(0, Math.min(TIERS.length - 1, d.player.rt.i | 0));
+    d.player.rt.w = Math.max(0, d.player.rt.w | 0);
+    return d.player.rt;
+  }
+  function tierOf(db){ return TIERS[rtOf(db).i]; }
+  const TIER_ICON = ['兵', '士', '相', '车', '帅', '王'];
+  const PASS_GET = [
+    {pts: 200,  tag: '',          style: 'gold'},
+    {pts: 400,  tag: '白银棋士',  style: 'cyan'},
+    {pts: 800,  tag: '黄金高手',  style: 'gold'},
+    {pts: 1200, tag: '钻石大师',  style: 'violet'},
+    {pts: 2000, tag: '荣耀宗师',  style: 'red'},
+    {pts: 3000, tag: '巅峰王者',  style: 'gold'}
+  ];
+  function renderRank(){
+    const rt = rtOf(), t = TIERS[rt.i];
+    const badge = nEl('rkBadge');
+    if (badge){
+      badge.style.setProperty('--rc', t.col);
+      badge.style.setProperty('--rg', t.glow);
+      const p = rt.i >= TIERS.length - 1 ? 100 : Math.round(rt.w / Math.max(1, t.need) * 100);
+      badge.style.setProperty('--p', p);
+    }
+    if (nEl('rkIcon')) nEl('rkIcon').textContent = TIER_ICON[rt.i];
+    if (nEl('rkName')) nEl('rkName').textContent = t.n;
+    const next = TIERS[rt.i + 1];
+    if (nEl('rkSub')) nEl('rkSub').textContent = next
+      ? ('再赢 ' + (t.need - rt.w) + ' 局升 ' + next.n)
+      : '已是最高段位，王者局只排真人';
+    if (nEl('rkBar')) nEl('rkBar').style.width = (rt.i >= TIERS.length - 1 ? 100 : (rt.w / Math.max(1, t.need) * 100)) + '%';
+    if (nEl('rkWin')) nEl('rkWin').textContent = rt.i >= TIERS.length - 1 ? '—' : rt.w;
+    if (nEl('rkNeed')) nEl('rkNeed').textContent = rt.i >= TIERS.length - 1 ? '—' : t.need;
+    if (nEl('rkAllWin')) nEl('rkAllWin').textContent = (DB.netWins || 0);
+    renderPass();
+  }
+  function renderPass(){
+    const box = nEl('passList'); if (!box) return;
+    const rt = rtOf();
+    const got = (DB.pass && DB.pass.c) || {};
+    let h = '';
+    for (let i = 0; i < TIERS.length; i++){
+      const g = PASS_GET[i], t = TIERS[i];
+      const open = rt.i >= i;
+      const done = !!got[i];
+      h += '<div class="pc-row ' + (done ? '' : (open ? 'on' : 'lock')) + '" style="--rc:' + t.col + ';--rg:' + t.glow + '">' +
+        '<div class="pc-dot">' + TIER_ICON[i] + '</div>' +
+        '<div class="pc-main"><b>' + t.n + '</b><span>' + (g.tag ? ('名牌「' + g.tag + '」 · 弈魂 ✦' + g.pts) : ('弈魂 ✦' + g.pts)) + '</span></div>' +
+        '<div class="pc-req">' + (i === 0 ? '起始段位' : ('升到 ' + t.n)) + '</div>' +
+        (done ? '<button class="pc-get" disabled>已领取</button>'
+              : (open ? '<button class="pc-get" data-pass="' + i + '">领取</button>'
+                      : '<button class="pc-get" disabled>未解锁</button>')) +
+        '</div>';
+    }
+    box.innerHTML = h;
+  }
+  function passClaim(i){
+    const rt = rtOf();
+    if (rt.i < i) return;
+    if (!DB.pass) DB.pass = {c: {}};
+    if (!DB.pass.c) DB.pass.c = {};
+    if (DB.pass.c[i]) return;
+    const g = PASS_GET[i];
+    DB.pass.c[i] = 1;
+    DB.points = (DB.points || 0) + g.pts;
+    if (g.tag){ DB.player.tag = g.tag; DB.player.tagStyle = g.style || 'gold'; }
+    try{ dbSave(); }catch(err){}
+    try{ updateWallet(); }catch(err){}
+    try{ renderRank(); }catch(err){}
+    try{ renderAccount(); }catch(err){}
+    gtoast('已领取 ✦' + g.pts + (g.tag ? ' · 名牌「' + g.tag + '」' : ''));
+  }
+
+  // ---------- 观战 ----------
+  function pubRoom(){
+    if (!cloudReady()) return;
+    if (!game.rank && !(game.net && NET.started)) return;
+    const now = Date.now();
+    if (pubRoom.t && now - pubRoom.t < 1800) return;
+    pubRoom.t = now;
+    const id = game.net ? NET.room : ('BOT' + String(game.sessionId || '').slice(-4));
+    const red = game.playerRed ? DB.player.name : (game.oppName || game.rankBot && game.rankBot.n || '对手');
+    const black = game.playerRed ? (game.oppName || (game.rankBot && game.rankBot.n) || '对手') : DB.player.name;
+    const body = [{
+      room: id, owner: DB.player.name, red: red, black: black,
+      ply: game.history.length,
+      moves: game.history.map(function(h){ return [h.f, h.t, h.c, h.m]; }),
+      status: game.over ? 'done' : 'live',
+      updated_at: new Date().toISOString()
+    }];
+    try{
+      cloudApi('xq_rooms', {method: 'POST', headers: {'Prefer': 'resolution=merge-duplicates,return=minimal'},
+        body: JSON.stringify(body)}).catch(function(){});
+    }catch(err){}
+  }
+  let WATCH_ROWS = [];
+  function renderWatch(){
+    const box = nEl('watchList'); if (!box) return;
+    if (!cloudReady()){
+      box.innerHTML = '<div class="nh-empty">开启云端通道后，这里会显示正在进行的对局</div>';
+      return;
+    }
+    box.innerHTML = '<div class="nh-empty">正在读取在线对局…</div>';
+    cloudApi('xq_rooms?select=room,owner,red,black,ply,status,updated_at,moves&order=updated_at.desc&limit=20')
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(rows){
+      const keep = [];
+      for (let i = 0; i < (rows || []).length; i++){
+        const x = rows[i];
+        const ts = x.updated_at ? Date.parse(x.updated_at) : 0;
+        if (Date.now() - ts > 12 * 60 * 1000) continue;
+        keep.push(x);
+      }
+      WATCH_ROWS = keep;
+      if (!keep.length){ box.innerHTML = '<div class="nh-empty">此刻没有正在进行的对局</div>'; return; }
+      let h = '';
+      for (let i = 0; i < keep.length; i++){
+        const x = keep[i];
+        h += '<div class="watch-row"><div class="wr-main"><b>' + accEsc(x.red || '红方') + ' <i style="opacity:.5">vs</i> ' + accEsc(x.black || '黑方') + '</b>' +
+          '<span>第 ' + (x.ply || 0) + ' 手 · ' + (x.status === 'live' ? '进行中' : '已结束') + ' · 房 ' + accEsc(x.room || '') + '</span></div>' +
+          '<button data-watch="' + i + '">观战</button></div>';
+      }
+      box.innerHTML = h;
+    }).catch(function(){ box.innerHTML = '<div class="nh-empty">读取失败，稍后再试（观战需先建 xq_rooms 表）</div>'; })
+    .then(function(){
+      clearTimeout(renderWatch.tm);
+      renderWatch.tm = setTimeout(function(){
+        const sc = document.getElementById('scr-net');
+        if (sc && sc.classList.contains('on')) renderWatch();
+      }, 20000);
+    });
+  }
+  function watchOpenRow(x){
+    if (!x) return;
+    const mv = (x.moves || []).slice(0, 400);
+    if (!mv.length){ gtoast('这局还没有落子'); return; }
+    watchReplay(mv, x);
+  }
+  function watchReplay(mv, info){
+    if (!mv || !mv.length){ gtoast('这局没有留下棋谱'); return; }
+    try{
+      if (rvOn) closeReview();
+      game.net = null; game.rank = false; game.rankBot = null; game.watch = true;
+      game.over = false; game.thinking = false; game.resultTitle = '';
+      game.token++; game.selected = -1; game.moves = []; game.hint = 0;
+      E.reset();
+      FLIP = false; game.playerRed = true;
+      game.history = []; game.snaps = []; game.plyCount = 0;
+      game.snaps.push({b: board.slice(), k: [E.kingSq[0], E.kingSq[1]], red: true});
+      game.difficulty = game.difficulty || 'normal';
+      for (let i = 0; i < mv.length; i++){
+        const f = mv[i][0], to = mv[i][1];
+        const r = applyMove((f << 7) | to);
+        game.history.push({f: f, t: to, c: r && r.cap !== undefined ? r.cap : 0, m: mv[i][3] || 0});
+        game.snaps.push({b: board.slice(), k: [E.kingSq[0], E.kingSq[1]], red: !game.turnRed});
+        game.turnRed = !game.turnRed;
+      }
+      game.last = 0;
+      game.plyCount = game.history.length;
+      nav('play');
+      layout(); render();
+      openReview();
+      setRvPos(game.history.length);
+      rvSub.textContent = (info && info.note ? info.note : '观战 · ' + (info ? ((info.red || '红方') + ' vs ' + (info.black || '黑方')) : '在线对局'))
+        + ' · 共 ' + game.history.length + ' 手';
+      gtoast('观战中 · 可在下方棋谱与曲线里逐步查看');
+    }catch(err){ gtoast('观战加载失败'); }
+  }
+
+  // ---------- 排位结算 ----------
+  function rankSettle(winnerRed, reason, mateName){
+    const res = winnerRed === null ? 'draw' : (winnerRed === game.playerRed ? 'win' : 'lose');
+    const who = game.rankBot ? game.rankBot.n : (NET.peerName || '对手');
+    netRankPush({
+      ts: Date.now(), opp: who, oppRank: game.oppRank || '',
+      side: game.playerRed ? '红' : '黑', res: res,
+      plies: game.history.length, mate: mateName || '', ai: !!game.rankBot,
+      moves: game.history.map(function(h){ return [h.f, h.t, h.c, h.m]; })
+    });
+    if (game.botOwner){
+      const all = botsLoad();
+      const st = all[game.botOwner.id] || (all[game.botOwner.id] = {off: false, d: game.botOwner.d, busy: 0, g: []});
+      st.g.unshift({ts: Date.now(), opp: '受检对局', res: res === 'win' ? 'win' : (res === 'draw' ? 'draw' : 'lose'), plies: game.history.length});
+      while (st.g.length > 20) st.g.pop();
+      botsSave(all);
+    }
+    if (game.rankBot){
+      const all = botsLoad();
+      const st = all[game.rankBot.id] || (all[game.rankBot.id] = {off: false, d: game.rankBot.d, busy: 0, g: []});
+      st.g.unshift({ts: Date.now(), opp: DB.player.name, res: res === 'win' ? 'lose' : (res === 'draw' ? 'draw' : 'win'), plies: game.history.length});
+      while (st.g.length > 20) st.g.pop();
+      st.busy = 0;
+      botsSave(all);
+      stopBotChat();
+      const bar = nEl('botBar'); if (bar) bar.hidden = true;
+    }
+    if (res === 'win'){
+      const up = rankWin();
+      if (up && up.up) rankUpFx(up.tier);
+    }
+    try{ dbSave(); }catch(err){}
+    try{ renderRankHist(); renderRank(); }catch(err){}
+  }
+  function rankUpFx(tier){
+    const el = nEl('rkUp'), nm = nEl('rkUpName');
+    if (!el || !tier) return;
+    if (nm){ nm.textContent = tier.n; nm.style.color = tier.col; nm.style.textShadow = '0 0 34px ' + tier.glow; }
+    el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 2600);
+    try{ gtoast('段位晋升 · ' + tier.n); }catch(err){}
+  }
+
+  // ---------- 真人排位战绩（独立于 AI 对局） ----------
+  function netRankPush(row){
+    if (!DB.netGames) DB.netGames = [];
+    if (row && row.res === 'win') DB.netWins = (DB.netWins || 0) + 1;
+    DB.netGames.unshift(row);
+    while (DB.netGames.length > 40) DB.netGames.pop();
+    try{ dbSave(); }catch(err){}
+  }
+  function renderRankHist(){
+    const box = nEl('netHistList'), n = nEl('netHistN');
+    const a = (DB.netGames || []);
+    if (n) n.textContent = a.length + ' 局';
+    if (!box) return;
+    if (!a.length){ box.innerHTML = '<div class="nh-empty">还没有排位对局，点上面的「开始匹配」开第一局</div>'; return; }
+    let h = '';
+    for (let i = 0; i < a.length && i < 12; i++){
+      const g = a[i];
+      const cls = g.res === 'win' ? 'w' : (g.res === 'draw' ? 'd' : 'l');
+      h += '<div class="nh-row " data-ng="' + i + '">' +
+        '<span class="nh-opp"><b>' + accEsc(g.opp || '对手') + '</b><i>' + accEsc(g.oppRank || '') + '</i></span>' +
+        '<span class="nh-res ' + cls + '">' + (g.res === 'win' ? '胜' : (g.res === 'draw' ? '和' : '负')) + '</span>' +
+        '<span class="nh-sub">' + (g.side ? (g.side + '方') : '') + ' · ' + (g.plies || 0) + ' 手</span>' +
+        '<span class="nh-time">' + fmtDay(g.ts || 0) + '</span>' +
+        '</div>';
+    }
+    box.innerHTML = h;
+  }
+  function tierName(db){ return tierOf(db).n; }
+  function rankWin(){
+    const rt = rtOf();
+    if (rt.i >= TIERS.length - 1){ rt.w = 0; return {up: false, top: true}; }
+    rt.w++;
+    const need = TIERS[rt.i].need;
+    if (rt.w >= need){ rt.i++; rt.w = 0; return {up: true, tier: TIERS[rt.i]}; }
+    return {up: false};
+  }
+
+  // ---------- 匹配池填充：16 个 AI 账号 ----------
+  const BOTS = [
+    {id: 'a01', n: '青灯客',    t: 0, d: 'easy',   av: '灯', bio: '开局爱兑子，稳里带点怂'},
+    {id: 'a02', n: '豆腐西施',  t: 0, d: 'easy',   av: '豆', bio: '边下边讲菜谱，输赢都开心'},
+    {id: 'a03', n: '半卷棋谱',  t: 1, d: 'normal', av: '谱', bio: '背了三十局古谱，最爱马后炮'},
+    {id: 'a04', n: '桂枝香',    t: 1, d: 'normal', av: '桂', bio: '慢条斯理，喜欢磨残局'},
+    {id: 'a05', n: '夜不收',    t: 1, d: 'normal', av: '夜', bio: '凌晨三点还在线，越夜越精神'},
+    {id: 'a06', n: '铁门栓',    t: 2, d: 'hard',   av: '铁', bio: '一板一眼地推进，最烦花架子'},
+    {id: 'a07', n: '赵三炮',    t: 2, d: 'hard',   av: '炮', bio: '炮不轻发，一发就要命'},
+    {id: 'a08', n: '柳穿鱼',    t: 2, d: 'hard',   av: '柳', bio: '喜欢腾挪，子力讲究协调'},
+    {id: 'a09', n: '青锋剑',    t: 2, d: 'hard',   av: '锋', bio: '开局抢先手，不怕乱战'},
+    {id: 'a10', n: '白石道人',  t: 3, d: 'hard',   av: '白', bio: '残局功夫深，半子也能磨成胜'},
+    {id: 'a11', n: '楚河老张',  t: 3, d: 'hard',   av: '张', bio: '在河边摆了二十年棋摊'},
+    {id: 'a12', n: '沈九段',    t: 3, d: 'hard',   av: '沈', bio: '算得深，喜欢长时间思考'},
+    {id: 'a13', n: '云中鹤',    t: 3, d: 'hard',   av: '鹤', bio: '飘逸派，胜负都在中局'},
+    {id: 'a14', n: '铁算盘',    t: 4, d: 'master', av: '算', bio: '每一步都算到十手以后'},
+    {id: 'a15', n: '无敌小卒',  t: 4, d: 'master', av: '卒', bio: '小卒过河当车用，最擅长弃子'},
+    {id: 'a16', n: '老棋骨',    t: 4, d: 'master', av: '骨', bio: '棋龄四十年，专治各种不服'}
+  ];
+  const BOTS_KEY = 'xq_bots_v1';
+  function botsLoad(){
+    let o = {};
+    try{ const raw = localStorage.getItem(BOTS_KEY); if (raw) o = JSON.parse(raw) || {}; }catch(err){}
+    for (let i = 0; i < BOTS.length; i++) if (!o[BOTS[i].id]) o[BOTS[i].id] = {off: false, d: BOTS[i].d, busy: 0, g: []};
+    return o;
+  }
+  function botsSave(o){ try{ localStorage.setItem(BOTS_KEY, JSON.stringify(o)); }catch(err){} }
+  function botInfo(b){
+    const st = botsLoad()[b.id] || {};
+    return {b: b, st: st, diff: st.d || b.d, off: !!st.off,
+            busy: !!(st.busy && Date.now() - st.busy < 25 * 60 * 1000)};
+  }
+  function botTier(b, i){ return TIERS[(i === undefined ? b.t : i)]; }
+  function botPick(){
+    const rt = rtOf();
+    if (rt.i >= TIERS.length - 1) return null;          // 王者只与真人匹配
+    const all = botsLoad();
+    const cand = [];
+    for (let i = 0; i < BOTS.length; i++){
+      const b = BOTS[i], st = all[b.id];
+      if (st.off) continue;
+      if (st.busy && Date.now() - st.busy < 25 * 60 * 1000) continue;
+      const gap = Math.abs(b.t - rt.i);
+      cand.push({b: b, gap: gap, score: gap * 10 + Math.random() * 6});
+    }
+    if (!cand.length) return null;
+    cand.sort(function(x, y){ return x.score - y.score; });
+    const pick = cand[0].b;
+    all[pick.id].busy = Date.now();
+    botsSave(all);
+    return pick;
+  }
+  function botRelease(b){
+    if (!b) return;
+    const all = botsLoad();
+    if (all[b.id]){ all[b.id].busy = 0; botsSave(all); }
   }
 
 
@@ -8386,7 +8889,9 @@
       updateCover();
     } else if (name === 'net'){
       netBarRefresh();
-      try{ renderNetHist(); }catch(err){}
+      try{ renderRank(); }catch(err){}
+      try{ renderRankHist(); }catch(err){}
+      try{ renderWatch(); }catch(err){}
     } else if (name === 'admin'){
       renderAdmin();
       try{ syncBans(); wbFetch().then(function(){ if (curScreen === 'admin' && WB.tab === 'dash') renderAdmin(); }); }catch(err){}
@@ -8605,6 +9110,132 @@
     const chatEl = nEl('netChatLog'); if (chatEl) chatEl.innerHTML = '';
   }
   const NET_SID = uid();
+
+  // ---------- 排位匹配：20 秒优先真人，超时由匹配池（AI 账号）接手 ----------
+  const RANK = {match: false, t0: 0, timer: 0, left: 20, bot: null, watch: false};
+  function rankPopOpen(){ const el = nEl('matchPop'); if (el) el.classList.add('on'); }
+  function rankPopClose(){ const el = nEl('matchPop'); if (el) el.classList.remove('on'); }
+  function rankPopTick(){
+    RANK.left = Math.max(0, 20 - Math.floor((Date.now() - RANK.t0) / 1000));
+    const sec = nEl('mpSec'); if (sec) sec.textContent = RANK.left;
+    const ring = nEl('mpRing'); if (ring) ring.style.setProperty('--p', Math.round((20 - RANK.left) / 20 * 100));
+    if (nEl('mpSub')){
+      const rt = rtOf();
+      nEl('mpSub').textContent = rt.i >= TIERS.length - 1
+        ? '王者局只排真人，请稍候'
+        : ('在线候场 ' + lobbyCount() + ' 人 · ' + RANK.left + ' 秒后由匹配池接手');
+    }
+  }
+  function lobbyCount(){
+    let n = 0;
+    try{ for (const k in CLOUD.lobbyMap) if (Date.now() - CLOUD.lobbyMap[k] < 15000) n++; }catch(err){}
+    try{ const raw = localStorage.getItem('xq_lobby_v1');
+      if (raw){ const o = JSON.parse(raw); if (o && o.room && Date.now() - (o.ts || 0) < 12000 && o.sid !== NET_SID) n++; }
+    }catch(err){}
+    return n;
+  }
+  function rankMatch(){
+    if (RANK.match){ return; }
+    const rt = rtOf();
+    RANK.match = true; RANK.t0 = Date.now(); RANK.left = 20;
+    rankPopOpen(); rankPopTick();
+    if (nEl('rkMatch')){ nEl('rkMatch').disabled = true; nEl('rkMatch').textContent = '匹配中…'; }
+    nEl('mpTitle') && (nEl('mpTitle').textContent = '正在匹配对手');
+    // 复用现有快速匹配（云端大厅 / 本地大厅）
+    try{ netQuickMatch(); }catch(err){}
+    clearInterval(RANK.timer);
+    RANK.timer = setInterval(function(){
+      rankPopTick();
+      if (!RANK.match) return;
+      if (game.net && NET.started && !game.over){ rankMatched(); return; }
+      if (Date.now() - RANK.t0 >= 20000){ rankFallback(); }
+    }, 400);
+  }
+  function rankMatched(){
+    RANK.match = false;
+    clearInterval(RANK.timer); RANK.timer = 0;
+    rankPopClose();
+    if (nEl('rkMatch')){ nEl('rkMatch').disabled = false; nEl('rkMatch').textContent = '开始匹配'; }
+    game.rank = true;
+    game.oppRank = null;
+    try{ liveSave(); }catch(err){}
+    gtoast('匹配成功 · 排位对局开始');
+  }
+  function rankCancel(silent){
+    RANK.match = false;
+    clearInterval(RANK.timer); RANK.timer = 0;
+    rankPopClose();
+    if (nEl('rkMatch')){ nEl('rkMatch').disabled = false; nEl('rkMatch').textContent = '开始匹配'; }
+    if (!silent){ try{ netReset(); }catch(err){} }
+  }
+  function rankFallback(){
+    if (!RANK.match) return;
+    const rt = rtOf();
+    if (rt.i >= TIERS.length - 1){                 // 王者不塞 AI
+      rankPopTick();
+      if (nEl('mpTitle')) nEl('mpTitle').textContent = '王者局只等真人';
+      return;
+    }
+    const bot = botPick();
+    clearInterval(RANK.timer); RANK.timer = 0;
+    RANK.match = false;
+    rankPopClose();
+    if (nEl('rkMatch')){ nEl('rkMatch').disabled = false; nEl('rkMatch').textContent = '开始匹配'; }
+    try{ netReset(); }catch(err){}
+    if (!bot){
+      gtoast('匹配池暂时无人，请稍后重试');
+      return;
+    }
+    rankBotStart(bot);
+  }
+  function rankBotStart(bot){
+    RANK.bot = bot;
+    const t = botTier(bot);
+    startFrom(null, false, {mode: 'classic', playerRed: Math.random() < 0.5,
+      diff: (botsLoad()[bot.id] || {}).d || bot.d, rank: true, rankBot: bot});
+    game.rank = true;
+    game.rankBot = bot;
+    game.oppRank = t.n;
+    game.oppName = bot.n;
+    nav('play');
+    const bar = nEl('botBar');
+    if (bar){
+      bar.hidden = false;
+      if (nEl('bbAv')) nEl('bbAv').textContent = bot.av;
+      if (nEl('bbName')) nEl('bbName').textContent = bot.n;
+      if (nEl('bbRank')) nEl('bbRank').textContent = t.n + ' · 匹配池';
+    }
+    botSay('你好，我是' + bot.n + '。' + bot.bio, true);
+    startBotChat();
+    gtoast('匹配池接手 · 对手 ' + bot.n + '（' + t.n + '）');
+  }
+  const BOT_LINES = [
+    '快点吧，我等的花都谢了',
+    '这步有点意思',
+    '你这手棋，我记下了',
+    '别急，容我想想',
+    '承让承让',
+    '今天手感一般',
+    '要不咱和了？',
+    '这局有得下'
+  ];
+  function botSay(txt, quiet){
+    const bar = nEl('botBar');
+    if (!bar) return;
+    const bub = bar.querySelector('.bb-say');
+    if (bub){ bub.textContent = txt; bub.classList.add('on'); clearTimeout(botSay.t); botSay.t = setTimeout(function(){ bub.classList.remove('on'); }, 5200); }
+    if (quiet) return;
+    try{ if (window.speechSynthesis){ const u = new SpeechSynthesisUtterance(txt); u.lang = 'zh-CN'; u.rate = 1.05; u.pitch = 1.05; window.speechSynthesis.speak(u); } }catch(err){}
+  }
+  function startBotChat(){
+    clearInterval(startBotChat.t);
+    startBotChat.t = setInterval(function(){
+      if (!game.rankBot || game.over) { clearInterval(startBotChat.t); return; }
+      botSay(BOT_LINES[Math.floor(Math.random() * BOT_LINES.length)]);
+    }, 120000);
+  }
+  function stopBotChat(){ clearInterval(startBotChat.t); startBotChat.t = 0; }
+
   function netQuickMatch(){
     if (cloudReady()){
       cloudLobby();
@@ -8735,6 +9366,7 @@
   }
   function netBegin(sideRed){
     NET.started = true;
+    if (RANK.match){ game.rank = true; rankMatched(); }
     NET.beat = Date.now();
     startFrom(null, false, {mode:'classic', playerRed: !!sideRed, noRecord: true,
       diff: (game.difficulty || 'normal'), net: NET});
@@ -9205,6 +9837,24 @@
     const host = nEl('netHost'), join = nEl('netJoin'), rand = nEl('netRand');
     const quick = nEl('netQuick');
     if (quick) quick.addEventListener('click', netQuickMatch);
+    const rk = nEl('rkMatch');
+    if (rk) rk.addEventListener('click', function(){ rankMatch(); });
+    const mpX = nEl('mpCancel');
+    if (mpX) mpX.addEventListener('click', function(){ rankCancel(); gtoast('已取消匹配'); });
+    const wR = nEl('watchRefresh');
+    if (wR) wR.addEventListener('click', function(){ renderWatch(); });
+    const pl = nEl('passList');
+    if (pl) pl.addEventListener('click', function(e){
+      const b = e.target.closest('button[data-pass]'); if (!b) return;
+      passClaim(parseInt(b.dataset.pass, 10));
+    });
+    const nl = nEl('netHistList');
+    if (nl) nl.addEventListener('click', function(e){
+      const row = e.target.closest('[data-ng]'); if (!row) return;
+      const g = (DB.netGames || [])[parseInt(row.dataset.ng, 10)];
+      if (!g || !g.moves || !g.moves.length){ gtoast('这局没有可回放的棋谱'); return; }
+      watchReplay(g.moves, {red: g.side === '红' ? '我' : g.opp, black: g.side === '黑' ? '我' : g.opp});
+    });
     if (host) host.addEventListener('click', netHostStart);
     if (join) join.addEventListener('click', netJoinStart);
     if (rand) rand.addEventListener('click', function(){ const i = nEl('netRoomIn'); if (i) i.value = netRoomCode(); });
@@ -9450,6 +10100,7 @@
       for (let i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].dataset.wb === tab);
     }
     const t = {dash: ['总览', '全服运行状态与活跃'], acc: ['账号管理', '全服账号 · 处置 · 详情'],
+      bots: ['AI 军团', '匹配池账号 · 状态 · 接管'],
       notice: ['全服公告', '发给所有玩家'], mail: ['邮件发放', '奖励 · 名牌 · 定向'], fb: ['问题反馈', '玩家反馈与回信']}[tab] || ['总览', ''];
     if (nEl('wbTitle')) nEl('wbTitle').textContent = t[0];
     if (nEl('wbSub')) nEl('wbSub').textContent = t[1];
@@ -9676,6 +10327,79 @@
     }
     return out.sort(function(a, b){ return (b.created_at || '') > (a.created_at || '') ? 1 : -1; });
   }
+  function wbBotsPage(){
+    const all = botsLoad();
+    let h = '<div class="wb-panel"><h3>匹配池（16 个 AI 账号） · 填充真人匹配 · 每号同时只接一局</h3>' +
+      '<div class="wb-table"><div class="wb-tr th" style="grid-template-columns:1.5fr .8fr .8fr .9fr 1.2fr 1.3fr">' +
+      '<span>账号</span><span>段位</span><span>难度</span><span>状态</span><span>战绩</span><span>控制</span></div>';
+    for (let i = 0; i < BOTS.length; i++){
+      const b = BOTS[i], st = all[b.id] || {}, t = TIERS[b.t];
+      const busy = st.busy && Date.now() - st.busy < 25 * 60 * 1000;
+      const gs = st.g || [];
+      let w = 0; for (let j = 0; j < gs.length; j++) if (gs[j].res === 'win') w++;
+      h += '<div class="wb-tr wb-row" data-bot="' + b.id + '">' +
+        '<span class="wb-name"><i class="bot-av" style="background:' + t.col + '">' + b.av + '</i>' + b.n + '<i class="wb-tag mut">' + b.id + '</i></span>' +
+        '<span style="color:' + t.col + '">' + t.n + '</span>' +
+        '<span>' + ({easy: '入门', normal: '进阶', hard: '大师', master: '特级'})[st.d || b.d] + '</span>' +
+        '<span>' + (st.off ? '<i class="wb-tag bad">已下线</i>' : (busy ? '<i class="wb-tag">对局中</i>' : '<i class="wb-tag">空闲</i>')) + '</span>' +
+        '<span>' + gs.length + ' 局 · 胜 ' + w + '</span>' +
+        '<span class="wb-ops"><button data-botop="toggle">' + (st.off ? '上线' : '下线') + '</button>' +
+        '<button data-botop="diff">换难度</button><button data-botop="take">接管</button></span>' +
+        '</div>';
+    }
+    h += '</div></div>';
+    h += '<div class="wb-panel" style="margin-top:12px"><h3>接管面板</h3><div id="wbBotBox"><div class="wb-empty">点一行右侧的「接管」，可查看该账号并临时以它身份下棋</div></div></div>';
+    return h;
+  }
+  function wbBotOpen(id){
+    const b = BOTS.filter(function(x){ return x.id === id; })[0];
+    if (!b) return;
+    const all = botsLoad(), st = all[b.id] || {}, t = TIERS[b.t];
+    const box = nEl('wbBotBox'); if (!box) return;
+    const gs = st.g || [];
+    let hist = '';
+    for (let i = 0; i < gs.length && i < 6; i++){
+      const g = gs[i];
+      hist += '<div>' + fmtDay(g.ts || 0) + ' · 对手 ' + accEsc(g.opp || '—') + ' · ' +
+        (g.res === 'win' ? '胜' : (g.res === 'draw' ? '和' : '负')) + ' · ' + (g.plies || 0) + ' 手</div>';
+    }
+    if (!hist) hist = '<div>还没有对局记录</div>';
+    box.innerHTML = '<div class="wb-botcard">' +
+      '<div class="wb-botav" style="background:' + t.col + '">' + b.av + '</div>' +
+      '<div class="wb-botmeta"><b>' + b.n + ' <i class="wb-tag">' + t.n + '</i></b>' +
+      '<span>' + b.bio + '</span>' +
+      '<span>难度 ' + ({easy:'入门',normal:'进阶',hard:'大师',master:'特级'})[st.d || b.d] + ' · ' + (st.off ? '已下线' : '在线') + ' · 累计 ' + gs.length + ' 局</span></div>' +
+      '<div class="wb-botact"><button class="wb-btn" data-botplay="' + b.id + '">以它身份下棋</button></div>' +
+      '</div><div class="wb-panel" style="margin-top:10px;padding:12px 14px"><h3 style="margin-bottom:8px">最近对局</h3>' +
+      '<div class="wb-bothist">' + hist + '</div></div>';
+    const bp = box.querySelector('[data-botplay]');
+    if (bp) bp.addEventListener('click', function(){ takeOverBot(b.id); });
+  }
+  function takeOverBot(id){
+    const b = BOTS.filter(function(x){ return x.id === id; })[0];
+    if (!b) return;
+    const all = botsLoad(), st = all[b.id] || {};
+    const diff = st.d || b.d;
+    startFrom(null, false, {mode: 'classic', playerRed: true, diff: diff});
+    game.botOwner = b;
+    game.rank = false;
+    nav('play');
+    gtoast('已临时接管 ' + b.n + '（' + TIERS[b.t].n + '）· 本局记入它的战绩');
+  }
+  function wbBotAct(id, act){
+    const all = botsLoad(), b = BOTS.filter(function(x){ return x.id === id; })[0];
+    if (!b || !all[b.id]) return;
+    const st = all[b.id];
+    if (act === 'toggle'){ st.off = !st.off; st.busy = 0; }
+    else if (act === 'diff'){
+      const order = ['easy', 'normal', 'hard', 'master'];
+      st.d = order[(order.indexOf(st.d || b.d) + 1) % 4];
+    }
+    botsSave(all);
+    renderAdmin();
+    gtoast(b.n + '：' + (act === 'diff' ? ('难度改为 ' + ({easy:'入门',normal:'进阶',hard:'大师',master:'特级'})[st.d]) : (st.off ? '已下线' : '已上线')));
+  }
+
   function wbFbPage(){
     const list = wbFbList();
     let h = '<div class="wb-panel"><h3>待处理反馈 ' + list.filter(function(x){ return (x.payload || {}).status !== 'done'; }).length + ' 条</h3>';
@@ -9831,6 +10555,7 @@
     let html = '';
     if (WB.tab === 'dash') html = wbDash();
     else if (WB.tab === 'acc') html = wbAccPage();
+    else if (WB.tab === 'bots') html = wbBotsPage();
     else if (WB.tab === 'notice') html = wbNoticePage();
     else if (WB.tab === 'mail') html = wbMailPage();
     else html = wbFbPage();
@@ -9850,6 +10575,14 @@
         if (b){ e.stopPropagation(); wbOp(b.dataset.op, b.dataset.nm); return; }
         const row0 = e.target.closest('.wb-row');
         if (row0) wbOpenAcc(row0.dataset.nm);
+      });
+    }
+    if (WB.tab === 'bots'){
+      body.addEventListener('click', function(e){
+        const op = e.target.closest('button[data-botop]');
+        const row = e.target.closest('.wb-row[data-bot]');
+        if (op && row){ e.stopPropagation(); wbBotAct(row.dataset.bot, op.dataset.botop); return; }
+        if (row) wbBotOpen(row.dataset.bot);
       });
     }
     if (WB.tab === 'fb'){
@@ -10050,6 +10783,10 @@
     }
     if (rvOn) closeReview();
     game.net = o.net || null;
+    game.rank = !!o.rank;
+    game.rankBot = o.rankBot || null;
+    game.oppRank = o.rankBot ? botTier(o.rankBot).n : (o.oppRank || null);
+    game.watch = !!o.watch;
     game.startedAt = Date.now();
     game.token++;
     metricsToken++;
@@ -11111,6 +11848,28 @@
 
     drawRadar(dims);
     renderAchWall();
+    renderPfRank();
+  }
+
+  function renderPfRank(){
+    const box = document.getElementById('pfRankList'); if (!box) return;
+    const nEl = document.getElementById('pfRankN');
+    const all = (DB.netGames || []);
+    if (nEl) nEl.textContent = all.length + ' 局';
+    if (!all.length){
+      box.innerHTML = '<div class="pf-empty-wrap"><div class="pf-empty">还没打过真人排位 · 去排位页匹配一局</div>'
+        + '<button class="pf-go" type="button">去排位 →</button></div>';
+      return;
+    }
+    box.innerHTML = all.slice(0, 40).map(function(g, i){
+      const r = g.res === 'win' ? '胜' : (g.res === 'draw' ? '和' : '负');
+      return '<button class="pf-row" data-rk="' + i + '">'
+        + '<span class="res ' + (g.res || 'lose') + '">' + r + '</span>'
+        + '<span class="rr"><b>' + (g.opp || '对手') + (g.oppRank ? ' · ' + g.oppRank : '') + '</b>'
+        + '<i>' + fmtDate(g.ts) + ' · 你执' + (g.side || '?') + ' · ' + (g.plies || 0) + ' 手</i></span>'
+        + '<span class="gr">' + (g.ai ? '池' : '真') + '</span>'
+        + '</button>';
+    }).join('');
   }
 
   pfName.contentEditable = 'true';
@@ -11141,6 +11900,19 @@
   const gdClose = document.getElementById('gdClose');
   function closeGd(){ gd.classList.remove('show'); }
   gdClose.addEventListener('click', closeGd);
+
+  const pfRankListEl = document.getElementById('pfRankList');
+  if (pfRankListEl) pfRankListEl.addEventListener('click', function(e){
+    if (e.target.closest('.pf-go')){ nav('net'); return; }
+    const row = e.target.closest('.pf-row');
+    if (!row) return;
+    const g = (DB.netGames || [])[+row.dataset.rk];
+    if (!g || !g.moves || !g.moves.length){ gtoast('这局没有存到棋谱'); return; }
+    const me = DB.player.name || '你';
+    watchReplay(g.moves, {red: g.side === '红' ? me : g.opp,
+                         black: g.side === '红' ? g.opp : me,
+                         note: '排位复盘 · ' + fmtDate(g.ts)});
+  });
 
   pfList.addEventListener('click', function(e){
     if (e.target.closest('.pf-go')){ nav('play'); return; }
@@ -12077,6 +12849,12 @@
       playMove: playMove, CLOUD: CLOUD, cloudReady: cloudReady, verProbe: verProbe,
       netUndoNow: netUndoNow, renderAdmin: renderAdmin, wbOp: wbOp, wbFetch: wbFetch, syncBans: syncBans,
       presOf: presOf, suspicionOf: suspicionOf, startFrom: startFrom,
+      rankMatch: rankMatch, rankFallback: rankFallback, rankBotStart: rankBotStart, rankCancel: rankCancel,
+      renderRank: renderRank, renderRankHist: renderRankHist, renderPfRank: renderPfRank, passClaim: passClaim, renderWatch: renderWatch,
+      watchReplay: watchReplay, BOTS: BOTS, botsLoad: botsLoad, botsSave: botsSave, botPick: botPick,
+      TIERS: TIERS, rtOf: rtOf, rankWin: rankWin, botTier: botTier, tierOf: tierOf,
+      wbBotsPage: wbBotsPage, wbBotAct: wbBotAct, takeOverBot: takeOverBot, pubRoom: pubRoom,
+      startBotChat: startBotChat, stopBotChat: stopBotChat, botSay: botSay, RANK: RANK,
       geo: function(){ return {CELL:CELL, MX:MX, MY:MY, CW:CW, CH:CH, DPR:DPR, FLIP:FLIP,
         yr4: yr(4), yr5: yr(5), ry:(yr(4)+yr(5))/2,
         rect:(function(){ const r=document.getElementById('board').getBoundingClientRect(); return {w:r.width, h:r.height, x:r.x, y:r.y}; })()}; }
