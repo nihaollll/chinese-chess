@@ -1619,8 +1619,8 @@
   .net-hud button:hover:not(:disabled){border-color:rgba(217,184,114,.5); color:#f4ead2; background:rgba(217,184,114,.09);}
   .net-hud button:disabled{opacity:.4; cursor:not-allowed;}
   .net-chat-log{display:none;}
-  .net-say-pop{position:absolute; top:6px; left:50%; transform:translate(-50%,-6px); z-index:22;
-    max-width:min(420px,70%); padding:5px 12px; border-radius:999px; pointer-events:none;
+  .net-say-pop{position:absolute; top:8px; left:50%; transform:translate(-50%,-6px); z-index:22;
+    max-width:min(300px,46%); padding:5px 12px; border-radius:999px; pointer-events:none;
     background:rgba(18,20,22,.86); border:1px solid rgba(217,184,114,.26);
     font-size:11.5px; color:#efe4ca; letter-spacing:.4px; opacity:0; transition:.22s;
     box-shadow:0 8px 22px rgba(0,0,0,.42); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -1750,6 +1750,11 @@
     border:1px solid rgba(217,184,114,.35); color:#e3c98c;}
   .wb-tag.bad{border-color:rgba(212,85,63,.4); color:#f0a591;}
   .wb-tag.mut{border-color:rgba(255,255,255,.16); color:#9c968a;}
+  .wb-tag.ok{border-color:rgba(112,196,140,.34); color:#9fd8b4;}
+  .wb-row-ban{background:rgba(212,85,63,.09);}
+  .wb-row-ban:hover{background:rgba(212,85,63,.14);}
+  .wb-row-lim{background:rgba(219,173,84,.07);}
+  .wb-row-lim:hover{background:rgba(219,173,84,.12);}
   .wb-ops{display:flex; gap:5px;}
   .wb-ops button{font:500 10.5px/1 "Noto Sans SC",sans-serif; color:#cfc6b3; cursor:pointer;
     padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);}
@@ -3922,13 +3927,47 @@
     }catch(err){}
     return d;
   })();
-  function saveLook(){
+  function saveLook(skipDb){
     LOOK.v = 2;
+    if (!skipDb && typeof DB !== 'undefined' && DB && DB.player){
+      DB.player.look = {board: LOOK.board, piece: LOOK.piece, font: LOOK.font, fx: LOOK.fx, tips: !!LOOK.tips};
+      try{ if (typeof saveDB === 'function') saveDB(); }catch(err){}
+    }
     try{ localStorage.setItem(LOOK_KEY, JSON.stringify(LOOK)); }catch(err){}
   }
   function rgba(rgb, a){ return 'rgba(' + rgb + ',' + a + ')'; }
+  const BASE_LOOK = {board: 'wood', piece: 'classic', font: 'song', fx: '', tips: true};
+  function ownedOfDb(db, k, key){
+    if (db && db.official) return true;
+    if ((FREE[k] || []).indexOf(key) >= 0) return true;
+    return !!(db && db.unlocks && db.unlocks.indexOf((PREFIX[k] || '') + key) >= 0);
+  }
+  // 把「当前账号」的皮肤偏好装回 LOOK；fresh=true 表示这是刚建的新号，从初始皮肤起步
+  function lookPull(fresh){
+    let src = null;
+    if (typeof DB !== 'undefined' && DB && DB.player && DB.player.look) src = DB.player.look;
+    else if (!fresh) src = {board: LOOK.board, piece: LOOK.piece, font: LOOK.font, fx: LOOK.fx, tips: LOOK.tips};
+    const o = src ? {board: src.board, piece: src.piece, font: src.font, fx: src.fx, tips: src.tips !== false}
+                  : {board: BASE_LOOK.board, piece: BASE_LOOK.piece, font: BASE_LOOK.font, fx: '', tips: true};
+    const db = (typeof DB !== 'undefined') ? DB : null;
+    if (!THEMES[o.board] || !ownedOfDb(db, 'board', o.board)) o.board = BASE_LOOK.board;
+    if (!PIECES[o.piece] || !ownedOfDb(db, 'piece', o.piece)) o.piece = BASE_LOOK.piece;
+    if (!FONTS[o.font] || !ownedOfDb(db, 'font', o.font)) o.font = BASE_LOOK.font;
+    if (o.fx && !ownedOfDb(db, 'fx', o.fx)) o.fx = '';
+    LOOK.board = o.board; LOOK.piece = o.piece; LOOK.font = o.font; LOOK.fx = o.fx; LOOK.tips = o.tips;
+    if (db && db.player) db.player.look = {board: o.board, piece: o.piece, font: o.font, fx: o.fx, tips: o.tips};
+    saveLook(true);
+    try{ applyLook(); }catch(err){}
+    try{ syncLookUI(); }catch(err){}
+    return o;
+  }
   function applyLook(){
-    if (DB && LOOK.fx && !ownedOf('fx', LOOK.fx)) LOOK.fx = '';
+    if (typeof DB !== 'undefined' && DB){
+      if (LOOK.fx && !ownedOf('fx', LOOK.fx)) LOOK.fx = '';
+      if (!ownedOf('board', LOOK.board)) LOOK.board = BASE_LOOK.board;
+      if (!ownedOf('piece', LOOK.piece)) LOOK.piece = BASE_LOOK.piece;
+      if (!ownedOf('font', LOOK.font)) LOOK.font = BASE_LOOK.font;
+    }
     pieceCache.clear();
     if (CW && tex){ buildTexture(); render(); }
     SU.cache.clear();
@@ -5896,6 +5935,12 @@
     const nm2 = nEl('vsMeName'); if (nm2) nm2.style.color = d.ink;
     updateVsBar();
   }
+  function oppName(){
+    if (game && game.net && NET.started && NET.peerName) return NET.peerName;
+    if (game && game.rankBot && game.rankBot.n) return game.rankBot.n;
+    try{ const p = persona(); if (p && p.name) return p.name; }catch(err){}
+    return '对手';
+  }
   function updateVsBar(){
     const bar = nEl('vsBar');
     if (!bar) return;
@@ -5958,9 +6003,15 @@
            + (game.opening ? ' · 布局 ' + game.opening.n : '')));
     if (card) card.style.display = (net || rankOn) ? 'none' : '';
     const bd = document.getElementById('blockDiff');
-    if (bd) bd.style.display = (net || rankOn) ? 'none' : '';
+    if (bd){
+      const hide = !!(net || rankOn);
+      bd.hidden = hide;
+      bd.style.display = hide ? 'none' : '';
+    }
     const bb = document.getElementById('botBar');
-    if (bb) bb.style.display = (net || rankOn) ? '' : 'none';
+    if (bb) bb.style.display = 'none';   // 对手信息统一由顶部名片条承担，不再浮在棋盘上
+    const opc = document.getElementById('opCard');
+    if (opc) opc.style.display = (net || rankOn) ? 'none' : '';   // 真人/排位不再显示 AI 人格卡
     const ni = document.getElementById('netInfo');
     if (ni){
       ni.hidden = !net;
@@ -5980,16 +6031,20 @@
     const lv = game.difficulty;
     document.querySelectorAll('button[data-level]').forEach(function(b){
       b.classList.toggle('on', b.dataset.level === lv);
+      b.disabled = false;
     });
     const lab = document.getElementById('diffLabel');
-    if (lab) lab.textContent = LEVELS[lv].label;
+    if (lab) lab.textContent = (LEVELS[lv] || LEVELS.normal).label;
     syncOp();
   }
 
   function syncSide(){
     const headP = document.querySelector('#scr-play .head-txt p');
-    if (headP) headP.textContent = '人机对弈 · ' + (game.playerRed ? '红方先行' : '黑方先行')
-      + (game.opening ? ' · 布局 ' + game.opening.n : '');
+    if (headP) headP.textContent = game.net
+      ? ('真人对局 · 你执' + (game.playerRed ? '红' : '黑'))
+      : (game.rank ? ('排位对局 · 匹配池 · 你执' + (game.playerRed ? '红' : '黑'))
+        : ('人机对弈 · ' + (game.playerRed ? '红方先行' : '黑方先行')
+          + (game.opening ? ' · 布局 ' + game.opening.n : '')));
     const lock = game.mode === 'end';
     document.querySelectorAll('button[data-side]').forEach(function(b){
       b.classList.toggle('on', b.dataset.side === (game.playerRed ? 'red' : 'black'));
@@ -6485,8 +6540,7 @@
   document.getElementById('cvDiff').addEventListener('click', function(e){
     const b = e.target.closest('button[data-level]');
     if (!b) return;
-    game.difficulty = b.dataset.level;
-    syncLevel();
+    setDifficulty(b.dataset.level, true);
   });
   document.getElementById('cvStyle').addEventListener('click', function(e){
     const b = e.target.closest('button[data-style]');
@@ -8696,10 +8750,16 @@
   diffEl.addEventListener('click', function(e){
     const btn = e.target.closest('button[data-level]');
     if (!btn) return;
-    game.difficulty = btn.dataset.level;
-    syncLevel();
-    updateUI();
+    setDifficulty(btn.dataset.level, true);
   });
+  function setDifficulty(lv, toast){
+    if (!LEVELS[lv]) lv = 'normal';
+    game.difficulty = lv;
+    if (game.thinking && typeof game.thinkStart === 'number') game.thinkStart = Date.now();
+    syncLevel();
+    try{ updateUI(); }catch(err){}
+    if (toast) gtoast('难度 · ' + LEVELS[lv].label);
+  }
 
   soundBtn.addEventListener('click', function(){
     game.sound = !game.sound;
@@ -9734,6 +9794,10 @@
     try{ checkAchs(); }catch(err){}
     const cvAdmEl = document.getElementById('cvAdmin');
     if (cvAdmEl) cvAdmEl.hidden = !(DB && DB.vip);
+    const shopOfcEl = document.getElementById('shopOfc');
+    if (shopOfcEl) shopOfcEl.style.display = isOfficialDb(DB) ? '' : 'none';
+    const pfOfcEl0 = document.getElementById('pfOfc');
+    if (pfOfcEl0) pfOfcEl0.style.display = isOfficialDb(DB) ? '' : 'none';
     const accAdmEl = document.getElementById('accAdminBtn');
     if (accAdmEl) accAdmEl.hidden = !(DB && DB.vip);
     cvReview.hidden = !((game.history && game.history.length > 1) || (DB.games[0] && DB.games[0].line));
@@ -10008,7 +10072,7 @@
     nav('play');
     const bar = nEl('botBar');
     if (bar){
-      bar.hidden = false;
+      bar.hidden = true;   // 匹配池对手信息改由顶部名片条展示
       if (nEl('bbAv')) nEl('bbAv').textContent = bot.av;
       if (nEl('bbName')) nEl('bbName').textContent = bot.n;
       if (nEl('bbRank')) nEl('bbRank').textContent = t.n + ' · 匹配池';
@@ -10028,10 +10092,8 @@
     '这局有得下'
   ];
   function botSay(txt, quiet){
-    const bar = nEl('botBar');
-    if (!bar) return;
-    const bub = bar.querySelector('.bb-say');
-    if (bub){ bub.textContent = txt; bub.classList.add('on'); clearTimeout(botSay.t); botSay.t = setTimeout(function(){ bub.classList.remove('on'); }, 5200); }
+    // 对手发言统一走顶部气泡，不再弹在棋盘上
+    try{ netSayPop('<b>' + accEsc(oppName()) + '</b>：' + accEsc(String(txt || ''))); }catch(err){}
     if (quiet) return;
     try{ if (window.speechSynthesis){ const u = new SpeechSynthesisUtterance(txt); u.lang = 'zh-CN'; u.rate = 1.05; u.pitch = 1.05; window.speechSynthesis.speak(u); } }catch(err){}
   }
@@ -10404,8 +10466,8 @@
   }
   function netResign(){
     if (game.over) return;
-    netSend('resign');
-    netLogAdd('你认输了');
+    if (NET.started){ netSend('resign'); netLogAdd('你认输了'); }
+    else { try{ netSayPop('<b>你</b>：认输了'); }catch(err){} }
     endGame(!game.playerRed, '认输');
   }
   function netSay(text){
@@ -10478,17 +10540,22 @@
   }
   function netHudSync(){
     const left = chatLeft();
+    const live = !!(game && !game.over);
     const btns = document.querySelectorAll('[data-chat]');
-    for (let i = 0; i < btns.length; i++) btns[i].disabled = left > 0 || !NET.started || !!(game && game.over);
+    for (let i = 0; i < btns.length; i++) btns[i].disabled = left > 0 || !live;
     const cd = nEl('netCd');
-    if (cd){ cd.textContent = left > 0 ? (left + ' 秒后可发言') : '可以发言'; cd.classList.toggle('hot', left > 0); }
+    if (cd){
+      cd.textContent = left > 0 ? (left + ' 秒后可发言') : (live ? '可以发言' : '开局后可发言');
+      cd.classList.toggle('hot', left > 0);
+    }
     const l = nEl('netHudL');
     if (l){
       const hb = l.querySelectorAll('[data-hud]');
       for (let i = 0; i < hb.length; i++){
         const k = hb[i].dataset.hud;
-        let off = !NET.started || !!(game && game.over);
-        if (k === 'hint') off = off || (game && game.turnRed !== game.playerRed);
+        let off = !live;
+        if (k === 'hint') off = !live || (game && game.turnRed !== game.playerRed);
+        if (k === 'undo') off = !live || !game.history.length;
         hb[i].disabled = off;
       }
     }
@@ -10510,29 +10577,65 @@
     if (chatTimer){ clearInterval(chatTimer); chatTimer = 0; }
   }
   function netChatSend(text){
-    if (!NET.started || game.over) return;
+    if (game.over || !game.history.length) return;
     const left = chatLeft();
     if (left > 0){ gtoast('再说一句要等 ' + left + ' 秒'); return; }
     NET.chatAt = Date.now() + CHAT_GAP;
-    netSay(text);
+    if (NET.started){ netSay(text); }
+    else { netSayPop('<b>你</b>：' + accEsc(String(text).slice(0, 30))); aiQuickReply(text); }
     netHudSync();
   }
+  // 人机 / 匹配池 AI 的即时回应
+  function aiQuickReply(text){
+    const t = String(text || '');
+    let lines;
+    if (t.indexOf('👍') >= 0 || t.indexOf('服了') >= 0 || t.indexOf('厉害') >= 0 || t.indexOf('夸') >= 0){
+      lines = ['承让。', '这一局还有点意思。', '嗯，你也看得懂棋。'];
+    } else if (t.indexOf('和') >= 0){
+      lines = ['和棋？先下完再说。', '我还没输呢。', '再走走看。'];
+    } else if (t.indexOf('花都谢') >= 0 || t.indexOf('催') >= 0){
+      lines = ['落子有声，急什么。', '我正在算。', '稍候，这步要想清。'];
+    } else {
+      lines = ['嗯。', '接着下。', '看着呢。'];
+    }
+    const pick = lines[Math.floor(Math.random() * lines.length)];
+    setTimeout(function(){ if (!game.over) botSay(pick, true); }, 1200);
+  }
   function netDrawOffer(){
-    if (!NET.started || game.over) return;
-    netSend('drawReq');
-    netLogAdd('你提议和棋');
-    netChatLogAdd('你提议和棋');
-    gtoast('已发出求和请求，等对手回应');
+    if (game.over) return;
+    if (NET.started){
+      netSend('drawReq');
+      netLogAdd('你提议和棋');
+      netChatLogAdd('你提议和棋');
+      gtoast('已发出求和请求，等对手回应');
+      return;
+    }
+    // 人机局：对手按局势判断，劣势才肯和
+    let adv = 0;
+    try{ adv = evaluate(); }catch(err){ adv = 0; }
+    const mineGood = game.playerRed ? adv > 0 : adv < 0;
+    if (!mineGood && Math.random() < 0.70){
+      gtoast(oppName() + ' 同意和棋');
+      try{ endGame(null, '和棋'); }catch(err){}
+    } else {
+      botSay('和棋？我还没走够。', true);
+      gtoast(oppName() + ' 拒绝了求和');
+    }
   }
   function netUndoOffer(){
-    if (!NET.started || game.over) return;
+    if (game.over) return;
     if (!game.history.length){ gtoast('还没走过棋'); return; }
-    if ((DB.points || 0) < 50){ gtoast('悔棋要给对手 ✦50，你的弈魂不够'); return; }
-    NET.undoMine = true;
-    netSend('undoReq');
-    netLogAdd('你申请悔棋（同意后付 ✦50）');
-    netChatLogAdd('你申请悔棋');
-    gtoast('已申请悔棋，对手同意后扣 ✦50');
+    if ((DB.points || 0) < 50){ gtoast('悔棋要付 ✦50，你的弈魂不够'); return; }
+    if (NET.started){
+      NET.undoMine = true;
+      netSend('undoReq');
+      netLogAdd('你申请悔棋（同意后付 ✦50）');
+      netChatLogAdd('你申请悔棋');
+      gtoast('已申请悔棋，对手同意后扣 ✦50');
+      return;
+    }
+    undo();
+    gtoast('已悔棋一步，扣 ✦50');
   }
   (function(){
     const l = nEl('netHudL'), r = nEl('netHudR');
@@ -10821,12 +10924,32 @@
   }
   function wbBanOf(name){
     const a = wbAllOps();
+    let hit = null;
     for (let i = 0; i < a.length; i++){
       if (a[i].target !== name) continue;
-      if (a[i].kind === 'ban') return a[i];
-      if (a[i].kind === 'unban') return null;
+      if (a[i].kind !== 'ban' && a[i].kind !== 'unban') continue;
+      const t = wbOpTime(a[i]);
+      if (!hit || t > hit.t) hit = {t: t, row: a[i], on: a[i].kind === 'ban'};
     }
-    return null;
+    return hit && hit.on ? hit.row : null;
+  }
+  function wbOpTime(o){
+    if (!o) return 0;
+    if (typeof o.at === 'number') return o.at;
+    if (o.created_at){ const d = new Date(o.created_at); if (!isNaN(d.getTime())) return d.getTime(); }
+    return 0;
+  }
+  // 该账号的处置记录（警告 / 限权 / 解限 / 封号 / 解封），按时间倒序，便于官方分析
+  function wbOpLog(name){
+    const a = wbAllOps();
+    const out = [];
+    for (let i = 0; i < a.length; i++){
+      if (a[i].target !== name) continue;
+      if (['ban', 'unban', 'limit', 'unlimit', 'warn'].indexOf(a[i].kind) < 0) continue;
+      out.push({kind: a[i].kind, t: wbOpTime(a[i]), pay: a[i].payload || {}});
+    }
+    out.sort(function(x, y){ return y.t - x.t; });
+    return out;
   }
   function wbBanLatest(name){
     const a = wbAllOps(); let hit = null;
@@ -10843,8 +10966,14 @@
   }
   function wbLimitOf(name){
     const a = wbAllOps();
-    for (let i = 0; i < a.length; i++) if (a[i].kind === 'limit' && a[i].target === name) return a[i];
-    return null;
+    let hit = null;
+    for (let i = 0; i < a.length; i++){
+      if (a[i].target !== name) continue;
+      if (a[i].kind !== 'limit' && a[i].kind !== 'unlimit') continue;
+      const t = wbOpTime(a[i]);
+      if (!hit || t > hit.t) hit = {t: t, row: a[i], on: a[i].kind === 'limit'};
+    }
+    return hit && hit.on ? hit.row : null;
   }
 
   // 账号汇总：本机 + 云端
@@ -11057,14 +11186,15 @@
       const ban = wbBanOf(a.name), lim = wbLimitOf(a.name), wn = wbWarnOf(a.name);
       const rate = a.games ? Math.round(a.win / a.games * 100) + '%' : '—';
       const st = ban ? '<span class="wb-tag bad">已封</span>' : (lim ? '<span class="wb-tag mut">受限</span>' : '<span class="wb-tag">正常</span>');
-      h += '<div class="wb-tr wb-row" data-nm="' + accEsc(a.name) + '">' +
+      h += '<div class="wb-tr wb-row' + (ban ? ' wb-row-ban' : (lim ? ' wb-row-lim' : '')) + '" data-nm="' + accEsc(a.name) + '">' +
         '<span class="wb-name">' + accEsc(a.name) + (a.local && isOfficialDb(a.local.db) ? '<i class="wb-tag">官方</i>' : '') +
         (wn ? '<i class="wb-tag mut">' + wn + ' 警</i>' : '') + '</span>' +
         '<span>' + st + '</span><span>' + a.games + '</span><span>' + rate + '</span>' +
         '<span>' + (a.last ? agoText(Date.now() - a.last) : (a.created ? agoText(Date.now() - a.created) : '—')) + '</span>' +
         '<span class="wb-ops">' +
           '<button data-op="warn" data-nm="' + accEsc(a.name) + '">警告</button>' +
-          '<button data-op="limit" data-nm="' + accEsc(a.name) + '">限权</button>' +
+          (lim ? '<button data-op="unlimit" data-nm="' + accEsc(a.name) + '">解限</button>'
+               : '<button data-op="limit" data-nm="' + accEsc(a.name) + '">限权</button>') +
           (ban ? '<button data-op="unban" data-nm="' + accEsc(a.name) + '">解封</button>'
                : '<button class="dan" data-op="ban" data-nm="' + accEsc(a.name) + '">封号</button>') +
         '</span></div>';
@@ -11464,7 +11594,11 @@
       renderAdmin();
     } else if (kind === 'limit'){
       opsPush('limit', name, {net: false, shop: false, at: Date.now()});
-      gtoast('已限制 ' + name + ' 的联机与商城');
+      syncBans(); gtoast('已限制 ' + name + ' 的联机与商城');
+      renderAdmin();
+    } else if (kind === 'unlimit'){
+      opsPush('unlimit', name, {at: Date.now()});
+      syncBans(); gtoast('已解除 ' + name + ' 的功能限制');
       renderAdmin();
     }
   }
@@ -11497,9 +11631,14 @@
       '<canvas id="wbRadar"></canvas>' +
       '<h3 style="margin-top:14px;font-size:13px">最近对局</h3>' +
       '<div class="hist">' + hist + '</div>' +
+      '<h3 style="margin-top:14px;font-size:13px">官方处置记录</h3>' +
+      '<div class="hist">' + wbOpLogHtml(name) + '</div>' +
       '<div class="wb-form" style="margin-top:16px"><div class="row2">' +
         '<button id="wbDBAction">' + (ban ? '解封该账号' : '封禁该账号') + '</button>' +
-        '<button class="ghost" id="wbDWarn">发警告</button></div></div>';
+        '<button class="ghost" id="wbDWarn">发警告</button></div>' +
+        '<div class="row2" style="margin-top:8px"><button class="ghost" id="wbDLimit">' +
+        (wbLimitOf(name) ? '解除功能限制' : '限制联机与商城') + '</button>' +
+        '<button class="ghost" id="wbDClose">关闭</button></div></div>';
     dr.classList.add('on');
     const cv = nEl('wbRadar');
     if (cv){
@@ -11537,6 +11676,25 @@
     if (dba) dba.addEventListener('click', function(){ dr.classList.remove('on'); wbOp(ban ? 'unban' : 'ban', name); });
     const dw = nEl('wbDWarn');
     if (dw) dw.addEventListener('click', function(){ wbOp('warn', name); });
+    const dl = nEl('wbDLimit');
+    if (dl) dl.addEventListener('click', function(){ dr.classList.remove('on'); wbOp(wbLimitOf(name) ? 'unlimit' : 'limit', name); });
+    const dc = nEl('wbDClose');
+    if (dc) dc.addEventListener('click', function(){ dr.classList.remove('on'); });
+  }
+
+  function wbOpLogHtml(name){
+    const log = wbOpLog(name);
+    if (!log.length) return '<div>暂无处置记录</div>';
+    const LAB = {ban: '封号', unban: '解封', limit: '限权', unlimit: '解限', warn: '警告'};
+    const TONE = {ban: 'bad', unban: 'ok', limit: 'mut', unlimit: 'ok', warn: 'mut'};
+    let h = '';
+    for (let i = 0; i < log.length && i < 10; i++){
+      const it = log[i];
+      const ds = it.t ? new Date(it.t).toLocaleString('zh-CN', {hour12: false}) : '时间未知';
+      h += '<div><i class="wb-tag ' + (TONE[it.kind] || '') + '">' + (LAB[it.kind] || it.kind) + '</i> ' + ds +
+        (it.kind === 'warn' && it.pay.text ? ' · ' + accEsc(String(it.pay.text).slice(0, 26)) : '') + '</div>';
+    }
+    return h;
   }
 
   function syncBans(){
@@ -11551,6 +11709,8 @@
         if (!nm) continue;
         if (map[nm] === true){ it.db = it.db || dbDefault(); it.db.banned = {at: Date.now(), by: '官方'}; }
         else if (map[nm] === false && it.db) delete it.db.banned;
+        if (wbLimitOf(nm)){ it.db = it.db || dbDefault(); it.db.limited = {at: Date.now(), by: '官方'}; }
+        else if (it.db) delete it.db.limited;
       }
       accWrite();
     }catch(err){}
@@ -11677,6 +11837,7 @@
     updateUI();
     render();
     onNewGame();
+    try{ netHudOn(); }catch(err){}   // 人机 / 排位 / 联机都用同一条底部操作条
     if (!game.playerRed) scheduleAI();
   }
 
@@ -12551,6 +12712,9 @@
 
     applyCardUI();
     pfName.textContent = DB.player.name;
+    // 官方铭牌只给唯一的官方账号，其余账号一律不显示
+    const pfOfcEl = document.getElementById('pfOfc');
+    if (pfOfcEl) pfOfcEl.style.display = isOfficialDb(DB) ? '' : 'none';
     pfRating.textContent = DB.player.rating;
     pfRank.textContent = rankOf(DB.player.rating);
     pfRank.className = 'pf-rank rk' + rankTier(DB.player.rating);
@@ -13116,6 +13280,8 @@
     if (shopGridC) shopGridC.innerHTML = bucket.card.join('');
     const subEl = document.getElementById('shopSub');
     if (subEl && DB && DB.vip) subEl.textContent = '官方账号 · 棋盘、棋子、字体、特效全部开通，直接换上用';
+    const ofcEl = document.getElementById('shopOfc');
+    if (ofcEl) ofcEl.style.display = isOfficialDb(DB) ? '' : 'none';
     updateWallet();
     paintShopPreviews();
   }
@@ -13383,6 +13549,7 @@
       ACC = {cur: '', list: [{id: firstId, name: DB.player.name, pin: '', created: Date.now(), db: DB}]};
       ACC.cur = ACC.list[0].id;
     }
+    try{ lookPull(false); }catch(err){}
     accWrite();
   }
 
@@ -13428,6 +13595,7 @@
       ACC.cur = id;
       accWrite();
       DB = hardOfficial(target.db && Array.isArray(target.db.games) ? target.db : dbDefault());
+      try{ lookPull(false); }catch(err){}
       renderAccount();
       updateCover();
       try{ renderProfile(); }catch(err){}
@@ -13524,6 +13692,7 @@
       ACC.list.push({id: id, name: nm, pin: (pin || '').replace(/\D/g, '').slice(0, 4), created: Date.now(), db: db});
       ACC.cur = id;
       DB = db;
+      try{ lookPull(true); }catch(err){}   // 新号一律从初始皮肤起步
       accWrite();
       dbSave();
       nameClaim(nm, id);
@@ -13655,6 +13824,8 @@
     if (!cur) return;
     if (cvAccInitEl) cvAccInitEl.textContent = (DB.player.name || '棋').slice(0, 1);
     if (cvAccNameEl) cvAccNameEl.textContent = DB.player.name || '无名棋士';
+    const ofcChip = document.getElementById('cvAccOfc');
+    if (ofcChip) ofcChip.style.display = isOfficialDb(DB) ? '' : 'none';   // 只有官方账号显示这枚徽记
   }
 
   // 账号页交互
@@ -13711,7 +13882,8 @@
 
   if (/[?&]debug=1/.test(location.search)){
     window.XQ = {
-      F4: F4, E: E, board: board, game: game, DB: DB, ACC: ACC,
+      get DB(){ return DB; }, get ACC(){ return ACC; },
+      F4: F4, E: E, board: board, game: game,
       f4Play: f4Play, f4KillNation: f4KillNation, f4Check: f4Check, f4Next: f4Next,
       f4Render: f4Render, f4Load: f4Load, f4Save: f4Save, f4Hud: f4Hud, startFour: startFour,
       nav: nav, accCreate: accCreate, accSwitchTo: accSwitchTo, renderAccount: renderAccount,
