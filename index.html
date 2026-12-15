@@ -1497,6 +1497,30 @@
   .net-hist-row i.l{color:#f0a591; box-shadow:inset 0 0 0 1px rgba(212,85,63,.28);}
   .net-hist-row span{color:#8d8677; font-size:11.5px; margin-left:auto;}
   .net-log b{color:#e3d6b8; font-weight:600;}
+  .vs-bar{display:none; align-items:stretch; gap:8px; width:100%;}
+  .vs-bar.on{display:flex;}
+  .vs-side{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:9px;
+    padding:7px 11px; border-radius:12px; border:1px solid rgba(217,184,114,.24);
+    background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    transition:background .2s, border-color .2s;}
+  .vs-side.r{flex-direction:row-reverse; text-align:right;}
+  .vs-side .vs-av{width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font:600 13.5px/1 "Noto Serif SC",serif; color:#20180c;
+    background:linear-gradient(160deg,#f3dda9,#c9a35a); box-shadow:0 0 12px rgba(201,163,90,.3);
+    flex:0 0 auto;}
+  .vs-txt{min-width:0;}
+  .vs-txt b{display:block; font:600 12.5px/1.25 "Noto Sans SC",sans-serif; color:#f0e6cd;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;}
+  .vs-txt span{font-size:10px; color:#9a917f; letter-spacing:.5px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block;}
+  .vs-mid{flex:0 0 auto; align-self:center; font:600 12px/1.15 "Noto Serif SC",serif;
+    color:#c2a76d; letter-spacing:2px; text-align:center; padding:0 2px;}
+  .pf-cardstrip{display:inline-flex; align-items:center; gap:7px; margin:5px 0 2px;
+    padding:3px 10px; border-radius:999px; border:1px solid rgba(217,184,114,.26);
+    background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.015));}
+  .pf-cardstrip em{font:400 9.5px/1 "Noto Sans SC",sans-serif; font-style:normal;
+    letter-spacing:2px; color:#8d8677;}
+  .pf-cardstrip b{font:600 11px/1 "Noto Sans SC",sans-serif; color:#f0e6cd; letter-spacing:1px;}
   .net-bar{
     display:none; position:absolute; top:2px; left:50%; transform:translateX(-50%);
     padding:6px 14px; border-radius:999px; z-index:5; white-space:nowrap;
@@ -1566,26 +1590,45 @@
   }
 
   /* ===== 联机对局：棋盘左右浮层 ===== */
-  .net-hud{position:absolute; z-index:15; display:none; flex-direction:column; gap:6px;
-    padding:9px 10px; border-radius:12px;
-    background:linear-gradient(180deg, rgba(24,28,30,.86), rgba(15,18,20,.94));
-    border:1px solid rgba(217,184,114,.22);
-    box-shadow:0 16px 38px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.03);
-    backdrop-filter:blur(7px);}
+  .net-dock{display:none; width:100%; margin-top:2px; gap:8px; align-items:stretch;}
+  .net-dock.on{display:flex;}
+  .net-hud{position:static; z-index:1; display:none; flex-direction:column; gap:5px;
+    padding:7px 9px; border-radius:11px;
+    background:linear-gradient(180deg, rgba(24,28,30,.78), rgba(15,18,20,.9));
+    border:1px solid rgba(217,184,114,.20);
+    box-shadow:0 8px 22px rgba(0,0,0,.34), inset 0 0 0 1px rgba(255,255,255,.03);
+    backdrop-filter:blur(6px);}
   .net-hud.on{display:flex;}
-  .net-hud-l{left:16px; bottom:16px; width:158px;}
-  .net-hud-r{right:16px; bottom:16px; width:236px;}
+  .net-hud-l{flex:0 0 auto; width:auto;}
+  .net-hud-r{flex:1 1 auto; min-width:0;}
+  .nd-line{display:flex; align-items:center; gap:5px;}
+  .nd-line button{flex:1 1 0; min-width:42px; padding:6px 4px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .nd-line button.nd-emo{flex:0 0 30px; min-width:30px; padding:6px 0; font-size:13px;}
+  @media (max-width:1300px){
+    .net-dock{flex-direction:column; align-items:stretch;}
+    .net-hud-l{width:auto;}
+  }
+  .nd-sep{width:1px; height:18px; background:rgba(217,184,114,.26); flex:0 0 auto; margin:0 1px;}
+  .net-hud .h-tag{display:flex; align-items:center; gap:8px; justify-content:space-between;}
   .net-hud .h-tag{font-size:10.5px; letter-spacing:.7px; color:#8d877b;}
   .net-hud .h-btns{display:grid; grid-template-columns:1fr 1fr; gap:5px;}
   .net-hud button{font:500 11.5px/1.2 "Noto Sans SC",system-ui,sans-serif; color:#ddd2bb; cursor:pointer;
-    padding:7px 8px; border-radius:8px; border:1px solid rgba(255,255,255,.1);
+    padding:5px 7px; border-radius:7px; border:1px solid rgba(255,255,255,.1);
     background:rgba(255,255,255,.045); white-space:nowrap; transition:.14s;}
   .net-hud button:hover:not(:disabled){border-color:rgba(217,184,114,.5); color:#f4ead2; background:rgba(217,184,114,.09);}
   .net-hud button:disabled{opacity:.4; cursor:not-allowed;}
-  .net-chat-log{display:flex; flex-direction:column; gap:3px; min-height:14px;}
-  .net-chat-log div{font-size:11px; line-height:1.45; color:#cfc6b3;}
+  .net-chat-log{display:none;}
+  .net-say-pop{position:absolute; top:6px; left:50%; transform:translate(-50%,-6px); z-index:22;
+    max-width:min(420px,70%); padding:5px 12px; border-radius:999px; pointer-events:none;
+    background:rgba(18,20,22,.86); border:1px solid rgba(217,184,114,.26);
+    font-size:11.5px; color:#efe4ca; letter-spacing:.4px; opacity:0; transition:.22s;
+    box-shadow:0 8px 22px rgba(0,0,0,.42); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .net-say-pop.on{opacity:1; transform:translate(-50%,2px);}
+  .net-chat-log div{font-size:11px; line-height:1.45; color:#cfc6b3; white-space:nowrap;}
   .net-emoji{display:flex; gap:4px;}
-  .net-emoji button{flex:1; font-size:14px; padding:5px 0; line-height:1;}
+  .net-emoji button{flex:1; font-size:13px; padding:4px 0; line-height:1;}
+  .net-hud .h-btns{grid-template-columns:repeat(4,1fr);}
   .net-cd{font-size:10.5px; color:#8d877b; letter-spacing:.4px;}
   .net-cd.hot{color:#d9b872;}
   /* 规则弹窗 */
@@ -2023,6 +2066,8 @@
     <div class="shop-grid" id="shopGridT"></div>
     <div class="shop-sec">特　效</div>
     <div class="shop-grid" id="shopGridF"></div>
+    <div class="shop-sec">名　片</div>
+    <div class="shop-grid" id="shopGridC"></div>
     <div class="shop-foot">弈魂来处：与 AI 对弈胜一局 +40 ~ +170（按难度），残局破局 +85，四国破敌 +90，闯关每关 +35；和棋 +18，败局 +8。<br>物件一次买断，与当前账号绑定，只存在这台设备的浏览器里。</div>
   </div>
 </div>
@@ -2071,6 +2116,18 @@
 <div class="app screen" id="scr-play">
   <main class="stage" id="stage">
     <div class="net-bar" id="netBar"></div>
+    <div class="net-say-pop" id="netSayPop"></div>
+    <div class="vs-bar" id="vsBar" hidden>
+      <div class="vs-side" id="vsMe">
+        <div class="vs-av" id="vsMeAv">我</div>
+        <div class="vs-txt"><b id="vsMeName">无名棋士</b><span id="vsMeSub">—</span></div>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-side r" id="vsPeer">
+        <div class="vs-av" id="vsPeerAv">灯</div>
+        <div class="vs-txt"><b id="vsPeerName">对手</b><span id="vsPeerSub">—</span></div>
+      </div>
+    </div>
     <div class="bot-bar" id="botBar" hidden>
       <div class="bb-av" id="bbAv">灯</div>
       <div class="bb-info"><b id="bbName">青灯客</b><span id="bbRank">青铜小白 · 匹配池</span></div>
@@ -2096,8 +2153,9 @@
       <span class="clk-side" id="clkPeer">对手 —</span>
       <span id="clkStep">本步 —</span>
     </div>
+    <div class="net-dock" id="netDock">
     <div class="net-hud net-hud-l" id="netHudL">
-      <div class="h-tag">对局操作</div>
+      <div class="h-tag">对局操作 <span id="netCd" class="net-cd">可以发言</span></div>
       <div class="h-btns">
         <button data-hud="hint">提示</button>
         <button data-hud="draw">求和</button>
@@ -2106,21 +2164,20 @@
       </div>
     </div>
     <div class="net-hud net-hud-r" id="netHudR">
-      <div class="h-tag">说两句 <span id="netCd" class="net-cd">可以发言</span></div>
-      <div class="net-chat-log" id="netChatLog"></div>
-      <div class="h-btns">
+      <div class="nd-line">
         <button data-chat="快点吧，我等的花都谢了">催一手</button>
         <button data-chat="这步，有点厉害">夸一句</button>
-        <button data-chat="承让承让">客气</button>
-        <button data-chat="要不这局和了吧？">求和</button>
+        <button data-chat="好棋，服了">服了</button>
+        <button data-chat="这局，和了吧？">求和</button>
+        <span class="nd-sep"></span>
+        <button class="nd-emo" data-chat="👍">👍</button>
+        <button class="nd-emo" data-chat="😂">😂</button>
+        <button class="nd-emo" data-chat="🤝">🤝</button>
+        <button class="nd-emo" data-chat="😏">😏</button>
+        <button class="nd-emo" data-chat="🙏">🙏</button>
       </div>
-      <div class="net-emoji">
-        <button data-chat="👍">👍</button>
-        <button data-chat="😂">😂</button>
-        <button data-chat="🤝">🤝</button>
-        <button data-chat="😏">😏</button>
-        <button data-chat="🙏">🙏</button>
-      </div>
+      <div class="net-chat-log" id="netChatLog"></div>
+    </div>
     </div>
     <div class="curve-box" id="curveBox">
       <div class="curve-head">
@@ -2303,6 +2360,7 @@
       <div class="pf-ava">楚</div>
       <div class="pf-id">
         <div class="pf-namerow"><h2 id="pfName">无名棋士</h2><em class="ofc big" id="pfOfc">官方账号</em></div>
+        <div class="pf-cardstrip" id="pfCardStrip"><em>名刺</em><b id="pfCardName">素面</b></div>
         <p id="pfSince">尚未开局</p>
       </div>
       <div class="pf-rate"><b id="pfRating">1200</b><i>积分</i></div>
@@ -3551,6 +3609,24 @@
       gold:'214,224,196', grid:'58,102,84', mark:'62,106,86', river:'66,110,90', gridA:0.58,
       grain:'122,160,136', vig:['255,255,251','34,66,52'], style:'celadon'
     },
+    lotus: {
+      field:['#e2efe8','#d3e6dc','#c0d8cc','#a9c6b8'],
+      frame:['#2f4a3f','#23382f','#172720','#0c1712'],
+      gold:'200,220,198', grid:'28,58,48', mark:'32,64,54', river:'36,68,58', gridA:0.80, lw:0.021,
+      grain:'124,162,142', vig:['250,255,251','24,52,42'], style:'lotus', pad:1.10
+    },
+    wheat: {
+      field:['#f4e2b0','#efd796','#e6c87c','#d9b562'],
+      frame:['#7c5b26','#604417','#44300d','#2a1c06'],
+      gold:'232,200,124', grid:'88,60,18', mark:'94,64,22', river:'98,68,24', gridA:0.80, lw:0.021,
+      grain:'190,158,92', vig:['255,250,230','122,88,32'], style:'wheat', pad:1.10
+    },
+    mountain: {
+      field:['#e6edee','#d6e0e2','#c2cfd2','#adbcbf'],
+      frame:['#3b4b4d','#2c3739','#1e2627','#121819'],
+      gold:'212,224,224', grid:'30,52,58', mark:'34,56,62', river:'38,60,66', gridA:0.80, lw:0.021,
+      grain:'128,148,150', vig:['253,255,255','20,40,42'], style:'mountain', pad:1.10
+    },
     marble: {
       field:['#f8f8f4','#efefea','#e3e3dc','#d2d2ca'],
       frame:['#9e9a90','#8a867d','#716d64','#57544c'],
@@ -3614,6 +3690,33 @@
       engr:{red:'rgba(255,255,255,0.46)', black:'rgba(255,255,255,0.44)'},
       shadow:0.20, edge:0.09, metal:0.05, r:0.46
     },
+    lotus: {
+      red:['#fffefb','#f8fcf9','#eff6f1','#e2ede6'],
+      black:['#fdfefd','#f4faf7','#ebf3ee','#dfe9e3'],
+      rim:{red:'#3d6d57', black:'#2f5a47'},
+      ring:{red:'rgba(64,124,98,0.30)', black:'rgba(50,104,82,0.28)'},
+      txt:{red:'#983a2c', black:'#20473a'},
+      engr:{red:'rgba(255,255,255,0.48)', black:'rgba(255,255,255,0.44)'},
+      shadow:0.22, edge:0.10, metal:0.10, r:0.445
+    },
+    wheat: {
+      red:['#fff8e4','#fbeec6','#f4dfae','#eacd90'],
+      black:['#fdf6e2','#f8eac2','#f0dbaa','#e5c88b'],
+      rim:{red:'#8a6524', black:'#6f5219'},
+      ring:{red:'rgba(150,110,40,0.30)', black:'rgba(126,92,30,0.28)'},
+      txt:{red:'#8d3f24', black:'#3a2a11'},
+      engr:{red:'rgba(255,250,236,0.44)', black:'rgba(255,248,230,0.42)'},
+      shadow:0.24, edge:0.12, metal:0.14, r:0.445
+    },
+    mountain: {
+      red:['#f0f4f5','#e4ebec','#d5dfe1','#c3cfd2'],
+      black:['#ecf1f2','#dee7e8','#cedadd','#bccacc'],
+      rim:{red:'#4a6a6d', black:'#375659'},
+      ring:{red:'rgba(72,108,112,0.32)', black:'rgba(58,90,94,0.30)'},
+      txt:{red:'#7e2f26', black:'#1c3436'},
+      engr:{red:'rgba(255,255,255,0.46)', black:'rgba(255,255,255,0.42)'},
+      shadow:0.26, edge:0.14, metal:0.18, r:0.445
+    },
     lacquer: {
       red:['#ac3d31','#9d3228','#88251d','#6d1913'],
       black:['#2e2e35','#26262c','#1e1e23','#16161b'],
@@ -3676,10 +3779,59 @@
      tag:'落地极轻，尘土向外一散即散尽', sw:'#c8bb9e', sw2:'#efe6d2', sw3:'#7a705c'},
     {id:'fx_flash', k:'fx', key:'flash', name:'白光一闪', price:220,
      tag:'落子一瞬白光压过，快、短、不拖沓', sw:'#fff3d6', sw2:'#e2cfa2', sw3:'#8c7f62'},
+    {id:'b_lotus', k:'board', key:'lotus', name:'荷塘月色', price:1280,
+     tag:'一池碧水浮荷叶，晚风过处水纹轻摇', sw:'#dcece5', sw2:'#3d7458', sw3:'#22382f'},
+    {id:'b_wheat', k:'board', key:'wheat', name:'金秋麦浪', price:1180,
+     tag:'熟透的麦浪压过盘面，暖金一片', sw:'#f4dfa6', sw2:'#a5761f', sw3:'#604417'},
+    {id:'b_mountain', k:'board', key:'mountain', name:'高山流水', price:1580,
+     tag:'远山淡影，一线流水绕盘，冷得干净', sw:'#dfe7e8', sw2:'#46666a', sw3:'#2c3739'},
+    {id:'p_lotus', k:'piece', key:'lotus', name:'莲子白玉', price:680,
+     tag:'莲子白，青玉圈，字口带一点藕色', sw:'#f8fcf9', sw2:'#3d6d57', sw3:'#983a2c'},
+    {id:'p_wheat', k:'piece', key:'wheat', name:'麦穗陶金', price:620,
+     tag:'陶土烧透，麦金描边，暖而不腻', sw:'#fbeec6', sw2:'#8a6524', sw3:'#8d3f24'},
+    {id:'p_mountain', k:'piece', key:'mountain', name:'远山黛玉', price:760,
+     tag:'黛青冷玉，银线勾口，像山石出水', sw:'#e4ebec', sw2:'#4a6a6d', sw3:'#7e2f26'},
+    {id:'fx_lotus', k:'fx', key:'lotus', name:'荷露', price:420,
+     tag:'落子激起一圈青露，露珠向外弹开', sw:'#bfe2d2', sw2:'#f0faf4', sw3:'#3d7458'},
+    {id:'fx_wheat', k:'fx', key:'wheat', name:'麦浪', price:380,
+     tag:'金色弧线像麦穗侧扫，一浪压过去', sw:'#f0ce8c', sw2:'#fff5da', sw3:'#a5761f'},
+    {id:'fx_peak', k:'fx', key:'peak', name:'山岚', price:460,
+     tag:'青灰雾环慢慢推开，淡得像烟气', sw:'#c2d4d6', sw2:'#f4fbfb', sw3:'#46666a'},
     {id:'fx_spark', k:'fx', key:'spark', name:'吃子金屑', price:320,
-     tag:'提子一刻金屑爆开，屑落无声', sw:'#e8bd76', sw2:'#fff3d6', sw3:'#a5741f'}
+     tag:'提子一刻金屑爆开，屑落无声', sw:'#e8bd76', sw2:'#fff3d6', sw3:'#a5741f'},
+    {id:'c_bamb', k:'card', key:'bamb', name:'青竹名片', price:520,
+     tag:'竹青底纹，淡金细边，清清爽爽', sw:'#2c5836', sw2:'#96cc7a', sw3:'#e8f6d6'},
+    {id:'c_cinn', k:'card', key:'cinn', name:'朱砂名片', price:680,
+     tag:'朱红一方，像盖了枚闲章', sw:'#982c22', sw2:'#d65842', sw3:'#ffdccd'},
+    {id:'c_jade', k:'card', key:'jade', name:'墨玉名片', price:980,
+     tag:'墨底玉光，看着沉，压得住场', sw:'#1a3a32', sw2:'#7cc4a6', sw3:'#dbf1e4'},
+    {id:'c_gold', k:'card', key:'gold', name:'鎏金名片', price:1580,
+     tag:'金粉晕边，一亮出来就知道不便宜', sw:'#e4bc70', sw2:'#eed08e', sw3:'#fff3d2'},
+    {id:'c_star', k:'card', key:'star', name:'星河名片', price:2200,
+     tag:'紫蓝流动，星点若隐若现，最贵的一张', sw:'#4a3e9e', sw2:'#ae9aff', sw3:'#ece6ff'}
   ];
-  const PREFIX = {board: 'b_', piece: 'p_', font: 'f_', fx: 'fx_'};
+  const PREFIX = {board: 'b_', piece: 'p_', font: 'f_', fx: 'fx_', card: 'c_'};
+  // 个人名片装饰：对局双方都能看到对方的名片
+  const CARD_DEF = {
+    c_plain:  {name:'素面', bg:'linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.015))',
+               bd:'rgba(217,184,114,.26)', ink:'#efe4ca', glow:'rgba(0,0,0,0)', org:'c_plain'},
+    c_bamb:   {name:'青竹', bg:'linear-gradient(135deg,rgba(44,88,54,.40),rgba(14,30,18,.22))',
+               bd:'rgba(150,204,122,.48)', ink:'#e8f6d6', glow:'rgba(120,186,92,.22)', org:'c_bamb'},
+    c_cinn:   {name:'朱砂', bg:'linear-gradient(135deg,rgba(152,44,34,.42),rgba(58,18,14,.24))',
+               bd:'rgba(214,88,66,.56)', ink:'#ffdccd', glow:'rgba(214,88,66,.26)', org:'c_cinn'},
+    c_jade:   {name:'墨玉', bg:'linear-gradient(135deg,rgba(26,58,50,.46),rgba(10,22,18,.26))',
+               bd:'rgba(124,196,166,.48)', ink:'#dbf1e4', glow:'rgba(90,182,142,.24)', org:'c_jade'},
+    c_gold:   {name:'鎏金', bg:'linear-gradient(135deg,rgba(228,188,112,.32),rgba(86,60,18,.20))',
+               bd:'rgba(238,208,142,.66)', ink:'#fff3d2', glow:'rgba(228,188,112,.30)', org:'c_gold'},
+    c_star:   {name:'星河', bg:'linear-gradient(135deg,rgba(74,62,158,.38),rgba(20,16,44,.24) 52%,rgba(126,62,152,.30))',
+               bd:'rgba(174,154,255,.54)', ink:'#ece6ff', glow:'rgba(142,122,255,.30)', org:'c_star'}
+  };
+  function cardDef(k){ return CARD_DEF[k] || CARD_DEF.c_plain; }
+  function cardCss(k, strong){
+    const d = cardDef(k);
+    return 'background:' + d.bg + ';border-color:' + d.bd + ';'
+      + 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 0 ' + (strong ? 16 : 10) + 'px ' + d.glow + ';';
+  }
   function isOfficialDb(db){ return !!(db && db.official); }
   function hardOfficial(db){
     if (!OFFICIAL || !db || !db.official) return db;
@@ -3791,7 +3943,17 @@
   function layout(){
     const w = stage.clientWidth;
     let h = stage.clientHeight;
-    if (rvOn && curveBox.parentElement === stage) h -= curveBox.offsetHeight + 12;
+    let reserved = 0, rn = 0;
+    [nEl('vsBar'), nEl('clkBar'), nEl('netDock')].forEach(function(el){
+      if (!el) return;
+      if (el.hidden) return;
+      if (el.id === 'netDock' && !el.classList.contains('on')) return;
+      const oh = el.offsetHeight || 0;
+      if (oh > 0){ reserved += oh; rn++; }
+    });
+    if (rvOn && curveBox.parentElement === stage) reserved += curveBox.offsetHeight + 12;
+    if (rn) h -= reserved + rn * 11 + 52;
+    h = Math.max(180, h);
     if (!w || !h) return;
     DPR = Math.min(window.devicePixelRatio || 1, 2.5);
     const th = THEMES[LOOK.board] || THEMES.wood;
@@ -3812,6 +3974,8 @@
     pieceCache.clear();
     buildTexture();
     curveBox.style.width = (isNarrow() && curveBox.parentElement === rvCardEl) ? '100%' : (CW + 'px');
+    const dock = nEl('netDock'); if (dock) dock.style.width = (CW + 44) + 'px';
+    const vsb = nEl('vsBar'); if (vsb) vsb.style.width = (CW + 44) + 'px';
     sizeCurve();
     render();
   }
@@ -3871,6 +4035,174 @@
   // ---------- 雅玩系列盘面肌理 ----------
   function drawBoardDeco(t, S, cell, th, rnd){
     const st = th.style;
+
+    // ===== 荷塘月色：水面 + 荷叶 + 细水纹 =====
+    if (st === 'lotus'){
+      const wg = t.createLinearGradient(0, S.y, 0, S.y + S.h);
+      wg.addColorStop(0, 'rgba(180,214,200,0.22)');
+      wg.addColorStop(0.46, 'rgba(214,236,226,0.04)');
+      wg.addColorStop(1, 'rgba(150,190,172,0.16)');
+      t.fillStyle = wg;
+      t.fillRect(S.x, S.y, S.w, S.h);
+      // 荷叶
+      for (let i = 0; i < 16; i++){
+        const x = S.x + cell * 0.4 + rnd() * (S.w - cell * 0.8);
+        const y = S.y + cell * 0.4 + rnd() * (S.h - cell * 0.8);
+        const r = cell * (0.34 + rnd() * 0.52);
+        const rot = rnd() * Math.PI * 2;
+        const al = 0.10 + rnd() * 0.08;
+        t.save();
+        t.translate(x, y);
+        t.rotate(rot);
+        t.beginPath();
+        t.moveTo(0, 0);
+        for (let k = 0; k <= 14; k++){
+          const a = (k / 14) * Math.PI * 1.86 - 0.4;
+          const rr = r * (0.92 + 0.08 * Math.sin(k * 1.7));
+          t.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        }
+        t.closePath();
+        const lg = t.createLinearGradient(-r, -r, r, r);
+        lg.addColorStop(0, 'rgba(58,116,90,' + (al * 1.1).toFixed(3) + ')');
+        lg.addColorStop(1, 'rgba(96,152,124,' + (al * 0.5).toFixed(3) + ')');
+        t.fillStyle = lg;
+        t.fill();
+        t.strokeStyle = 'rgba(40,92,70,' + (al * 0.9).toFixed(3) + ')';
+        t.lineWidth = 0.8;
+        t.stroke();
+        // 叶脉
+        t.strokeStyle = 'rgba(36,84,64,' + (al * 0.7).toFixed(3) + ')';
+        for (let k = 0; k < 5; k++){
+          const a = -0.4 + k * 0.34;
+          t.beginPath(); t.moveTo(0, 0);
+          t.lineTo(Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86);
+          t.stroke();
+        }
+        t.restore();
+      }
+      // 水纹
+      for (let i = 0; i < 110; i++){
+        const y = S.y + rnd() * S.h;
+        const x = S.x + rnd() * S.w;
+        const len = cell * (0.24 + rnd() * 0.9);
+        t.strokeStyle = 'rgba(38,86,68,' + (0.020 + rnd() * 0.038).toFixed(3) + ')';
+        t.lineWidth = 0.6 + rnd() * 0.7;
+        t.beginPath();
+        t.moveTo(x, y);
+        t.quadraticCurveTo(x + len * 0.5, y - cell * 0.05, x + len, y);
+        t.stroke();
+      }
+      // 水面斜光
+      const sh = t.createLinearGradient(S.x, S.y + S.h * 0.1, S.x + S.w, S.y + S.h * 0.66);
+      sh.addColorStop(0, 'rgba(255,255,252,0)');
+      sh.addColorStop(0.42, 'rgba(255,255,252,0.10)');
+      sh.addColorStop(0.56, 'rgba(255,255,252,0)');
+      t.fillStyle = sh;
+      t.fillRect(S.x, S.y, S.w, S.h);
+      return;
+    }
+
+    // ===== 金秋麦浪：麦垄 + 麦穗 + 暖光 =====
+    if (st === 'wheat'){
+      const wg = t.createLinearGradient(0, S.y, 0, S.y + S.h);
+      wg.addColorStop(0, 'rgba(214,178,104,0.16)');
+      wg.addColorStop(0.5, 'rgba(246,224,160,0.05)');
+      wg.addColorStop(1, 'rgba(190,150,74,0.14)');
+      t.fillStyle = wg;
+      t.fillRect(S.x, S.y, S.w, S.h);
+      // 麦浪：成排的斜向正弦
+      for (let i = 0; i < 46; i++){
+        const y0 = S.y + rnd() * S.h;
+        const amp = cell * (0.22 + rnd() * 0.5);
+        const ph = rnd() * Math.PI * 2;
+        t.strokeStyle = 'rgba(132,92,26,' + (0.024 + rnd() * 0.046).toFixed(3) + ')';
+        t.lineWidth = 0.8 + rnd() * 1.6;
+        t.beginPath();
+        for (let x = S.x - 6; x <= S.x + S.w + 6; x += 14){
+          const y = y0 + Math.sin(x / (cell * 1.5) + ph) * amp;
+          if (x === S.x - 6) t.moveTo(x, y); else t.lineTo(x, y);
+        }
+        t.stroke();
+      }
+      // 麦穗
+      for (let i = 0; i < 96; i++){
+        const x = S.x + rnd() * S.w, y = S.y + rnd() * S.h;
+        const hh = cell * (0.16 + rnd() * 0.26);
+        const lean = (rnd() - 0.5) * 0.5;
+        t.strokeStyle = 'rgba(126,88,24,' + (0.09 + rnd() * 0.10).toFixed(3) + ')';
+        t.lineWidth = 0.9;
+        t.beginPath(); t.moveTo(x, y); t.lineTo(x + Math.sin(lean) * hh, y - hh); t.stroke();
+        for (let k = 1; k <= 4; k++){
+          const yy = y - hh * (k / 5);
+          const xx = x + Math.sin(lean) * hh * (k / 5);
+          t.beginPath();
+          t.moveTo(xx, yy); t.lineTo(xx - cell * 0.045, yy - cell * 0.03);
+          t.moveTo(xx, yy); t.lineTo(xx + cell * 0.045, yy - cell * 0.03);
+          t.stroke();
+        }
+      }
+      // 顶部暖阳
+      const sun = t.createRadialGradient(S.x + S.w * 0.5, S.y, 0, S.x + S.w * 0.5, S.y, S.w * 0.9);
+      sun.addColorStop(0, 'rgba(255,244,204,0.13)');
+      sun.addColorStop(1, 'rgba(255,244,204,0)');
+      t.fillStyle = sun;
+      t.fillRect(S.x, S.y, S.w, S.h);
+      return;
+    }
+
+    // ===== 高山流水：远山 + 水线 + 云雾 =====
+    if (st === 'mountain'){
+      const wg = t.createLinearGradient(0, S.y, 0, S.y + S.h);
+      wg.addColorStop(0, 'rgba(150,172,176,0.20)');
+      wg.addColorStop(0.38, 'rgba(196,212,214,0.03)');
+      wg.addColorStop(1, 'rgba(120,142,146,0.16)');
+      t.fillStyle = wg;
+      t.fillRect(S.x, S.y, S.w, S.h);
+      // 三层远山
+      const ridge = function(baseY, amp, al, seedOff){
+        t.beginPath();
+        const step = cell * 0.46;
+        for (let x = S.x - cell; x <= S.x + S.w + cell; x += step){
+          const y = baseY + Math.sin((x + seedOff) / (cell * 1.7)) * amp
+                        + Math.sin((x + seedOff) / (cell * 0.62)) * amp * 0.32;
+          if (x <= S.x - cell) t.moveTo(x, y); else t.lineTo(x, y);
+        }
+        t.strokeStyle = 'rgba(84,110,114,' + al.toFixed(3) + ')';
+        t.lineWidth = 1.1;
+        t.stroke();
+        t.lineTo(S.x + S.w + cell, baseY + amp * 2.6);
+        t.lineTo(S.x - cell, baseY + amp * 2.6);
+        t.closePath();
+        t.fillStyle = 'rgba(96,120,124,' + (al * 0.30).toFixed(3) + ')';
+        t.fill();
+      };
+      ridge(S.y + cell * 0.56, cell * 0.46, 0.16, 0);
+      ridge(S.y + cell * 1.26, cell * 0.30, 0.12, 320);
+      ridge(S.y + S.h - cell * 1.5, cell * 0.38, 0.10, 120);
+      // 水线（下半部）
+      for (let i = 0; i < 46; i++){
+        const y = S.y + S.h * 0.52 + rnd() * S.h * 0.46;
+        const x = S.x + rnd() * S.w;
+        const len = cell * (0.5 + rnd() * 1.4);
+        t.strokeStyle = 'rgba(48,82,90,' + (0.020 + rnd() * 0.036).toFixed(3) + ')';
+        t.lineWidth = 0.7 + rnd() * 0.8;
+        t.beginPath();
+        t.moveTo(x, y);
+        t.bezierCurveTo(x + len * 0.34, y - cell * 0.03, x + len * 0.68, y + cell * 0.03, x + len, y);
+        t.stroke();
+      }
+      // 云雾
+      for (let i = 0; i < 7; i++){
+        const x = S.x + rnd() * S.w, y = S.y + rnd() * S.h;
+        const r = cell * (1.2 + rnd() * 2.2);
+        const g = t.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, 'rgba(255,255,255,0.10)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        t.fillStyle = g;
+        t.beginPath(); t.arc(x, y, r, 0, Math.PI * 2); t.fill();
+      }
+      return;
+    }
     if (st === 'paper'){
       // 纸纤维
       for (let i = 0; i < 520; i++){
@@ -4583,7 +4915,7 @@
     const bx0 = Math.min(xc(0), xc(8)), bx1 = Math.max(xc(0), xc(8));
     const by0 = Math.min(yr(0), yr(9)), by1 = Math.max(yr(0), yr(9));
 
-    const lw = Math.max(1, CELL * (th.tile ? 0.015 : 0.016));
+    const lw = Math.max(1, CELL * (th.lw || (th.tile ? 0.015 : 0.016)));
     const ga = typeof th.gridA === 'number' ? th.gridA : (th.tile ? 0.34 : 0.76);
     ctx.lineCap = 'butt';
 
@@ -4720,7 +5052,28 @@
   let anim = null;
   let reveal = null;
   let land = null;
-  const FX_DUR = {ripple: 340, ink: 320, ring: 330, dust: 300, flash: 240};
+  const FX_DUR = {ripple: 300, ink: 290, ring: 290, dust: 260, flash: 210,
+                  spark: 330, lotus: 310, wheat: 300, peak: 360, '': 260};
+  // 公共"光环"的权重：默认特效最重，各款自己的形态负责辨识度
+  const FX_COMMON = {'': 1, ripple: 0.58, ring: 0.46, ink: 0.40, dust: 0, flash: 0,
+                     spark: 0, lotus: 0.34, wheat: 0.30, peak: 0.22};
+  // 每种落子特效自己的光色，避免全都长一个样
+  const FX_TIN = {
+    '':      [255,250,238],
+    ripple:  [190,236,220],
+    ring:    [250,214,148],
+    ink:     [150,140,128],
+    dust:    [234,216,180],
+    flash:   [255,255,248],
+    spark:   [240,198,128],
+    lotus:   [176,226,204],
+    wheat:   [244,208,140],
+    peak:    [198,220,224]
+  };
+  function fxTin(a){
+    const c = FX_TIN[LOOK.fx] || FX_TIN[''];
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+  }
 
   // 棋子落座的柔影（抬起时座位处仍留一层淡影）
   function seatShadow(cx, cy, k){
@@ -4821,50 +5174,59 @@
       const sw = Math.min(1, lk * 2.0);
       const eo = 1 - Math.pow(1 - sw, 2.6);
       const recoil = lk > 0.55 ? 1 - 0.08 * ((lk - 0.55) / 0.45) : 1;
-      const ro = CELL * (0.46 + 0.20 * eo) * recoil;
+      const ro = CELL * (0.52 + 0.22 * eo) * recoil;
       const ra = lk < 0.32 ? 1 : Math.max(0, 1 - (lk - 0.32) / 0.68);
-      if (ra > 0.01){
+      const cw0 = (typeof FX_COMMON[LOOK.fx] === 'number') ? FX_COMMON[LOOK.fx] : 1;
+      if (ra > 0.01 && cw0 > 0.01){
         const ph = lk * 9.2;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         ctx.translate(land.x, land.y + CELL * 0.028);
-        ctx.scale(1, 0.68);
+        ctx.scale(1, 0.88);
+        // 只在棋子外圈画，绝不盖住棋子本体
+        ctx.beginPath();
+        ctx.arc(0, 0, CELL * 2.6, 0, Math.PI * 2);
+        ctx.arc(0, 0, CELL * 0.455, 0, Math.PI * 2, true);
+        ctx.clip();
         for (let q = 0; q < 2; q++){
           const ox = CELL * 0.062 * Math.sin(ph * Math.PI + q * 2.0);
           const oy = CELL * 0.048 * Math.cos(ph * Math.PI + q * 2.0);
-          const rr = ro * (1 - q * 0.17);
-          const gg = ctx.createRadialGradient(ox, oy, rr * 0.46, ox, oy, rr);
-          gg.addColorStop(0, 'rgba(255,252,242,0)');
-          gg.addColorStop(0.64, 'rgba(255,255,252,' + (0.10 * ra * (1 - q * 0.42)).toFixed(3) + ')');
-          gg.addColorStop(0.90, 'rgba(248,250,244,' + (0.05 * ra * (1 - q * 0.5)).toFixed(3) + ')');
-          gg.addColorStop(1, 'rgba(240,242,236,0)');
-          ctx.fillStyle = gg;
-          ctx.beginPath(); ctx.arc(ox, oy, rr, 0, Math.PI * 2); ctx.fill();
+          const rr = ro * (1 - q * 0.12);
+          const aw = (q ? 0.42 : 0.85) * ra * cw0;
+          if (aw <= 0.01) continue;
+          ctx.beginPath();
+          ctx.arc(ox, oy, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = fxTin(aw);
+          ctx.lineWidth = Math.max(2.2, CELL * (q ? 0.022 : 0.038));
+          ctx.shadowColor = fxTin(0.55 * ra);
+          ctx.shadowBlur = CELL * 0.16;
+          ctx.stroke();
         }
+        ctx.shadowBlur = 0;
         // 两道亮斑贴着棋沿绕行：一眼就能看到光在走
         const spin = lk * Math.PI * 2.3 - 0.5;
-        for (let g = 0; g < 2; g++){
+        for (let g = 0; g < 2 && !LOOK.fx; g++){
           const aa = spin + g * Math.PI * 0.62;
           const dx = Math.cos(aa) * CELL * 0.64;
           const dy = Math.sin(aa) * CELL * 0.44;
           const gr2 = CELL * (0.24 + 0.05 * ra);
           const gd = ctx.createRadialGradient(dx, dy, 0, dx, dy, gr2);
-          gd.addColorStop(0, 'rgba(255,255,252,' + (0.96 * ra * (g ? 0.3 : 1)).toFixed(3) + ')');
-          gd.addColorStop(0.52, 'rgba(250,252,246,' + (0.50 * ra * (g ? 0.38 : 1)).toFixed(3) + ')');
-          gd.addColorStop(1, 'rgba(240,246,240,0)');
+          gd.addColorStop(0, fxTin(0.72 * ra * (g ? 0.3 : 1)));
+          gd.addColorStop(0.52, fxTin(0.34 * ra * (g ? 0.38 : 1)));
+          gd.addColorStop(1, fxTin(0));
           ctx.fillStyle = gd;
           ctx.beginPath(); ctx.arc(dx, dy, gr2, 0, Math.PI * 2); ctx.fill();
         }
         const th0 = lk * Math.PI * 3.3 - 0.6;
-        for (let g = 0; g < 2; g++){
+        for (let g = 0; g < 2 && !LOOK.fx; g++){
           const lan = (g ? 0.46 : 0.88) * ra;
           if (lan <= 0.01) continue;
           const th = g ? -th0 + 1.2 : th0;
           ctx.beginPath();
           ctx.arc(0, 0, ro * (g ? 0.94 : 1.06), th, th + (g ? 1.5 : 2.3));
-          ctx.strokeStyle = 'rgba(255,255,250,' + lan.toFixed(3) + ')';
+          ctx.strokeStyle = fxTin(lan);
           ctx.lineWidth = Math.max(1.6, CELL * (g ? 0.038 : 0.058));
-          ctx.shadowColor = 'rgba(255,238,192,' + (0.45 * ra).toFixed(3) + ')';
+          ctx.shadowColor = fxTin(0.45 * ra);
           ctx.shadowBlur = CELL * 0.08;
           ctx.stroke();
         }
@@ -4879,7 +5241,7 @@
           const px = Math.cos(a0) * dd, py = Math.sin(a0) * dd;
           const r2 = Math.max(1.2, CELL * 0.014 * (1 - lk * 0.4));
           ctx.beginPath(); ctx.arc(px, py, r2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255,252,236,' + al2.toFixed(3) + ')';
+          ctx.fillStyle = fxTin(al2);
           ctx.fill();
         }
         ctx.shadowBlur = 0;
@@ -4897,32 +5259,32 @@
           ctx.translate(land.x, land.y + CELL * 0.028);
           ctx.scale(1, 0.68);
           ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(222,244,232,' + (0.34 * al).toFixed(3) + ')';
-          ctx.lineWidth = Math.max(1, CELL * 0.014 * al + 0.8);
+          ctx.strokeStyle = 'rgba(226,246,236,' + (0.52 * al).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(2.4, CELL * 0.030 * al + 1.4);
           ctx.stroke();
           ctx.restore();
         }
       } else if (LOOK.fx === 'ring'){
         // 一道细金环跟在外沿走，收得干净
-        const rr = ro * 1.16;
+        const rr = ro * 0.96;
         const al = Math.max(0, 1 - lk * 1.05);
         ctx.save();
         ctx.translate(land.x, land.y + CELL * 0.028);
         ctx.scale(1, 0.68);
         const spin = lk * Math.PI * 1.8;
-        ctx.shadowColor = 'rgba(250,206,132,' + (0.45 * al).toFixed(3) + ')';
-        ctx.shadowBlur = CELL * 0.12;
-        ctx.strokeStyle = 'rgba(250,216,150,' + (0.82 * al).toFixed(3) + ')';
-        ctx.lineWidth = Math.max(1.4, CELL * 0.016 * al + 0.9);
+        ctx.shadowColor = 'rgba(250,206,132,' + (0.60 * al).toFixed(3) + ')';
+        ctx.shadowBlur = CELL * 0.20;
+        ctx.strokeStyle = 'rgba(255,232,176,' + (1.0 * al).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(3, CELL * 0.042 * al + 1.8);
         for (let g = 0; g < 3; g++){
           const a0 = spin + g * Math.PI * 2 / 3;
           ctx.beginPath(); ctx.arc(0, 0, rr, a0, a0 + Math.PI * 0.52); ctx.stroke();
         }
-        ctx.strokeStyle = 'rgba(255,246,218,' + (0.38 * al).toFixed(3) + ')';
-        ctx.lineWidth = Math.max(1, CELL * 0.010);
+        ctx.strokeStyle = 'rgba(255,250,230,' + (0.42 * al).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1.4, CELL * 0.014);
         for (let g = 0; g < 2; g++){
           const a0 = -spin * 0.85 + g * Math.PI;
-          ctx.beginPath(); ctx.arc(0, 0, rr * 0.80, a0, a0 + Math.PI * 0.44); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, rr * 0.88, a0, a0 + Math.PI * 0.42); ctx.stroke();
         }
         ctx.shadowBlur = 0;
         ctx.restore();
@@ -4938,11 +5300,16 @@
           const oy = Math.sin(aa) * CELL * 0.020;
           const rr2 = ir * (1 + 0.10 * Math.sin(lk * 7.2 + g * 2.1));
           const gi = ctx.createRadialGradient(ox, oy, rr2 * 0.30, ox, oy, rr2);
-          gi.addColorStop(0, 'rgba(18,14,10,' + (0.34 * ra).toFixed(3) + ')');
-          gi.addColorStop(0.66, 'rgba(28,22,16,' + (0.20 * ra).toFixed(3) + ')');
+          gi.addColorStop(0, 'rgba(18,14,10,0)');
+          gi.addColorStop(0.52, 'rgba(18,14,10,' + (0.38 * ra).toFixed(3) + ')');
+          gi.addColorStop(0.78, 'rgba(28,22,16,' + (0.24 * ra).toFixed(3) + ')');
           gi.addColorStop(1, 'rgba(28,22,16,0)');
           ctx.fillStyle = gi;
           ctx.beginPath(); ctx.arc(ox, oy, rr2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(ox, oy, rr2 * 0.92, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(206,196,182,' + (0.26 * ra * (1 - g * 0.3)).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1.4, CELL * 0.016);
+          ctx.stroke();
         }
         ctx.restore();
       } else if (LOOK.fx === 'dust'){
@@ -4964,8 +5331,9 @@
         if (fa > 0.01){
           const rf = CELL * (0.46 + 0.26 * Math.min(1, lk * 4.2));
           const gf = ctx.createRadialGradient(land.x, land.y, 0, land.x, land.y, rf);
-          gf.addColorStop(0, 'rgba(255,253,244,' + (0.80 * fa).toFixed(3) + ')');
-          gf.addColorStop(0.42, 'rgba(255,240,204,' + (0.30 * fa).toFixed(3) + ')');
+          gf.addColorStop(0, 'rgba(255,253,244,0)');
+          gf.addColorStop(0.44, 'rgba(255,253,244,' + (0.72 * fa).toFixed(3) + ')');
+          gf.addColorStop(0.70, 'rgba(255,240,204,' + (0.26 * fa).toFixed(3) + ')');
           gf.addColorStop(1, 'rgba(255,236,196,0)');
           ctx.fillStyle = gf;
           ctx.beginPath(); ctx.arc(land.x, land.y, rf, 0, Math.PI * 2); ctx.fill();
@@ -4979,6 +5347,83 @@
           ctx.shadowColor = 'rgba(255,250,226,' + (0.55 * fa).toFixed(3) + ')';
           ctx.shadowBlur = CELL * 0.10;
           ctx.stroke();
+          ctx.restore();
+        }
+      } else if (LOOK.fx === 'lotus'){
+        // 荷露：一圈青露荡开，几滴露珠向外弹
+        ctx.save();
+        ctx.translate(land.x, land.y + CELL * 0.03);
+        ctx.scale(1, 0.66);
+        for (let k = 0; k < 2; k++){
+          const tt = Math.max(0, Math.min(1, (lk - k * 0.16) / 0.84));
+          if (tt <= 0) continue;
+          const rr = CELL * (0.50 + 0.34 * tt);
+          ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(168,222,198,' + (0.34 * (1 - tt)).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1, CELL * 0.016 * (1 - tt) + 0.8);
+          ctx.stroke();
+        }
+        for (let k = 0; k < 7; k++){
+          const a = (k / 7) * Math.PI * 2 + 0.6;
+          const d = CELL * (0.48 + 0.30 * Math.min(1, lk * 1.5));
+          const px = Math.cos(a) * d, py = Math.sin(a) * d * 0.82;
+          const r2 = Math.max(1.4, CELL * 0.030 * (1 - lk * 0.75));
+          const g2 = ctx.createRadialGradient(px, py, 0, px, py, r2 * 2.1);
+          g2.addColorStop(0, 'rgba(236,252,244,' + (0.72 * (1 - lk)).toFixed(3) + ')');
+          g2.addColorStop(1, 'rgba(198,238,220,0)');
+          ctx.fillStyle = g2;
+          ctx.beginPath(); ctx.arc(px, py, r2 * 2.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (LOOK.fx === 'wheat'){
+        // 麦浪：金色短弧成排侧扫，像一阵风压过麦田
+        const base = lk * Math.PI * 0.9;
+        for (let k = 0; k < 3; k++){
+          const off = k * 0.22;
+          const tt = Math.max(0, Math.min(1, (lk - off) / (1 - off)));
+          if (tt <= 0) continue;
+          const rr = CELL * (0.50 + 0.30 * tt);
+          ctx.save();
+          ctx.translate(land.x, land.y + CELL * 0.03);
+          ctx.scale(1, 0.70);
+          ctx.strokeStyle = 'rgba(238,198,120,' + (0.40 * (1 - tt)).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1.2, CELL * 0.020 * (1 - tt) + 0.6);
+          for (let g = 0; g < 2; g++){
+            const a0 = base + g * Math.PI + k * 0.5;
+            ctx.beginPath(); ctx.arc(0, 0, rr, a0, a0 + 1.9); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        // 碎金穗
+        for (let k = 0; k < 12; k++){
+          const a = (k / 12) * Math.PI * 2 + 0.3;
+          const d = CELL * (0.52 + 0.26 * Math.min(1, lk * 1.6));
+          const px = land.x + Math.cos(a) * d;
+          const py = land.y + Math.sin(a) * d * 0.46 - CELL * 0.06 * lk;
+          const al = 0.62 * (1 - lk);
+          if (al <= 0.02) continue;
+          ctx.strokeStyle = 'rgba(246,214,150,' + al.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1, CELL * 0.010);
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + Math.cos(a) * CELL * 0.10, py - CELL * 0.09);
+          ctx.stroke();
+        }
+      } else if (LOOK.fx === 'peak'){
+        // 山岚：极淡的青雾环慢慢推开，慢而稳
+        for (let k = 0; k < 3; k++){
+          const tt = Math.max(0, Math.min(1, lk - k * 0.18));
+          if (tt <= 0) continue;
+          const rr = CELL * (0.48 + 0.42 * tt);
+          ctx.save();
+          ctx.translate(land.x, land.y + CELL * 0.03);
+          ctx.scale(1, 0.74);
+          const g3 = ctx.createRadialGradient(0, 0, rr * 0.55, 0, 0, rr);
+          g3.addColorStop(0, 'rgba(198,220,224,0)');
+          g3.addColorStop(0.72, 'rgba(210,230,234,' + (0.26 * (1 - tt)).toFixed(3) + ')');
+          g3.addColorStop(1, 'rgba(198,220,224,0)');
+          ctx.fillStyle = g3;
+          ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
       }
@@ -5431,6 +5876,60 @@
     return PERSONA[game.difficulty] || PERSONA.normal;
   }
 
+  function myCardKey(){ return (DB && DB.player && DB.player.card) || 'c_plain'; }
+  function applyCardUI(){
+    const k = myCardKey(), d = cardDef(k);
+    const strip = nEl('pfCardStrip');
+    if (strip){
+      strip.style.background = d.bg; strip.style.borderColor = d.bd;
+      strip.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.05),0 0 12px ' + d.glow;
+      const nm = nEl('pfCardName'); if (nm){ nm.textContent = d.name; nm.style.color = d.ink; }
+    }
+    const head = document.querySelector('.pf-head');
+    if (head){
+      head.style.borderColor = d.bd;
+      head.style.boxShadow = '0 0 22px ' + d.glow + ', inset 0 0 0 1px rgba(255,255,255,.04)';
+    }
+    const side = nEl('vsMe');
+    if (side){ side.style.background = d.bg; side.style.borderColor = d.bd;
+      side.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.05),0 0 14px ' + d.glow; }
+    const nm2 = nEl('vsMeName'); if (nm2) nm2.style.color = d.ink;
+    updateVsBar();
+  }
+  function updateVsBar(){
+    const bar = nEl('vsBar');
+    if (!bar) return;
+    const on = !!(game && game.history && !game.over);
+    const was = bar.classList.contains('on');
+    bar.hidden = !on;
+    bar.classList.toggle('on', on);
+    if (was !== on) try{ layout(); }catch(err){}
+    if (!on) return;
+    const me = (DB.player && DB.player.name) || '我';
+    const mAv = nEl('vsMeAv'), mN = nEl('vsMeName'), mS = nEl('vsMeSub');
+    if (mAv) mAv.textContent = me.slice(0, 1);
+    if (mN) mN.textContent = me;
+    if (mS) mS.textContent = tierOf().n + ' · 你执' + (game.playerRed ? '红' : '黑');
+    const net = !!(game.net && NET.started);
+    const pN = nEl('vsPeerName'), pS = nEl('vsPeerSub'), pAv = nEl('vsPeerAv'), pSide = nEl('vsPeer');
+    if (net){
+      if (pN) pN.textContent = NET.peerName || '对手';
+      if (pS) pS.textContent = (NET.peerTier || '真人') + ' · 执' + (game.playerRed ? '黑' : '红');
+      if (pAv) pAv.textContent = (NET.peerName || '对').slice(0, 1);
+      if (pSide){ const dp = cardDef(NET.peerCard || 'c_plain');
+        pSide.style.background = dp.bg; pSide.style.borderColor = dp.bd;
+        pSide.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.05),0 0 14px ' + dp.glow; }
+    } else {
+      const bn = (game.rankBot && game.rankBot.n) || (persona() && persona().name) || '对手';
+      if (pN) pN.textContent = bn;
+      if (pS) pS.textContent = (game.rankBot ? (game.oppRank || '匹配池') : (LEVELS[game.difficulty].label + ' · AI'))
+        + ' · 执' + (game.playerRed ? '黑' : '红');
+      if (pAv) pAv.textContent = bn.slice(0, 1);
+      if (pSide){ const dp = cardDef('c_plain');
+        pSide.style.background = dp.bg; pSide.style.borderColor = dp.bd;
+        pSide.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.05),0 0 10px ' + dp.glow; }
+    }
+  }
   function syncOp(){
     const p = persona();
     opAvaEl.innerHTML =
@@ -5474,6 +5973,7 @@
         if (d2) d2.textContent = NET.started ? '已连接' : '已结束';
       }
     }
+    try{ updateVsBar(); }catch(err){}
   }
 
   function syncLevel(){
@@ -9370,7 +9870,9 @@
     NET.seq++;
     const m = {from: NET.me, seq: NET.seq, sid: NET.sid, t: Date.now(),
       kind: kind, data: data || null,
-      name: (DB && DB.player && DB.player.name) || '棋手'};
+      name: (DB && DB.player && DB.player.name) || '棋手',
+      card: (DB && DB.player && DB.player.card) || 'c_plain',
+      rt: tierOf().n};
     if (NET.mode === 'cloud' && cloudPush(m)) return;
     const key = netKey(NET.room, NET.me);
     let arr = [];
@@ -9398,15 +9900,12 @@
     const bar = nEl('netBar');
     if (!bar) return;
     if (!NET.started){ bar.classList.remove('on'); bar.innerHTML = ''; return; }
-    const me = game.playerRed ? '红' : '黑';
-    const peer = game.playerRed ? '黑' : '红';
-    bar.classList.add('on');
-    bar.innerHTML = '<i>联机</i> · ' + (NET.peerName || '对手') + ' 执' + peer +
-      ' · 你执' + me +
-      ' <button data-net="undo">申请悔棋</button><button data-net="resign">认输</button>';
+    bar.classList.remove('on');
+    bar.innerHTML = '';
   }
   function netReset(){
     NET.started = false; NET.applying = false; NET.peerName = ''; NET.beat = 0;
+    NET.peerCard = ''; NET.peerTier = '';
     NET.sid = uid(); NET.seen = {}; NET.re = 0; NET.hostRed = null;
     NET.mode = cloudReady() ? 'cloud' : 'local';
     game.net = null;
@@ -9695,6 +10194,9 @@
     NET.peerBeat = Date.now();
     const d = m.data || {};
     const who = (m.name || '对手');
+    if (m.card) NET.peerCard = m.card;
+    if (m.rt) NET.peerTier = m.rt;
+    if (m.card || m.rt) try{ updateVsBar(); }catch(err){}
     if (m.kind === 'join'){
       if (!NET.host || !NET.on) return;
       NET.peerName = who;
@@ -9958,12 +10460,21 @@
   const CHAT_GAP = 13000;
   let chatTimer = 0;
   function chatLeft(){ return Math.max(0, Math.ceil(((NET.chatAt || 0) - Date.now()) / 1000)); }
+  let sayPopT = 0;
+  function netSayPop(html){
+    const pop = nEl('netSayPop'); if (!pop) return;
+    pop.innerHTML = html;
+    pop.classList.add('on');
+    if (sayPopT) clearTimeout(sayPopT);
+    sayPopT = setTimeout(function(){ pop.classList.remove('on'); }, 2600);
+  }
   function netChatLogAdd(html){
     const el = nEl('netChatLog'); if (!el) return;
     const d = document.createElement('div');
     d.innerHTML = html;
     el.appendChild(d);
     while (el.children.length > 3) el.removeChild(el.firstChild);
+    netSayPop(html);
   }
   function netHudSync(){
     const left = chatLeft();
@@ -9983,14 +10494,17 @@
     }
   }
   function netHudOn(){
-    const l = nEl('netHudL'), r = nEl('netHudR');
+    const l = nEl('netHudL'), r = nEl('netHudR'), d = nEl('netDock');
+    if (d) d.classList.add('on');
     if (l) l.classList.add('on');
     if (r) r.classList.add('on');
+    try{ layout(); }catch(err){}
     netHudSync();
     if (!chatTimer) chatTimer = setInterval(netHudSync, 500);
   }
   function netHudOff(){
-    const l = nEl('netHudL'), r = nEl('netHudR');
+    const l = nEl('netHudL'), r = nEl('netHudR'), d = nEl('netDock');
+    if (d) d.classList.remove('on');
     if (l) l.classList.remove('on');
     if (r) r.classList.remove('on');
     if (chatTimer){ clearInterval(chatTimer); chatTimer = 0; }
@@ -12035,6 +12549,7 @@
     const dims = profileDims(s);
     const all = DB.games.length;
 
+    applyCardUI();
     pfName.textContent = DB.player.name;
     pfRating.textContent = DB.player.rating;
     pfRank.textContent = rankOf(DB.player.rating);
@@ -12349,9 +12864,10 @@
   const shopGridP = document.getElementById('shopGridP');
   const shopGridT = document.getElementById('shopGridT');
   const shopGridF = document.getElementById('shopGridF');
+  const shopGridC = document.getElementById('shopGridC');
   const shopPtsEl = document.getElementById('shopPts');
   const cvPtsNumEl = document.getElementById('cvPtsNum');
-  const KIND_LABEL = {board:'棋盘', piece:'棋子', font:'字体', fx:'特效'};
+  const KIND_LABEL = {board:'棋盘', piece:'棋子', font:'字体', fx:'特效', card:'名片'};
 
   function updateWallet(){
     const n = DB ? (DB.points || 0) : 0;
@@ -12499,6 +13015,48 @@
               c.fill();
             }
           }
+        } else if (kind === 'card'){
+          const cw = 272, chh = 176;
+          cvEl.width = cw; cvEl.height = chh;
+          const c = cvEl.getContext('2d');
+          const d = cardDef('c_' + key);
+          c.fillStyle = '#0f1214'; c.fillRect(0, 0, cw, chh);
+          const g = c.createLinearGradient(0, 0, cw, chh);
+          const rgb = d.bg.match(/rgba?[^,]+/g) || [];
+          g.addColorStop(0, 'rgba(' + (d.bg.match(/rgba?\(([^)]+)\)/) ? d.bg.match(/rgba?\(([^)]+)\)/)[1] : '255,255,255,.06') + ')');
+          const all2 = d.bg.match(/rgba?\(([^)]+)\)/g) || [];
+          const last = all2.length ? all2[all2.length - 1].replace(/^rgba\(|\)$/g, '') : '0,0,0,.2';
+          g.addColorStop(1, 'rgba(' + last + ')');
+          c.fillStyle = g; c.fillRect(0, 0, cw, chh);
+          c.strokeStyle = 'rgba(255,255,255,0.055)'; c.lineWidth = 1;
+          for (let i = -chh; i < cw; i += 14){
+            c.beginPath(); c.moveTo(i, 0); c.lineTo(i + chh, chh); c.stroke();
+          }
+          c.strokeStyle = d.bd; c.lineWidth = 2.4;
+          c.strokeRect(6, 6, cw - 12, chh - 12);
+          c.strokeStyle = 'rgba(255,255,255,0.10)'; c.lineWidth = 1;
+          c.strokeRect(10.5, 10.5, cw - 21, chh - 21);
+          const av = 46, ax = 22, ay = chh / 2 - av / 2 - 6, rr = 9;
+          const ga = c.createLinearGradient(ax, ay, ax + av, ay + av);
+          ga.addColorStop(0, '#f3dda9'); ga.addColorStop(1, '#c9a35a');
+          c.fillStyle = ga;
+          c.beginPath();
+          c.moveTo(ax + rr, ay); c.lineTo(ax + av - rr, ay); c.quadraticCurveTo(ax + av, ay, ax + av, ay + rr);
+          c.lineTo(ax + av, ay + av - rr); c.quadraticCurveTo(ax + av, ay + av, ax + av - rr, ay + av);
+          c.lineTo(ax + rr, ay + av); c.quadraticCurveTo(ax, ay + av, ax, ay + av - rr);
+          c.lineTo(ax, ay + rr); c.quadraticCurveTo(ax, ay, ax + rr, ay);
+          c.closePath(); c.fill();
+          c.fillStyle = '#20180c'; c.font = '600 20px "Noto Serif SC",serif';
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText('我', ax + av / 2, ay + av / 2 + 1);
+          c.textAlign = 'left';
+          c.fillStyle = d.ink; c.font = '600 17px "Noto Sans SC",sans-serif';
+          c.fillText('无名棋士', ax + av + 14, chh / 2 - 14);
+          c.fillStyle = 'rgba(214,204,182,0.7)'; c.font = '400 11px "Noto Sans SC",sans-serif';
+          c.fillText(d.name + ' · 名刺', ax + av + 14, chh / 2 + 8);
+          c.fillStyle = 'rgba(0,0,0,0.30)'; c.fillRect(0, chh - 25, cw, 25);
+          c.fillStyle = 'rgba(240,230,205,0.55)'; c.font = '400 10px "Noto Sans SC",sans-serif';
+          c.fillText('对局双方都能看到这张名片', 16, chh - 12);
         } else if (kind === 'font'){
           const cw = 176, chh = 176;
           cvEl.width = cw; cvEl.height = chh;
@@ -12532,10 +13090,12 @@
 
   function shopCard(it){
     const owned = ownedOf(it.k, it.key);
-    const using = !!(LOOK[it.k] === it.key);
+    const using = (it.k === 'card') ? (myCardKey() === ('c_' + it.key)) : !!(LOOK[it.k] === it.key);
     const cls = using ? 'sc-buy using' : (owned ? 'sc-buy own' : 'sc-buy');
     const label = using ? '使用中' : (owned ? (DB && DB.vip ? '官方已开通 · 点击换上' : '已拥有 · 点击换上') : '✦ ' + it.price);
-    const tier = it.price >= 500 ? '御制' : (it.price >= 400 ? '精工' : '雅制');
+    const tier = it.k === 'card'
+      ? (it.price >= 1500 ? '御制' : (it.price >= 900 ? '精工' : '雅制'))
+      : (it.price >= 500 ? '御制' : (it.price >= 400 ? '精工' : '雅制'));
     return '<div class="sc">' + shopPrev(it) +
       '<span class="sc-tier">' + tier + '</span>' +
       '<div class="sc-body">' +
@@ -12547,12 +13107,13 @@
 
   function renderShop(){
     if (!shopGridB) return;
-    const bucket = {board: [], piece: [], font: [], fx: []};
+    const bucket = {board: [], piece: [], font: [], fx: [], card: []};
     for (let i = 0; i < SHOP.length; i++) bucket[SHOP[i].k].push(shopCard(SHOP[i]));
     shopGridB.innerHTML = bucket.board.join('');
     shopGridP.innerHTML = bucket.piece.join('');
     if (shopGridT) shopGridT.innerHTML = bucket.font.join('');
     shopGridF.innerHTML = bucket.fx.join('');
+    if (shopGridC) shopGridC.innerHTML = bucket.card.join('');
     const subEl = document.getElementById('shopSub');
     if (subEl && DB && DB.vip) subEl.textContent = '官方账号 · 棋盘、棋子、字体、特效全部开通，直接换上用';
     updateWallet();
@@ -12560,6 +13121,13 @@
   }
 
   function shopApply(it){
+    if (it.k === 'card'){
+      DB.player.card = 'c_' + it.key;
+      try{ saveDB(); }catch(err){}
+      applyCardUI();
+      renderShop();
+      return;
+    }
     LOOK[it.k] = it.key;
     if (it.k === 'fx') LOOK.fx = it.key;
     saveLook();
