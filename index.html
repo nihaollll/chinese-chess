@@ -1748,6 +1748,35 @@
   .cover-notice b{font:600 10.5px/1 "Noto Sans SC",sans-serif; letter-spacing:1px; color:#1a1d1f;
     padding:4px 8px; border-radius:6px; background:linear-gradient(180deg,#e6cd93,#cba85f);}
   .cover-notice span{opacity:.9;}
+  /* 名牌 */
+  .tagx{display:inline-flex; align-items:center; font-style:normal; font-size:10.5px; line-height:1;
+    padding:3px 7px; border-radius:5px; letter-spacing:.4px; vertical-align:middle; white-space:nowrap;
+    background:linear-gradient(180deg, rgba(242,220,166,.16), rgba(201,163,90,.08));
+    border:1px solid rgba(242,220,166,.4); color:#f4e4bd;}
+  .tagx.red{background:linear-gradient(180deg, rgba(240,164,142,.16), rgba(180,65,44,.08));
+    border-color:rgba(240,148,126,.42); color:#f6cfc3;}
+  .tagx.cyan{background:linear-gradient(180deg, rgba(159,220,214,.16), rgba(63,143,138,.08));
+    border-color:rgba(150,214,208,.4); color:#d3f2ee;}
+  .tagx.violet{background:linear-gradient(180deg, rgba(203,180,240,.16), rgba(123,91,182,.08));
+    border-color:rgba(199,178,238,.42); color:#e5d9fb;}
+  .tagx.ink{background:linear-gradient(180deg, rgba(201,201,201,.14), rgba(109,109,109,.08));
+    border-color:rgba(201,201,201,.36); color:#e0e0e0;}
+  .wb-tagbox{display:grid; gap:9px; padding:12px 14px; border-radius:11px;
+    border:1px dashed rgba(217,184,114,.24); background:rgba(217,184,114,.035);}
+  .wb-tagbox>b{font:600 10.5px/1 "Noto Sans SC",sans-serif; letter-spacing:1.5px; color:#938c7e;}
+  .wb-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .wb-chips button{font:500 11px/1 "Noto Sans SC",sans-serif; color:#b9b2a4; cursor:pointer;
+    padding:6px 10px; border-radius:7px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.035);}
+  .wb-chips button:hover{color:#f0e4c8; border-color:rgba(217,184,114,.32);}
+  .wb-chips button.on{color:#f6ecd4; border-color:rgba(217,184,114,.6); background:rgba(217,184,114,.14);}
+  .wb-dots{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-start;}
+  .wb-dots button{flex:0 0 auto; display:flex; align-items:center; gap:6px; font:500 11px/1 "Noto Sans SC",sans-serif;
+    color:#b9b2a4; cursor:pointer; padding:6px 10px; border-radius:7px;
+    border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03);}
+  .wb-dots button i{display:block; width:12px; height:12px; border-radius:50%;}
+  .wb-dots button.on{border-color:rgba(217,184,114,.55); color:#f4e8cc; background:rgba(217,184,114,.1);}
+  .tag-prev{display:flex; align-items:center; gap:8px; font-size:11px; color:#8b857a;}
+  .tag-prev-n{color:#c9c2b3;}
 </style>
 </head>
 <body>
@@ -8360,7 +8389,7 @@
       try{ renderNetHist(); }catch(err){}
     } else if (name === 'admin'){
       renderAdmin();
-      try{ syncBans(); wbFetch().then(function(){ if (curScreen === 'admin') renderAdmin(); }); }catch(err){}
+      try{ syncBans(); wbFetch().then(function(){ if (curScreen === 'admin' && WB.tab === 'dash') renderAdmin(); }); }catch(err){}
     }
   }
 
@@ -9276,7 +9305,9 @@
   }
   // ================= 官方工作台 =================
   const OPS_KEY = 'xq_ops_v1';
-  const WB = {q: '', tab: 'dash', loading: false, data: {games: [], names: [], ops: [], ok: false, lag: -1}, sel: ''};
+  const WB_TAGS = ['元老','官方解说','春季赛冠军','全服争霸·冠军','月赛四强','测试服先行者','九段棋士','棋圣传人','神机军师','飞刀传人','快棋王','揭棋宗师'];
+  const WB_TAGC = [{k:'gold',n:'金',c:'linear-gradient(180deg,#f2dca6,#c9a35a)'},{k:'red',n:'赤',c:'linear-gradient(180deg,#f0a48e,#b4412c)'},{k:'cyan',n:'青',c:'linear-gradient(180deg,#9fdcd6,#3f8f8a)'},{k:'violet',n:'紫',c:'linear-gradient(180deg,#cbb4f0,#7b5bb6)'},{k:'ink',n:'墨',c:'linear-gradient(180deg,#c9c9c9,#6d6d6d)'}];
+  const WB = {q: '', tagStyle: 'gold', tab: 'dash', loading: false, data: {games: [], names: [], ops: [], ok: false, lag: -1}, sel: ''};
 
   function opsLocal(){ try{ const a = JSON.parse(localStorage.getItem(OPS_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(err){ return []; } }
   function opsLocalSet(a){ try{ localStorage.setItem(OPS_KEY, JSON.stringify(a.slice(0, 240))); }catch(err){} }
@@ -9598,6 +9629,14 @@
     let h = '<div class="wb-panel"><h3>发送邮件 / 奖励</h3><div class="wb-form">' +
       '<div class="row2"><select id="wbMailTo">' + opts + '</select><input id="wbMailPts" type="number" min="0" placeholder="奖励弈魂 ✦（可留空）"></div>' +
       '<div class="row2"><input id="wbMailTitle" placeholder="邮件标题，例如 新手礼包"><input id="wbMailTag" placeholder="自定义名牌（可选），例如 春季赛冠军"></div>' +
+      '<div class="wb-tagbox"><b>名牌模板</b><div class="wb-chips" id="wbTagChips">' + WB_TAGS.map(function(t){
+        return '<button type="button" data-tag="' + accEsc(t) + '">' + accEsc(t) + '</button>';
+      }).join('') + '</div>' +
+      '<b>名牌配色</b><div class="wb-dots" id="wbTagDots">' +
+        WB_TAGC.map(function(c){
+          return '<button type="button" class="' + (c.k === 'gold' ? 'on' : '') + '" data-tagc="' + c.k + '" title="' + c.n + '"><i style="background:' + c.c + '"></i>' + c.n + '</button>';
+        }).join('') + '</div>' +
+      '<div class="tag-prev">预览：<span class="tag-prev-n">我的账号</span><i class="tagx gold" id="wbTagPrev">元老</i></div></div>' +
       '<textarea id="wbMailBody" placeholder="正文：说明奖励来源、活动信息或处罚通知"></textarea>' +
       '<button id="wbMailSend">发送</button></div></div>';
     const list = wbOps('mail').concat(opsLocal().filter(function(x){ return x.kind === 'mail'; }));
@@ -9704,7 +9743,7 @@
     const pts = Math.max(0, Math.min(8888, parseInt((nEl('wbMailPts') || {}).value || '0', 10) || 0));
     const tag = ((nEl('wbMailTag') || {}).value || '').trim().slice(0, 8);
     if (!title){ gtoast('标题不能空'); return; }
-    opsPush('mail', to, {title: title, body: body, pts: pts, tag: tag});
+    opsPush('mail', to, {title: title, body: body, pts: pts, tag: tag, tagStyle: WB.tagStyle || 'gold'});
     gtoast('已发送给 ' + (to === '*' ? '全服' : to));
     wbSwitch('mail');
   }
@@ -9759,7 +9798,8 @@
       const k = (m.created_at || '') + '|' + (p.title || '');
       const got = !!rd[k];
       h += '<div class="mail-item"><b>' + accEsc(p.title || '邮件') + '</b><span>' + accEsc((p.body || '').slice(0, 40)) +
-        (p.pts ? ' · ✦' + p.pts : '') + (p.tag ? ' · 名牌「' + accEsc(p.tag) + '」' : '') + '</span>' +
+        (p.pts ? ' · ✦' + p.pts : '') + (p.tag ? ' · 名牌「' + accEsc(p.tag) + '」' : '') +
+        '<i class="tagx ' + (p.tagStyle || 'gold') + '" style="margin-left:6px">' + (p.tag ? accEsc(p.tag) : '名牌') + '</i></span>' +
         (got ? '<span style="color:#7e786d">已领取</span>' : '<button data-mail="' + i + '">领取</button>') + '</div>';
     }
     box.innerHTML = h;
@@ -9773,9 +9813,11 @@
     if (mailReadSet()[k]) return;
     if (p.pts){ DB.points = (DB.points || 0) + p.pts; }
     if (p.tag){ DB.player.tag = String(p.tag).slice(0, 8); }
+    if (p.tagStyle){ DB.player.tagStyle = String(p.tagStyle).slice(0, 10); }
     dbSave(); try{ updateWallet(); }catch(err){}
     mailMarkRead(k);
     renderMailBox();
+    try{ renderAccount(); }catch(err){}
     try{ renderProfile(); }catch(err){}
     gtoast('已领取' + (p.pts ? ' ✦' + p.pts : '') + (p.tag ? ' · 名牌「' + p.tag + '」' : ''));
   }
@@ -9819,6 +9861,33 @@
     const qs = body.querySelectorAll('[data-goto]');
     for (let i = 0; i < qs.length; i++){
       qs[i].addEventListener('click', function(){ wbSwitch(this.dataset.goto); });
+    }
+    if (WB.tab === 'mail'){
+      const chips = nEl('wbTagChips'), dots = nEl('wbTagDots');
+      const prev = function(){
+        const t = ((nEl('wbMailTag') || {}).value || '').trim();
+        const pv = nEl('wbTagPrev');
+        if (pv){
+          pv.textContent = t || '名牌';
+          pv.className = 'tagx ' + (WB.tagStyle || 'gold');
+          pv.style.display = t ? '' : 'none';
+        }
+      };
+      if (chips) chips.addEventListener('click', function(e){
+        const b = e.target.closest('button[data-tag]'); if (!b) return;
+        const inp = nEl('wbMailTag'); if (inp) inp.value = b.dataset.tag;
+        WB.tagStyle = WB.tagStyle || 'gold';
+        const all = chips.querySelectorAll('button'); for (let i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === b);
+        prev();
+      });
+      if (dots) dots.addEventListener('click', function(e){
+        const b = e.target.closest('button[data-tagc]'); if (!b) return;
+        WB.tagStyle = b.dataset.tagc;
+        const all = dots.querySelectorAll('button'); for (let i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === b);
+        prev();
+      });
+      const tg = nEl('wbMailTag'); if (tg) tg.addEventListener('input', prev);
+      prev();
     }
     const ns = nEl('wbNoticeSend'); if (ns) ns.addEventListener('click', wbNoticeSend);
     const ms = nEl('wbMailSend'); if (ms) ms.addEventListener('click', wbMailSend);
@@ -11895,7 +11964,10 @@
     const st = accStat(DB);
     const init = (DB.player.name || '棋').slice(0, 1);
     if (accAvaEl) accAvaEl.textContent = init;
-    if (accNameEl) accNameEl.textContent = (DB.player.name || '无名棋士') + (DB.player.tag ? ' · ' + DB.player.tag : '');
+    if (accNameEl){
+      accNameEl.innerHTML = accEsc(DB.player.name || '无名棋士') +
+        (DB.player.tag ? ' <i class="tagx ' + (DB.player.tagStyle || 'gold') + '">' + accEsc(DB.player.tag) + '</i>' : '');
+    }
     try{ renderMailBox(); }catch(err){}
     const since = new Date(DB.player.since || Date.now());
     const rating = DB.player.rating || 1200;
