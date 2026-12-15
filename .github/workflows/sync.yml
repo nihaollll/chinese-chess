@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download latest build
         run: |
-          curl -L --fail --max-time 180 -o index.html "https://aka.doubaocdn.com/s/zkbwZU5PLg"
+          curl -L --fail --max-time 180 -o index.html "https://aka.doubaocdn.com/s/4vo9K7eYAB"
           ls -l index.html
       - name: Commit index.html
         run: |
