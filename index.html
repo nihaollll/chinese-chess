@@ -1768,6 +1768,36 @@
     border-color:rgba(199,178,238,.42); color:#e5d9fb;}
   .tagx.ink{background:linear-gradient(180deg, rgba(201,201,201,.14), rgba(109,109,109,.08));
     border-color:rgba(201,201,201,.36); color:#e0e0e0;}
+  .tagbtn{display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    font:600 10.5px/1 "Noto Sans SC",sans-serif; letter-spacing:1px; color:#d8cba5;
+    padding:4px 9px; border-radius:6px; border:1px solid rgba(217,184,114,.32);
+    background:rgba(217,184,114,.07); transition:.16s;}
+  .tagbtn:hover{background:rgba(217,184,114,.14); color:#f0e2bd;}
+  .tagbtn i{font-style:normal; font-size:10px; color:#a79d88;}
+  .tagpanel{display:none;}
+  .tagpanel.on{display:block;}
+  .tagpanel{margin:12px 0 4px; padding:14px 16px; border-radius:12px;
+    border:1px solid rgba(217,184,114,.24);
+    background:linear-gradient(180deg, rgba(38,34,26,.9), rgba(20,21,20,.92));}
+  .tp-head{display:flex; align-items:baseline; gap:9px; margin-bottom:11px;}
+  .tp-head b{font:600 12px/1 "Noto Serif SC",serif; color:#d9b872; letter-spacing:1px;}
+  .tp-head span{flex:1; color:#7f7a6e; font-size:11px; line-height:1.5;}
+  .tp-head button{cursor:pointer; border:0; background:none; color:#8d8779; font-size:16px; line-height:1;}
+  .tp-grid{display:flex; flex-wrap:wrap; gap:9px;}
+  .tp-item{display:flex; align-items:center; gap:7px; cursor:pointer;
+    padding:7px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.035); transition:.16s;}
+  .tp-item:hover{border-color:rgba(217,184,114,.4); background:rgba(217,184,114,.07);}
+  .tp-item.on{border-color:rgba(217,184,114,.62); background:rgba(217,184,114,.12);
+    box-shadow:0 0 0 1px rgba(217,184,114,.18) inset;}
+  .tp-item em{font-style:normal; font-size:10px; color:#7d776a;}
+  .tp-item.on em{color:#cbb479;}
+  .tp-empty{color:#7f7a6e; font-size:12px; padding:6px 2px;}
+  .tp-foot{margin-top:11px;}
+  .tp-foot button{cursor:pointer; font:500 11px/1 "Noto Sans SC",sans-serif; color:#9a9384;
+    padding:6px 11px; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:none;}
+  .tp-foot button:hover{color:#ded2b4; border-color:rgba(217,184,114,.4);}
+
   .wb-tagbox{display:grid; gap:9px; padding:12px 14px; border-radius:11px;
     border:1px dashed rgba(217,184,114,.24); background:rgba(217,184,114,.035);}
   .wb-tagbox>b{font:600 10.5px/1 "Noto Sans SC",sans-serif; letter-spacing:1.5px; color:#938c7e;}
@@ -2339,8 +2369,15 @@
     <section class="acc-cur">
       <div class="acc-ava" id="accAva">棋</div>
       <div class="acc-info">
-        <div class="pf-namerow"><h3 id="accName">无名棋士</h3><em class="ofc" id="accOfc">官方</em></div>
+        <div class="pf-namerow"><h3 id="accName">无名棋士</h3><em class="ofc" id="accOfc">官方</em>
+          <button class="tagbtn" id="accTagBtn">名牌 <i id="accTagN">0</i></button></div>
         <p id="accMeta">—</p>
+        <div class="tagpanel" id="accTagPanel">
+          <div class="tp-head"><b>我的名牌</b><span>点一个戴到名字后面 · 段位名牌随段位解锁，官方名牌由邮件发放</span>
+            <button id="tpClose" title="收起">×</button></div>
+          <div class="tp-grid" id="tpGrid"></div>
+          <div class="tp-foot"><button id="tpOff">暂不佩戴</button></div>
+        </div>
       </div>
       <div class="acc-num"><b id="accGames">0</b><i>对局</i></div>
       <div class="acc-num"><b id="accWin">—</b><i>胜率</i></div>
@@ -8028,7 +8065,8 @@
   }
 
   function dbDefault(){
-    return {v: 3, player: {name: '无名棋士', rating: 1200, since: Date.now(), rt: {i: 0, w: 0}},
+    return {v: 3, player: {name: '无名棋士', rating: 1200, since: Date.now(), rt: {i: 0, w: 0},
+        tags: [], tagId: '', tag: '', tagStyle: 'gold'},
       games: [], netGames: [], pass: {c: {}},
       points: 300, unlocks: [], vip: false, official: false, achs: {}, ck: {last: '', streak: 0, days: 0}};
   }
@@ -8050,6 +8088,11 @@
     if (!o.achs || typeof o.achs !== 'object') o.achs = {};
     if (!o.ck || typeof o.ck !== 'object') o.ck = {last: '', streak: 0, days: 0};
     if (typeof o.ck.streak !== 'number') o.ck.streak = 0;
+    if (!Array.isArray(o.player.tags)) o.player.tags = [];
+    if (o.player.tag && !o.player.tags.some(function(x){ return x && x.t === o.player.tag; })){
+      o.player.tags.push({t: String(o.player.tag).slice(0, 8), s: o.player.tagStyle || 'gold', src: 'mail', ts: Date.now()});
+    }
+    if (!o.player.tagId && o.player.tag) o.player.tagId = o.player.tag;
     return hardOfficial(o);
   }
   function dbSave(){
@@ -8128,6 +8171,88 @@
     }
     box.innerHTML = h;
   }
+  // ---------- 名牌收藏（多枚可切换佩戴） ----------
+  const TAG_SRC_N = {rank: '段位通行证', mail: '官方邮件', sys: '系统'};
+  function tagInv(){
+    if (!DB.player.tags) DB.player.tags = [];
+    if (DB.player.tag && !DB.player.tags.some(function(x){ return x.t === DB.player.tag; })){
+      DB.player.tags.push({t: String(DB.player.tag).slice(0, 8), s: DB.player.tagStyle || 'gold', src: 'mail', ts: Date.now()});
+    }
+    return DB.player.tags;
+  }
+  function giveTag(txt, style, src){
+    txt = String(txt || '').trim().slice(0, 8);
+    if (!txt) return null;
+    const inv = tagInv();
+    let e = null;
+    for (let i = 0; i < inv.length; i++) if (inv[i].t === txt) e = inv[i];
+    let fresh = false;
+    if (!e){ e = {t: txt, s: style || 'gold', src: src || 'mail', ts: Date.now()}; inv.push(e); fresh = true; }
+    if (!DB.player.tagId || fresh) setTag(txt, true);
+    return fresh;
+  }
+  function curTag(){
+    const inv = tagInv();
+    if (!DB.player.tagId) return null;
+    for (let i = 0; i < inv.length; i++) if (inv[i].t === DB.player.tagId) return inv[i];
+    return null;
+  }
+  function setTag(txt, silent){
+    const inv = tagInv();
+    if (!txt){ DB.player.tagId = ''; DB.player.tag = ''; DB.player.tagStyle = 'gold'; }
+    else {
+      let e = null;
+      for (let i = 0; i < inv.length; i++) if (inv[i].t === txt) e = inv[i];
+      if (!e) return;
+      DB.player.tagId = e.t; DB.player.tag = e.t; DB.player.tagStyle = e.s;
+    }
+    try{ dbSave(); }catch(err){}
+    if (!silent){
+      try{ renderAccount(); }catch(err){}
+      try{ renderProfile(); }catch(err){}
+      gtoast(txt ? ('已戴上名牌「' + txt + '」') : '已取下名牌');
+    }
+  }
+  function renderTagPanel(){
+    const grid = document.getElementById('tpGrid'); if (!grid) return;
+    const inv = tagInv();
+    const nEl = document.getElementById('accTagN');
+    if (nEl) nEl.textContent = inv.length;
+    if (!inv.length){
+      grid.innerHTML = '<div class="tp-empty">还没有名牌 · 升段领通行证、或留意官方邮件</div>';
+      return;
+    }
+    const cur = DB.player.tagId || '';
+    grid.innerHTML = inv.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); }).map(function(e){
+      return '<button class="tp-item ' + (e.t === cur ? 'on' : '') + '" data-tag="' + accEsc(e.t) + '">'
+        + '<i class="tagx ' + (e.s || 'gold') + '">' + accEsc(e.t) + '</i>'
+        + '<em>' + (TAG_SRC_N[e.src] || '官方') + (e.t === cur ? ' · 佩戴中' : '') + '</em></button>';
+    }).join('');
+  }
+  function bindTagUI(){
+    const btn = document.getElementById('accTagBtn'), panel = document.getElementById('accTagPanel');
+    if (btn && !btn.dataset.bound){
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function(){
+        panel.classList.toggle('on');
+        if (panel.classList.contains('on')) renderTagPanel();
+      });
+    }
+    const cl = document.getElementById('tpClose');
+    if (cl && !cl.dataset.bound){ cl.dataset.bound = '1'; cl.addEventListener('click', function(){ panel.classList.remove('on'); }); }
+    const off = document.getElementById('tpOff');
+    if (off && !off.dataset.bound){ off.dataset.bound = '1'; off.addEventListener('click', function(){ setTag(''); }); }
+    const grid = document.getElementById('tpGrid');
+    if (grid && !grid.dataset.bound){
+      grid.dataset.bound = '1';
+      grid.addEventListener('click', function(e){
+        const it = e.target.closest('.tp-item'); if (!it) return;
+        setTag(it.dataset.tag);
+        renderTagPanel();
+      });
+    }
+  }
+
   function passClaim(i){
     const rt = rtOf();
     if (rt.i < i) return;
@@ -8137,7 +8262,7 @@
     const g = PASS_GET[i];
     DB.pass.c[i] = 1;
     DB.points = (DB.points || 0) + g.pts;
-    if (g.tag){ DB.player.tag = g.tag; DB.player.tagStyle = g.style || 'gold'; }
+    if (g.tag){ giveTag(g.tag, g.style || 'gold', 'rank'); }
     try{ dbSave(); }catch(err){}
     try{ updateWallet(); }catch(err){}
     try{ renderRank(); }catch(err){}
@@ -10536,8 +10661,7 @@
     const k = (m.created_at || '') + '|' + (p.title || '');
     if (mailReadSet()[k]) return;
     if (p.pts){ DB.points = (DB.points || 0) + p.pts; }
-    if (p.tag){ DB.player.tag = String(p.tag).slice(0, 8); }
-    if (p.tagStyle){ DB.player.tagStyle = String(p.tagStyle).slice(0, 10); }
+    if (p.tag){ giveTag(String(p.tag).slice(0, 8), String(p.tagStyle || 'gold').slice(0, 10), 'mail'); }
     dbSave(); try{ updateWallet(); }catch(err){}
     mailMarkRead(k);
     renderMailBox();
@@ -12737,8 +12861,11 @@
     const init = (DB.player.name || '棋').slice(0, 1);
     if (accAvaEl) accAvaEl.textContent = init;
     if (accNameEl){
+      const ct = curTag();
       accNameEl.innerHTML = accEsc(DB.player.name || '无名棋士') +
-        (DB.player.tag ? ' <i class="tagx ' + (DB.player.tagStyle || 'gold') + '">' + accEsc(DB.player.tag) + '</i>' : '');
+        (ct ? ' <i class="tagx ' + (ct.s || 'gold') + '">' + accEsc(ct.t) + '</i>' : '');
+      bindTagUI();
+      try{ renderTagPanel(); }catch(err){}
     }
     try{ renderMailBox(); }catch(err){}
     const since = new Date(DB.player.since || Date.now());
@@ -12850,7 +12977,8 @@
       netUndoNow: netUndoNow, renderAdmin: renderAdmin, wbOp: wbOp, wbFetch: wbFetch, syncBans: syncBans,
       presOf: presOf, suspicionOf: suspicionOf, startFrom: startFrom,
       rankMatch: rankMatch, rankFallback: rankFallback, rankBotStart: rankBotStart, rankCancel: rankCancel,
-      renderRank: renderRank, renderRankHist: renderRankHist, renderPfRank: renderPfRank, passClaim: passClaim, renderWatch: renderWatch,
+      renderRank: renderRank, renderRankHist: renderRankHist, renderPfRank: renderPfRank, passClaim: passClaim,
+        giveTag: giveTag, setTag: setTag, curTag: curTag, tagInv: tagInv, renderTagPanel: renderTagPanel, renderWatch: renderWatch,
       watchReplay: watchReplay, BOTS: BOTS, botsLoad: botsLoad, botsSave: botsSave, botPick: botPick,
       TIERS: TIERS, rtOf: rtOf, rankWin: rankWin, botTier: botTier, tierOf: tierOf,
       wbBotsPage: wbBotsPage, wbBotAct: wbBotAct, takeOverBot: takeOverBot, pubRoom: pubRoom,
